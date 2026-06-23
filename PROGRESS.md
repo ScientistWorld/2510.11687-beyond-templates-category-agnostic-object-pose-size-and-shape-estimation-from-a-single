@@ -8,6 +8,8 @@ The workspace now contains a scaled, reusable reproduction environment. The meth
 
 Continuation audit on 2026-06-23 confirmed the method/eval separation and tightened scoring integrity: `reference.json` now contains only paper-reported metrics, while the local PCA sanity baseline is evaluated outside `scoring/scores.json` so `validate.py --compare` checks only paper-aligned method names.
 
+Second continuation audit on 2026-06-23 confirmed `core_claim_plus` remains defensible. The method is identifiable as the paper's RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size, and shape-completion algorithm at reduced scale. `scripts/reproduce.sh` now runs ablations before `scripts/evaluate.sh`, matching the score file's declared target coverage.
+
 ## Results Achieved
 
 Job `292da1a7-c5c` trained the scaled paper-method model for 2 epochs, generated predictions, and produced valid scored artifacts after filtering metrics to the reference schema. This established `method_runs`.
