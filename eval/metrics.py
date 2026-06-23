@@ -53,6 +53,7 @@ def evaluate_file(path: str | Path) -> dict[str, float]:
         "auc_iou50": float((iou >= 0.50).mean() * 100.0),
         "auc_iou75": float((iou >= 0.75).mean() * 100.0),
         "vus_5deg_2cm": float(((rot <= 5.0) & (trans <= 2.0)).mean() * 100.0),
+        "vus_5deg_5cm": float(((rot <= 5.0) & (trans <= 5.0)).mean() * 100.0),
         "vus_10deg_5cm": float(((rot <= 10.0) & (trans <= 5.0)).mean() * 100.0),
         "mean_rot_deg": float(rot.mean()),
         "mean_trans_cm": float(trans.mean()),

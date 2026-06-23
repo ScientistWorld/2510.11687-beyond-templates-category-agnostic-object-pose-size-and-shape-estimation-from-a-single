@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -26,3 +26,9 @@
 - Evaluation from saved artifacts completed; schema validation initially failed because extra unseen metrics were emitted, then `scores.json` was filtered to the reference contract.
 - Smoke scores showed the method already improves over the PCA baseline on unseen IoU50 and Chamfer but not yet on seen IoU50, so `core_claim` is not claimed.
 - Added reference-aware metric filtering and residual pose/size heads around observed point-cloud geometry before submitting a longer core-claim run.
+
+### [2026-06-23 04:55] - core_claim_plus
+- Job `038af28c-73d` completed successfully and validated with `python validate.py --compare`.
+- The scaled paper-method model beat the PCA geometry sanity baseline on the seen split (`auc_iou50=49.22` vs `32.03`) and the held-out-family split (`auc_iou50=36.72` vs `12.50`).
+- The method also improved shape completion on the seen split (`chamfer_l1_x1e3=228.51` vs `357.76`), supporting the pose-and-shape core claim on the procedural substitute benchmark.
+- Added an ablation runner for depth-only, no-MoE, and no-shape-supervision variants to target the paper's secondary component claims next.

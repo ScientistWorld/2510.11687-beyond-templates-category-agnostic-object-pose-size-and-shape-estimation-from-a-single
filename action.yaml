@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Longer core-claim run after residual pose/size and reference-aware scoring fixes: train 6 epochs on 768 procedural samples, score seen/unseen artifacts, and compare against PCA sanity baseline."
+test: false
+milestone: core_claim_plus
+notes: "Secondary-claim ablation job: rerun the validated core pipeline, train depth-only/no-MoE/no-shape-supervision variants, and score rope_ablation_constraints."

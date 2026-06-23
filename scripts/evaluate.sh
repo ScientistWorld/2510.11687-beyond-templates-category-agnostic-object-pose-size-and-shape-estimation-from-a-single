@@ -5,6 +5,10 @@ cd "$(dirname "$0")/.."
 PRED_ARGS=()
 [ -e checkpoints/predictions/ours/test_seen.npz ] && PRED_ARGS+=(--prediction "ours:sope_seen_pose_shape:checkpoints/predictions/ours/test_seen.npz")
 [ -e checkpoints/predictions/ours/test_unseen.npz ] && PRED_ARGS+=(--prediction "ours:objaverse_unseen_generalization:checkpoints/predictions/ours/test_unseen.npz")
+[ -e checkpoints/predictions/ours/test_seen.npz ] && PRED_ARGS+=(--prediction "ours:rope_ablation_constraints:checkpoints/predictions/ours/test_seen.npz")
+[ -e checkpoints/predictions/depth_only/test_seen.npz ] && PRED_ARGS+=(--prediction "depth_only:rope_ablation_constraints:checkpoints/predictions/depth_only/test_seen.npz")
+[ -e checkpoints/predictions/no_moe/test_seen.npz ] && PRED_ARGS+=(--prediction "no_moe:rope_ablation_constraints:checkpoints/predictions/no_moe/test_seen.npz")
+[ -e checkpoints/predictions/no_shape_completion/test_seen.npz ] && PRED_ARGS+=(--prediction "no_shape_completion:rope_ablation_constraints:checkpoints/predictions/no_shape_completion/test_seen.npz")
 
 if [ "${#PRED_ARGS[@]}" -eq 0 ]; then
   echo "No prediction artifacts found under checkpoints/predictions" >&2

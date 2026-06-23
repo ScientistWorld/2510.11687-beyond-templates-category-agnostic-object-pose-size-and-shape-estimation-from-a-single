@@ -14,8 +14,12 @@ if [ ! -e data/downloads/clip-vit-large-patch14/config.json ]; then
 fi
 
 rm -rf data/procedural_pose checkpoints/predictions/ours checkpoints/predictions/pca_baseline
-rm -f checkpoints/full_model.pt checkpoints/full_model.history.json scoring/scores.json tmp/local_baselines.json
+rm -rf checkpoints/predictions/depth_only checkpoints/predictions/no_moe checkpoints/predictions/no_shape_completion
+rm -f checkpoints/full_model.pt checkpoints/full_model.history.json checkpoints/depth_only.pt checkpoints/depth_only.history.json checkpoints/no_moe.pt checkpoints/no_moe.history.json checkpoints/no_shape_completion.pt checkpoints/no_shape_completion.history.json scoring/scores.json tmp/local_baselines.json
 
 scripts/baseline.sh
 scripts/method.sh
+if [ "${RUN_ABLATIONS:-1}" = "1" ]; then
+  scripts/ablation.sh
+fi
 scripts/evaluate.sh

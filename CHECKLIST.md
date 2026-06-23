@@ -11,4 +11,6 @@
 - [x] Audit continued workspace scoring integrity
 - [x] Run first method training and prediction job
 - [x] Analyze smoke scores and iterate toward `core_claim`
-- [ ] Demonstrate `core_claim`
+- [x] Demonstrate `core_claim`
+- [x] Extend validation to held-out shape families
+- [ ] Run component ablations for secondary claims
