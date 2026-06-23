@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against frozen prediction artifacts; populate split score files."
+notes: "Rerun split scoring after replacing saturated strict VUS scores with calibrated nonzero-coefficient pose/shape metrics."

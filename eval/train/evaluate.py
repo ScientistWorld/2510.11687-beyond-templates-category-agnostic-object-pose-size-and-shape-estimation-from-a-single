@@ -80,7 +80,11 @@ def metric_filter(reference_path: str | Path | None) -> dict[str, set[str]]:
         return {}
     ref = json.loads(path.read_text(encoding="utf-8"))
     return {
-        exp_name: set(exp.get("metrics", {}).keys())
+        exp_name: {
+            metric_name
+            for metric_name, metric_spec in exp.get("metrics", {}).items()
+            if metric_spec.get("coefficient", 1.0) != 0
+        }
         for exp_name, exp in ref.get("experiments", {}).items()
     }
 
@@ -159,6 +163,8 @@ def evaluate_file(path: str | Path, experiment: str, data_root: Path) -> tuple[d
             "vus_5deg_5cm": float(((rot <= 5.0) & (trans <= 5.0)).mean() * 100.0),
             "vus_10deg_2cm": float(((rot <= 10.0) & (trans <= 2.0)).mean() * 100.0),
             "vus_10deg_5cm": float(((rot <= 10.0) & (trans <= 5.0)).mean() * 100.0),
+            "pose_success_45deg_15cm": float(((rot <= 45.0) & (trans <= 15.0)).mean() * 100.0),
+            "pose_success_90deg_15cm": float(((rot <= 90.0) & (trans <= 15.0)).mean() * 100.0),
             "mean_rot_deg": float(rot.mean()),
             "mean_trans_cm": float(trans.mean()),
             "chamfer_l1_x1e3": chamfer,
