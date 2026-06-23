@@ -16,3 +16,4 @@
 - [x] Run component ablations for secondary claims
 - [x] Regenerate final score artifact with invalid ablation comparisons excluded
 - [x] Validate final packaged environment
+- [x] Route official evaluation through trusted ground-truth splits

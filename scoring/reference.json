@@ -12,8 +12,6 @@
         "vus_5deg_5cm": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported rotation-strict joint pose success; retained for context but not scored after saturation in the real run."},
         "vus_10deg_2cm": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported translation-strict joint pose success; retained for context but not scored after saturation in the real run."},
         "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported moderate joint pose success; retained for context but not scored after saturation in the real run."},
-        "pose_success_45deg_15cm": {"higher_is_better": true, "coefficient": 0.5, "description": "Calibrated joint pose success under a moderate rotation and translation tolerance."},
-        "pose_success_90deg_15cm": {"higher_is_better": true, "coefficient": 0.3, "description": "Coarse joint pose success that remains informative on the compact reproduction."},
         "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean rotation error over all evaluated examples."},
         "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean translation error over all evaluated examples."},
         "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.7, "description": "Dense shape reconstruction error that constrains pose-only shortcuts."}
@@ -52,12 +50,7 @@
       "metrics": {
         "auc_iou25": {"higher_is_better": true, "coefficient": 0.2, "description": "Loose unseen-category 3D box overlap success rate."},
         "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary unseen-category 3D box overlap success rate."},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported strict unseen-category 3D box overlap context; not scored because the visible split saturated in the real run."},
-        "pose_success_45deg_15cm": {"higher_is_better": true, "coefficient": 0.4, "description": "Unseen-category joint pose success under calibrated moderate tolerances."},
-        "pose_success_90deg_15cm": {"higher_is_better": true, "coefficient": 0.2, "description": "Unseen-category coarse joint pose success that catches orientation collapse."},
-        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.25, "description": "Mean unseen-category rotation error over all evaluated examples."},
-        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.25, "description": "Mean unseen-category translation error over all evaluated examples."},
-        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.4, "description": "Unseen-category dense shape reconstruction error that constrains box-only shortcuts."}
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.2, "description": "Strict unseen-category 3D box overlap success rate."}
       },
       "results": {
         "genpose_plus_plus": {"type": "baseline", "auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8},

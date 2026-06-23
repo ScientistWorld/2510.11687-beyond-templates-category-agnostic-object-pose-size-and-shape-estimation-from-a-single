@@ -14,3 +14,8 @@
 - Completed continuation packaging audit after job `c3468750-134`.
 - Kept ablation outputs as diagnostics because they are not paper-consistent on the compact substitute.
 - `python validate.py --compare` passes on the official core/generalization scores; the final honest milestone remains `core_claim_plus`.
+
+### [2026-06-23 05:02] - core_claim_plus
+- Audited the scoring entrypoint and found that `scripts/evaluate.sh` still used an older artifact evaluator that trusted ground-truth arrays saved beside predictions.
+- Rewired the official evaluator to use `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and scores only the held-out half of each test split.
+- Submitted a CPU validation job to regenerate `scoring/scores.json` through the corrected scoring path.

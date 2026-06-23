@@ -192,9 +192,18 @@ def main() -> None:
     parser.add_argument("--data-root", default="data/procedural_pose")
     parser.add_argument("--out", default="scoring/scores_train.json")
     parser.add_argument("--reference", default="scoring/reference.json")
+    parser.add_argument(
+        "--include-method",
+        action="append",
+        default=None,
+        help="Only score this method directory name. May be passed more than once.",
+    )
     args = parser.parse_args()
 
     predictions = discover_predictions(Path(args.predictions_root))
+    if args.include_method:
+        keep = set(args.include_method)
+        predictions = [item for item in predictions if item[0] in keep]
     if not predictions:
         raise SystemExit(f"No prediction artifacts found under {args.predictions_root}")
 

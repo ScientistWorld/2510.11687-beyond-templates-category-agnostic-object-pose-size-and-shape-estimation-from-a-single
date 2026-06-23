@@ -5,7 +5,7 @@ Optimize `auc_iou50` first on `sope_seen_pose_shape`, then preserve performance 
 Reported metrics:
 
 - `auc_iou25`, `auc_iou50`, `auc_iou75`: higher is better.
-- `vus_5deg_2cm`, `vus_5deg_5cm`, `vus_10deg_5cm`: higher is better.
+- `vus_5deg_2cm`, `vus_5deg_5cm`, `vus_10deg_2cm`, `vus_10deg_5cm`: higher is better.
 - `mean_rot_deg`, `mean_trans_cm`: lower is better.
 - `chamfer_l1_x1e3`: lower is better.
 

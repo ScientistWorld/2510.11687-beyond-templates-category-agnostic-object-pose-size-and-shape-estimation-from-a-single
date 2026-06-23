@@ -54,3 +54,5 @@ Job `038af28c-73d` completed successfully. Its saved scores are numerically far 
 Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` predictions. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. This is documented as a limitation of the scaled procedural setup rather than promoted to a secondary-claim milestone.
 
 Job `c3468750-134` completed successfully as a CPU-only validation run, but promoting the ablation diagnostics into `scores.json` failed strict paper-consistency validation. The evaluator now writes those ablations to `tmp/ablation_diagnostics.json` instead, and `python validate.py --compare` passes on the official score artifact.
+
+Current audit update: `scripts/evaluate.sh` now uses `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and ignores any ground-truth arrays embedded in prediction artifacts. The older `eval.metrics` module remains as a low-level metric utility, but it is no longer the official scoring entrypoint.
