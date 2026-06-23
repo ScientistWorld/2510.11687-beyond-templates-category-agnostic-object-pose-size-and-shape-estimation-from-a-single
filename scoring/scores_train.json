@@ -71,10 +71,8 @@
           "auc_iou25": 100.0,
           "auc_iou50": 68.75,
           "auc_iou75": 6.25,
-          "vus_5deg_2cm": 0.0,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_2cm": 0.0,
-          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 18.75,
           "mean_rot_deg": 111.93199157714844,
           "mean_trans_cm": 10.861767768859863,
           "chamfer_l1_x1e3": 255.80143928527832
@@ -83,10 +81,8 @@
           "auc_iou25": 100.0,
           "auc_iou50": 67.1875,
           "auc_iou75": 4.6875,
-          "vus_5deg_2cm": 0.0,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_2cm": 0.0,
-          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 28.125,
+          "pose_success_90deg_15cm": 56.25,
           "mean_rot_deg": 59.86429214477539,
           "mean_trans_cm": 12.139808654785156,
           "chamfer_l1_x1e3": 233.62204432487488
@@ -95,10 +91,8 @@
           "auc_iou25": 98.4375,
           "auc_iou50": 76.5625,
           "auc_iou75": 6.25,
-          "vus_5deg_2cm": 0.0,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_2cm": 0.0,
-          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 40.625,
+          "pose_success_90deg_15cm": 67.1875,
           "mean_rot_deg": 48.84828186035156,
           "mean_trans_cm": 12.906014442443848,
           "chamfer_l1_x1e3": 394.2103683948517
@@ -107,10 +101,8 @@
           "auc_iou25": 98.4375,
           "auc_iou50": 56.25,
           "auc_iou75": 3.125,
-          "vus_5deg_2cm": 0.0,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_2cm": 0.0,
-          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 65.625,
+          "pose_success_90deg_15cm": 76.5625,
           "mean_rot_deg": 37.620147705078125,
           "mean_trans_cm": 11.013992309570312,
           "chamfer_l1_x1e3": 224.67854619026184
@@ -119,10 +111,8 @@
           "auc_iou25": 100.0,
           "auc_iou50": 28.125,
           "auc_iou75": 0.0,
-          "vus_5deg_2cm": 0.0,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_2cm": 0.0,
-          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
           "mean_rot_deg": 144.36029052734375,
           "mean_trans_cm": 27.812164306640625,
           "chamfer_l1_x1e3": 359.14990305900574
@@ -134,12 +124,22 @@
         "ours": {
           "auc_iou25": 92.1875,
           "auc_iou50": 45.3125,
-          "auc_iou75": 0.0
+          "auc_iou75": 0.0,
+          "pose_success_45deg_15cm": 17.1875,
+          "pose_success_90deg_15cm": 31.25,
+          "mean_rot_deg": 51.811241149902344,
+          "mean_trans_cm": 18.653751373291016,
+          "chamfer_l1_x1e3": 266.50798320770264
         },
         "pca_baseline": {
           "auc_iou25": 96.875,
           "auc_iou50": 12.5,
-          "auc_iou75": 0.0
+          "auc_iou75": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 146.88751220703125,
+          "mean_trans_cm": 34.30231475830078,
+          "chamfer_l1_x1e3": 390.5521631240845
         }
       }
     }
