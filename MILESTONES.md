@@ -32,3 +32,8 @@
 - The scaled paper-method model beat the PCA geometry sanity baseline on the seen split (`auc_iou50=49.22` vs `32.03`) and the held-out-family split (`auc_iou50=36.72` vs `12.50`).
 - The method also improved shape completion on the seen split (`chamfer_l1_x1e3=228.51` vs `357.76`), supporting the pose-and-shape core claim on the procedural substitute benchmark.
 - Added an ablation runner for depth-only, no-MoE, and no-shape-supervision variants to target the paper's secondary component claims next.
+
+### [2026-06-23 05:10] - core_claim_plus
+- Job `ed988e45-cac` completed the ablation suite and validated `scores.json`.
+- The ablation artifacts are now scored under `rope_ablation_constraints`, but the scaled procedural benchmark did not reproduce the paper's component ordering: depth-only, no-MoE, and no-shape-supervision variants had higher IoU50 than the full model.
+- Because the component ablations are a negative result on this substitute data, the milestone remains `core_claim_plus` rather than `secondary_claims`.

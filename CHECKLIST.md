@@ -13,4 +13,4 @@
 - [x] Analyze smoke scores and iterate toward `core_claim`
 - [x] Demonstrate `core_claim`
 - [x] Extend validation to held-out shape families
-- [ ] Run component ablations for secondary claims
+- [x] Run component ablations for secondary claims

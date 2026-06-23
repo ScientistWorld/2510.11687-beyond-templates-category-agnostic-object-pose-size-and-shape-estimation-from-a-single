@@ -14,12 +14,18 @@ Job `292da1a7-c5c` trained the scaled paper-method model for 2 epochs, generated
 
 Job `038af28c-73d` trained the residual-head version for 6 epochs, generated seen and held-out-family predictions, and passed `python validate.py --compare`. This establishes `core_claim_plus` on the procedural substitute benchmark because the paper-style method improves over the geometry-only sanity baseline on both the seen core setting and an additional unseen-family setting.
 
-Current reproduced method scores:
+Current reproduced method scores from job `ed988e45-cac`:
 
-- `sope_seen_pose_shape/ours`: `auc_iou50=49.219`, `auc_iou25=99.219`, `auc_iou75=2.344`, `mean_rot_deg=34.308`, `mean_trans_cm=11.140`, `chamfer_l1_x1e3=228.512`.
-- `objaverse_unseen_generalization/ours`: `auc_iou50=36.719`, `auc_iou25=88.281`, `auc_iou75=4.688`.
+- `sope_seen_pose_shape/ours`: `auc_iou50=48.438`, `auc_iou25=97.656`, `auc_iou75=3.125`, `mean_rot_deg=36.618`, `mean_trans_cm=10.946`, `chamfer_l1_x1e3=226.326`.
+- `objaverse_unseen_generalization/ours`: `auc_iou50=36.719`, `auc_iou25=86.719`, `auc_iou75=0.781`.
+- `rope_ablation_constraints/ours`: `auc_iou50=48.438`, `auc_iou25=97.656`, `auc_iou75=3.125`.
+- `rope_ablation_constraints/depth_only`: `auc_iou50=70.312`, `auc_iou25=99.219`, `auc_iou75=10.156`.
+- `rope_ablation_constraints/no_moe`: `auc_iou50=66.406`, `auc_iou25=100.000`, `auc_iou75=5.469`.
+- `rope_ablation_constraints/no_shape_completion`: `auc_iou50=70.312`, `auc_iou25=96.875`, `auc_iou75=4.688`.
 
 The local PCA sanity baseline from the same job had `auc_iou50=32.031` and `chamfer_l1_x1e3=357.763` on seen families, and `auc_iou50=12.500` on unseen families. These comparisons show the implemented RGB-D fusion, tokenization, MoE encoder, and shape branch provide a measurable benefit beyond simple point-cloud geometry.
+
+The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. The scores are still recorded because they make the benchmark more useful, but they do not justify claiming `secondary_claims`.
 
 ## Deviations from Paper
 
@@ -31,7 +37,7 @@ The evaluator uses camera-frame 3D bounding-box overlap computed from predicted 
 
 ## What Remains
 
-Run ablation jobs for depth-only, no-MoE, and no-shape-completion variants and score `rope_ablation_constraints`. If those component checks produce the expected ordering, the reproduction can move from `core_claim_plus` toward `secondary_claims`.
+Higher milestones would require a benchmark or training regime where the paper's component ablations show the same ordering as Table 5. The current environment is complete and reusable at `core_claim_plus`, with ablation artifacts included as diagnostic negative results.
 
 ## Issues Encountered
 
@@ -44,3 +50,5 @@ Job `ee034845-2d2` failed with `zipfile.BadZipFile: Bad CRC-32 for file 'image.n
 Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metrics for an experiment whose paper reference reports IoU only. `eval.metrics` now restricts emitted metrics to those declared for each experiment in `scoring/reference.json`.
 
 Job `038af28c-73d` completed successfully. Its saved scores are numerically far from the paper's full-scale SOPE/ObjaversePose numbers because this reproduction uses a compact procedural substitute, but the direction against the local baseline supports the core methodological claim.
+
+Job `ed988e45-cac` completed successfully and added `rope_ablation_constraints` scores. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. This is documented as a limitation of the scaled procedural setup rather than promoted to a secondary-claim reproduction.

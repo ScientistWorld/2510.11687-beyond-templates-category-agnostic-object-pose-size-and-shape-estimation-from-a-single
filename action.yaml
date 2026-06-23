@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Secondary-claim ablation job: rerun the validated core pipeline, train depth-only/no-MoE/no-shape-supervision variants, and score rope_ablation_constraints."
+notes: "Reached core_claim_plus: the paper-method implementation beats the PCA sanity baseline on seen and held-out procedural splits, and ablation artifacts are scored. Secondary ablation ordering was not reproduced on the scaled substitute benchmark."
