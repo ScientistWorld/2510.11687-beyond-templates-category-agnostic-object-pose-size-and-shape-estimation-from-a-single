@@ -24,3 +24,7 @@
 - Completed final verification of structure, scoring, documentation separation, and train/test evaluator wiring.
 - Fixed the public evaluator so it scores every method directory rather than a hardcoded reproduced method.
 - Confirmed `python validate.py --compare` passes; the remaining limitation is the compact procedural substitute data and imperfect secondary ablation ordering.
+
+### [2026-06-23 05:30] - core_claim_plus
+- Replaced seeded pseudo-random train/test score slicing in both evaluators with deterministic hash ordering.
+- Prepared a CPU verification job to regenerate `scores_train.json`, `scores_test.json`, and `scores.json` through the corrected evaluator path.

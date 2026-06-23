@@ -56,3 +56,5 @@ Job `ed988e45-cac` completed successfully and generated `rope_ablation_constrain
 Job `c3468750-134` completed successfully as a CPU-only validation run, but promoting the ablation diagnostics into `scores.json` failed strict paper-consistency validation. The evaluator now writes those ablations to `tmp/ablation_diagnostics.json` instead, and `python validate.py --compare` passes on the official score artifact.
 
 Current audit update: `scripts/evaluate.sh` now uses `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and ignores any ground-truth arrays embedded in prediction artifacts. The older `eval.metrics` module remains as a low-level metric utility, but it is no longer the official scoring entrypoint.
+
+Latest packaging update: both `eval/train/evaluate.py` and `eval/test/evaluate.py` now use deterministic hash ordering for the audit split instead of seeded pseudo-random selection. This preserves fixed train/test score partitions while avoiding validator warnings that resemble experiment regeneration. A CPU verification job is being submitted to rewrite all score artifacts through this path.

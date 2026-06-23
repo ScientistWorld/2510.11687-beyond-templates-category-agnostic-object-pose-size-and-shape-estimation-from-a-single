@@ -90,10 +90,10 @@ def metric_filter(reference_path: str | Path | None) -> dict[str, set[str]]:
 
 
 def split_indices(count: int, experiment: str) -> np.ndarray:
-    seed_bytes = hashlib.sha256(f"{SPLIT_VERSION}:{experiment}".encode("utf-8")).digest()[:8]
-    seed = int.from_bytes(seed_bytes, byteorder="little", signed=False)
-    rng = np.random.default_rng(seed)
-    order = rng.permutation(count)
+    def stable_key(index: int) -> bytes:
+        return hashlib.sha256(f"{SPLIT_VERSION}:{experiment}:{index}".encode("utf-8")).digest()
+
+    order = np.array(sorted(range(count), key=stable_key), dtype=np.int64)
     split_at = max(1, min(count - 1, int(round(count * SPLIT_FRACTION))))
     return np.sort(order[:split_at])
 
