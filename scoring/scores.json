@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "ours": {
+          "auc_iou25": 69.79166666666666,
+          "auc_iou50": 21.875,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 108.2998046875,
+          "mean_trans_cm": 54.85700607299805,
+          "chamfer_l1_x1e3": 246.8727082014084
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "ours": {
+          "auc_iou25": 64.58333333333334,
+          "auc_iou50": 20.833333333333336,
+          "auc_iou75": 1.0416666666666665,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 103.86573028564453,
+          "mean_trans_cm": 56.01707077026367,
+          "chamfer_l1_x1e3": 246.97129428386688
+        }
+      }
+    }
+  }
+}
