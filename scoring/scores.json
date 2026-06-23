@@ -3,23 +3,55 @@
     "sope_seen_pose_shape": {
       "results": {
         "ours": {
-          "auc_iou25": 99.21875,
-          "auc_iou50": 49.21875,
-          "auc_iou75": 2.34375,
+          "auc_iou25": 97.65625,
+          "auc_iou50": 48.4375,
+          "auc_iou75": 3.125,
           "vus_5deg_2cm": 0.0,
           "vus_10deg_5cm": 0.0,
-          "mean_rot_deg": 34.30815124511719,
-          "mean_trans_cm": 11.140310287475586,
-          "chamfer_l1_x1e3": 228.51192951202393
+          "mean_rot_deg": 36.6177978515625,
+          "mean_trans_cm": 10.945784568786621,
+          "chamfer_l1_x1e3": 226.32630169391632
         }
       }
     },
     "objaverse_unseen_generalization": {
       "results": {
         "ours": {
-          "auc_iou25": 88.28125,
+          "auc_iou25": 86.71875,
           "auc_iou50": 36.71875,
-          "auc_iou75": 4.6875
+          "auc_iou75": 0.78125
+        }
+      }
+    },
+    "rope_ablation_constraints": {
+      "results": {
+        "ours": {
+          "auc_iou25": 97.65625,
+          "auc_iou50": 48.4375,
+          "auc_iou75": 3.125,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_5cm": 0.0
+        },
+        "depth_only": {
+          "auc_iou25": 99.21875,
+          "auc_iou50": 70.3125,
+          "auc_iou75": 10.15625,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_5cm": 0.0
+        },
+        "no_moe": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 66.40625,
+          "auc_iou75": 5.46875,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_5cm": 0.0
+        },
+        "no_shape_completion": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 70.3125,
+          "auc_iou75": 4.6875,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_5cm": 0.0
         }
       }
     }
