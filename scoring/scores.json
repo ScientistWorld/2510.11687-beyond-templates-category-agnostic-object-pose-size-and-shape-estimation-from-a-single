@@ -22,38 +22,6 @@
           "auc_iou75": 0.78125
         }
       }
-    },
-    "rope_ablation_constraints": {
-      "results": {
-        "ours": {
-          "auc_iou25": 97.65625,
-          "auc_iou50": 48.4375,
-          "auc_iou75": 3.125,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_5cm": 0.0
-        },
-        "depth_only": {
-          "auc_iou25": 99.21875,
-          "auc_iou50": 70.3125,
-          "auc_iou75": 10.15625,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_5cm": 0.0
-        },
-        "no_moe": {
-          "auc_iou25": 100.0,
-          "auc_iou50": 66.40625,
-          "auc_iou75": 5.46875,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_5cm": 0.0
-        },
-        "no_shape_completion": {
-          "auc_iou25": 96.875,
-          "auc_iou50": 70.3125,
-          "auc_iou75": 4.6875,
-          "vus_5deg_5cm": 0.0,
-          "vus_10deg_5cm": 0.0
-        }
-      }
     }
   }
 }

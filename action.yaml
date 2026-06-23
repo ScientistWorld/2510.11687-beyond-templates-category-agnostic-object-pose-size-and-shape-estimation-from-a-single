@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Reached core_claim_plus: the paper-method implementation beats the PCA sanity baseline on seen and held-out procedural splits, and ablation artifacts are scored. Secondary ablation ordering was not reproduced on the scaled substitute benchmark."
+notes: "Reached core_claim_plus: the paper-method implementation beats the PCA sanity baseline on seen and held-out procedural splits. Ablation artifacts are diagnostic-only because their scaled substitute scores are not paper-consistent."

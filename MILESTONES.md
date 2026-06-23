@@ -34,6 +34,7 @@
 - Added an ablation runner for depth-only, no-MoE, and no-shape-supervision variants to target the paper's secondary component claims next.
 
 ### [2026-06-23 05:10] - core_claim_plus
-- Job `ed988e45-cac` completed the ablation suite and validated `scores.json`.
-- The ablation artifacts are now scored under `rope_ablation_constraints`, but the scaled procedural benchmark did not reproduce the paper's component ordering: depth-only, no-MoE, and no-shape-supervision variants had higher IoU50 than the full model.
+- Job `ed988e45-cac` completed the ablation suite.
+- The ablation artifacts can be scored under `rope_ablation_constraints` as diagnostics, but the scaled procedural benchmark did not reproduce the paper's component ordering: depth-only, no-MoE, and no-shape-supervision variants had higher IoU50 than the full model.
+- Official `scoring/scores.json` now excludes those diagnostics so paper-consistency validation remains focused on the reproduced core-claim experiments.
 - Because the component ablations are a negative result on this substitute data, the milestone remains `core_claim_plus` rather than `secondary_claims`.

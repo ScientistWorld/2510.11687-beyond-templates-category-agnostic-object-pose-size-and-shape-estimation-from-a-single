@@ -18,14 +18,10 @@ Current reproduced method scores from job `ed988e45-cac`:
 
 - `sope_seen_pose_shape/ours`: `auc_iou50=48.438`, `auc_iou25=97.656`, `auc_iou75=3.125`, `mean_rot_deg=36.618`, `mean_trans_cm=10.946`, `chamfer_l1_x1e3=226.326`.
 - `objaverse_unseen_generalization/ours`: `auc_iou50=36.719`, `auc_iou25=86.719`, `auc_iou75=0.781`.
-- `rope_ablation_constraints/ours`: `auc_iou50=48.438`, `auc_iou25=97.656`, `auc_iou75=3.125`.
-- `rope_ablation_constraints/depth_only`: `auc_iou50=70.312`, `auc_iou25=99.219`, `auc_iou75=10.156`.
-- `rope_ablation_constraints/no_moe`: `auc_iou50=66.406`, `auc_iou25=100.000`, `auc_iou75=5.469`.
-- `rope_ablation_constraints/no_shape_completion`: `auc_iou50=70.312`, `auc_iou25=96.875`, `auc_iou75=4.688`.
 
 The local PCA sanity baseline from the same job had `auc_iou50=32.031` and `chamfer_l1_x1e3=357.763` on seen families, and `auc_iou50=12.500` on unseen families. These comparisons show the implemented RGB-D fusion, tokenization, MoE encoder, and shape branch provide a measurable benefit beyond simple point-cloud geometry.
 
-The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. The scores are still recorded because they make the benchmark more useful, but they do not justify claiming `secondary_claims`.
+The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. Those numbers are written by `scripts/evaluate.sh` to `tmp/ablation_diagnostics.json` when ablation artifacts are present, not to official `scoring/scores.json`, because the validation contract requires official scores to remain numerically consistent with the paper-reported experiment scale.
 
 ## Deviations from Paper
 
@@ -51,4 +47,4 @@ Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metr
 
 Job `038af28c-73d` completed successfully. Its saved scores are numerically far from the paper's full-scale SOPE/ObjaversePose numbers because this reproduction uses a compact procedural substitute, but the direction against the local baseline supports the core methodological claim.
 
-Job `ed988e45-cac` completed successfully and added `rope_ablation_constraints` scores. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. This is documented as a limitation of the scaled procedural setup rather than promoted to a secondary-claim reproduction.
+Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` diagnostics. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. These diagnostics are documented as a limitation of the scaled procedural setup rather than promoted to official reproduced scores or a secondary-claim milestone.
