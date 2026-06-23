@@ -15,3 +15,8 @@
 - Fixed `reference.json` to remove inferred or copied values that were not actually reported by the paper.
 - Kept PCA baseline evaluation as a local sanity check outside the primary `scores.json` comparison contract.
 - Added a run preflight so the main reproduction cannot silently fall back when local CLIP visual-backbone files are missing.
+
+### [2026-06-23 04:05] - none
+- Reviewed failed job `ee034845-2d2`; setup, data generation, PCA prediction, and CLIP loading worked.
+- Method training crashed in a DataLoader worker because `.npz` zip handles were shared across workers.
+- Fixed dataset loading to eagerly materialize arrays and made smoke runs clear stale artifacts before starting.

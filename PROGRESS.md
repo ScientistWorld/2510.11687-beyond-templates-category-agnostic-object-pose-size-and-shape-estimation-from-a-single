@@ -10,7 +10,7 @@ Continuation audit on 2026-06-23 confirmed the method/eval separation and tighte
 
 ## Results Achieved
 
-No compute job has completed yet. The current turn is submitting the first GPU test run to train and evaluate the full model against the PCA baseline.
+Job `ee034845-2d2` completed setup, generated the procedural data, and wrote PCA baseline predictions, but failed before the method completed its first training epoch. No method prediction artifact or `scoring/scores.json` exists yet, so no milestone above `none` is claimed.
 
 ## Deviations from Paper
 
@@ -22,10 +22,12 @@ The evaluator uses camera-frame 3D bounding-box overlap computed from predicted 
 
 ## What Remains
 
-Run the submitted job, inspect `scoring/scores.json`, and iterate if the method does not beat the PCA baseline on the primary metrics. After a successful core result, add ablation jobs for depth-only, no-MoE, and no-shape-completion variants.
+Rerun the smoke job after the eager `.npz` loading fix, inspect `scoring/scores.json`, and iterate if the method does not beat the PCA baseline on the primary metrics. After a successful core result, add ablation jobs for depth-only, no-MoE, and no-shape-completion variants.
 
 ## Issues Encountered
 
 The login-node Python environment lacks `numpy`, so local smoke execution was limited. Dependencies are declared in `environment/setup.sh` and will be installed in the job container.
 
 The first audit found two packaging issues before any completed run: baseline predictions were being written into the primary score file under method names absent from `reference.json`, and some reference metrics were inferred rather than reported by the paper. Both were fixed before submitting the first smoke job.
+
+Job `ee034845-2d2` failed with `zipfile.BadZipFile: Bad CRC-32 for file 'image.npy'` from PyTorch DataLoader workers reading a shared open `.npz` archive. `PoseShapeDataset` now materializes archive arrays during initialization, and `scripts/run.sh` clears stale generated data/predictions before each smoke run.

@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke job: install container deps, generate procedural RGB-D pose/shape data, run PCA baseline, train the scaled paper-method model for 3 epochs, write predictions, and evaluate artifacts."
+notes: "Retry GPU smoke job after eager npz loading fix: regenerate data, run PCA sanity baseline, train scaled paper-method model for 2 epochs, write predictions, and evaluate artifacts."

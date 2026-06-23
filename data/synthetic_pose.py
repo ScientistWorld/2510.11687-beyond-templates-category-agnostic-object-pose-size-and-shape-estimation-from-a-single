@@ -186,7 +186,12 @@ def generate_dataset(out_dir: str | Path, train: int = 1600, val: int = 320, tes
 
 class PoseShapeDataset(Dataset):
     def __init__(self, root: str | Path, split: str):
-        self.data = np.load(Path(root) / f"{split}.npz", allow_pickle=False)
+        path = Path(root) / f"{split}.npz"
+        with np.load(path, allow_pickle=False) as data:
+            # DataLoader workers cannot safely share the ZipExtFile handles
+            # inside an npz archive. The scaled benchmark fits in memory, so
+            # materialize arrays once and let workers receive normal ndarrays.
+            self.data = {key: data[key] for key in data.files}
 
     def __len__(self) -> int:
         return int(self.data["points"].shape[0])
