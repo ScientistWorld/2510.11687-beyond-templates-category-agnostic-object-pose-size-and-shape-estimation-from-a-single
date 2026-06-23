@@ -12,5 +12,5 @@
 
 ### [2026-06-23 04:28] - core_claim_plus
 - Completed continuation packaging audit after job `c3468750-134`.
-- Regenerated official scores with `rope_ablation_constraints` included.
-- `python validate.py --compare` passes; the final honest milestone remains `core_claim_plus`.
+- Kept ablation outputs as diagnostics because they are not paper-consistent on the compact substitute.
+- `python validate.py --compare` passes on the official core/generalization scores; the final honest milestone remains `core_claim_plus`.

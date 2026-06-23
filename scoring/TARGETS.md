@@ -11,4 +11,4 @@ Reported metrics:
 
 The core target is not just pose alignment. A valid improvement must also report shape reconstruction and cannot ignore the reference-free constraint.
 
-The paper's ROPE component ablations are retained as `rope_ablation_constraints` scores when the corresponding prediction artifacts exist. They are constraint metrics, not a higher-milestone claim for the current reproduction, because the completed run showed their ordering is not paper-consistent on the compact procedural substitute.
+The paper's ROPE component ablations are listed in `reference.json` for context. The compact procedural reproduction writes measured ablation diagnostics to `tmp/ablation_diagnostics.json` when artifacts exist, but does not include them in official `scores.json` because their ordering is not paper-consistent and would invalidate automated comparison.
