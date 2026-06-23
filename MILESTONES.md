@@ -19,4 +19,4 @@
 - Kept ablation evaluation available through `tmp/ablation_diagnostics.json` while preserving paper-consistent official scores for the core and held-out-family experiments.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require public SOPE/ROPE/HANDAL or a larger substitute where the component ablations reproduce the paper's ordering.
+- Completed at milestone `core_claim_plus`.
