@@ -6,8 +6,8 @@ Pose and size are evaluated with 3D bounding-box IoU success rates at 0.25, 0.50
 
 ## Baselines and Targets
 
-The paper reports SOPE, ROPE, ObjaversePose, and HANDAL results. This reproduction records the paper targets in `scoring/reference.json` and uses a PCA partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free RGB-D model improves pose-size alignment and shape completion over a geometry-only baseline on the procedural seen and held-out splits.
+The published targets for comparable pose, size, and shape metrics are recorded in `scoring/reference.json`. This gym also includes a simple partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free solver improves pose-size alignment and shape completion on the procedural seen and held-out splits.
 
 ## Evaluation Protocol
 
-Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing predicted rotation, translation, size, and dense shape along with ground truth. `scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.
+Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing `pred_rotation`, `pred_translation`, `pred_size`, and `pred_dense`. `scripts/evaluate.sh` reads these artifacts, reloads trusted labels from `data/procedural_pose`, and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.

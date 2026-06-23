@@ -19,3 +19,8 @@
 - Audited the scoring entrypoint and found that `scripts/evaluate.sh` still used an older artifact evaluator that trusted ground-truth arrays saved beside predictions.
 - Rewired the official evaluator to use `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and scores only the held-out half of each test split.
 - Submitted a CPU validation job to regenerate `scoring/scores.json` through the corrected scoring path.
+
+### [2026-06-23 05:24] - core_claim_plus
+- Completed final verification of structure, scoring, documentation separation, and train/test evaluator wiring.
+- Fixed the public evaluator so it scores every method directory rather than a hardcoded reproduced method.
+- Confirmed `python validate.py --compare` passes; the remaining limitation is the compact procedural substitute data and imperfect secondary ablation ordering.

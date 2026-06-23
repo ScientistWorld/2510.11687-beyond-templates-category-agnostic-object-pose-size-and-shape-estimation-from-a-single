@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged download script now uses a real public CLIP fetch and removes the dead optional RADIO fetch comment."
+notes: "Final verification passed after fixing reusable evaluation and method-agnostic documentation; ready with synthetic-data limitation."
