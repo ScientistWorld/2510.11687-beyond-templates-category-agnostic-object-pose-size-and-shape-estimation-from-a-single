@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Pose and size are evaluated with 3D bounding-box IoU success rates at 0.25, 0.50, and 0.75. Rotation and translation are evaluated with joint success rates at 5 degrees / 2 cm and 10 degrees / 5 cm, plus mean rotation error in degrees and mean translation error in centimeters. Shape completion is evaluated with L1 Chamfer distance multiplied by 1000.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper reports SOPE, ROPE, ObjaversePose, and HANDAL results. This reproduction records the paper targets in `scoring/reference.json` and uses a PCA partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free RGB-D model improves pose-size alignment and shape completion over a geometry-only baseline on the procedural seen and held-out splits.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing predicted rotation, translation, size, and dense shape along with ground truth. `scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.

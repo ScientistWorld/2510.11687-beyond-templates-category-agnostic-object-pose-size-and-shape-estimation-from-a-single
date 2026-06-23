@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The workspace now contains a scaled, reusable reproduction environment. The method implementation in `method/` follows the paper's computational structure: frozen dense visual features, point-wise RGB-D fusion, DGCNN-style graph tokenization, Transformer blocks with top-2 MoE routing, direct 6D pose/translation/size regression, and a shape branch with candidate prediction, confidence selection, and local folding refinement.
 
-## Results
+`data/synthetic_pose.py` generates a compact procedural RGB-D benchmark with seen and held-out shape families. `baseline/pca_baseline.py` provides a geometry-only baseline, and `eval/metrics.py` scores saved prediction artifacts without importing method code.
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+## Results Achieved
 
-## Remaining
-
-<!-- What still needs to be done to reach higher milestones. -->
-
-## Issues
-
-<!-- Blockers, bugs, or difficulties encountered. -->
+No compute job has completed yet. The current turn is submitting the first GPU test run to train and evaluate the full model against the PCA baseline.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
+The official method code and checkpoint are not released. ObjaversePose is described as future release material and could not be found publicly. Full SOPE/ROPE/HANDAL reproduction is possible in principle for later work, but the first runnable environment uses a procedural substitute to validate the core computation under the same input/output contract.
 
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
+The default visual backbone is CLIP-L/14 from the paper's own visual-backbone ablation family rather than RADIOv2.5-L. The RADIOv2.5-L URL was verified and documented in `scripts/download.sh` for future extension, but the current implementation uses CLIP hidden patch features because they are already available in the shared cache and simpler to run offline.
 
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
+The evaluator uses camera-frame 3D bounding-box overlap computed from predicted pose and size, joint pose thresholds, and Chamfer-L1. It is designed to match the paper's metric intent, though the procedural split is not numerically comparable to SOPE/ROPE.
 
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
+## What Remains
 
+Run the submitted job, inspect `scoring/scores.json`, and iterate if the method does not beat the PCA baseline on the primary metrics. After a successful core result, add ablation jobs for depth-only, no-MoE, and no-shape-completion variants.
+
+## Issues Encountered
+
+The login-node Python environment lacks `numpy`, so local smoke execution was limited. Dependencies are declared in `environment/setup.sh` and will be installed in the job container.

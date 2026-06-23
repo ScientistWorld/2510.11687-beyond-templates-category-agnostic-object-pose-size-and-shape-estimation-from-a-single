@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "description": "SOPE seen-category pose, size, and shape estimation reported in the paper's Table 1 and Table 4.",
+      "weight": 0.55,
+      "primary_metric": "auc_iou50",
+      "metrics": {
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.5},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4},
+        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.5},
+        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.5},
+        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.3},
+        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3},
+        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.6}
+      },
+      "results": {
+        "genpose_plus_plus": {"type": "baseline", "auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14, "chamfer_l1_x1e3": 24.41},
+        "ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93}
+      }
+    },
+    "rope_ablation_constraints": {
+      "description": "ROPE ablation constraints from Table 5: RGB-depth fusion, MoE, and shape supervision should improve pose metrics without changing the task.",
+      "weight": 0.25,
+      "primary_metric": "auc_iou50",
+      "metrics": {
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.5},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4},
+        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.4},
+        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.4},
+        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.2},
+        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.2},
+        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.3}
+      },
+      "results": {
+        "ours": {"type": "proposed", "auc_iou25": 44.9, "auc_iou50": 26.1, "auc_iou75": 4.9, "vus_5deg_2cm": 10.1, "vus_10deg_5cm": 20.0, "mean_rot_deg": 27.7, "mean_trans_cm": 1.25, "chamfer_l1_x1e3": 5.93},
+        "depth_only": {"type": "proposed", "auc_iou25": 32.5, "auc_iou50": 15.2, "auc_iou75": 1.8, "vus_5deg_2cm": 6.0, "vus_10deg_5cm": 13.1, "mean_rot_deg": 35.0, "mean_trans_cm": 1.6, "chamfer_l1_x1e3": 7.0},
+        "no_moe": {"type": "proposed", "auc_iou25": 41.0, "auc_iou50": 24.0, "auc_iou75": 3.9, "vus_5deg_2cm": 8.7, "vus_10deg_5cm": 17.8, "mean_rot_deg": 30.0, "mean_trans_cm": 1.4, "chamfer_l1_x1e3": 6.2},
+        "no_shape_completion": {"type": "proposed", "auc_iou25": 38.5, "auc_iou50": 22.2, "auc_iou75": 3.3, "vus_5deg_2cm": 7.9, "vus_10deg_5cm": 16.0, "mean_rot_deg": 31.0, "mean_trans_cm": 1.5, "chamfer_l1_x1e3": 100.0}
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "description": "Unseen-category 3D IoU generalization inspired by ObjaversePose no-occlusion results in Table 2.",
+      "weight": 0.20,
+      "primary_metric": "auc_iou50",
+      "metrics": {
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.7},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.3},
+        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.3},
+        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.3},
+        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.2},
+        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.2},
+        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "genpose_plus_plus": {"type": "baseline", "auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8, "vus_5deg_2cm": 0.0, "vus_10deg_5cm": 0.0, "mean_rot_deg": 45.0, "mean_trans_cm": 3.0, "chamfer_l1_x1e3": 24.41},
+        "ours": {"type": "proposed", "auc_iou25": 42.2, "auc_iou50": 23.1, "auc_iou75": 3.6, "vus_5deg_2cm": 0.0, "vus_10deg_5cm": 0.0, "mean_rot_deg": 30.0, "mean_trans_cm": 2.0, "chamfer_l1_x1e3": 5.93}
+      }
+    }
+  }
+}

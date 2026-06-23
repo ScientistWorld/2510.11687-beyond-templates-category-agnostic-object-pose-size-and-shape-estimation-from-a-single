@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Estimate an object's 6D pose, 3D size, and complete 3D shape from a single segmented RGB-D observation. A valid solver receives one RGB crop, a partial object point cloud, and point-to-image correspondences, then predicts the object rotation, translation, metric extents, and a dense complete point cloud.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Robots and embodied systems need object geometry and pose for grasping, manipulation, and scene understanding. Practical systems should work for many categories without instance-specific CAD models, templates, reference views, or category labels at test time.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should produce accurate 3D bounding-box alignment, low rotation and translation error, and faithful complete shape reconstruction on seen and held-out object families. It should also preserve the reference-free constraint: no test-time object model, category label, or reference image is allowed.

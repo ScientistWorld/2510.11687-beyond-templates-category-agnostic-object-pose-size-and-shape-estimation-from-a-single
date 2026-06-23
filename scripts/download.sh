@@ -1,30 +1,16 @@
-#!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+#!/usr/bin/env bash
+# Estimated download size: optional CLIP-L/14 weights ~1.7 GB; RADIOv2.5-L ~1.1 GB if enabled manually.
+# Dataset for the default reproduction is generated locally and is tracked/reproducible from data/synthetic_pose.py.
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-set -e
+mkdir -p data/downloads
 
-cd "$(dirname "$0")"
+if [ ! -e data/downloads/clip-vit-large-patch14 ]; then
+  huggingface-cli download openai/clip-vit-large-patch14 --local-dir data/downloads/clip-vit-large-patch14
+fi
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+# Verified reachable on 2026-06-23; not required by the default scaled job because CLIP is used as the
+# paper-supported visual-backbone substitute. Uncomment to use RADIO weights in future extensions.
+# [ -e data/downloads/radio-v2.5-l_half.pth.tar ] || wget -O data/downloads/radio-v2.5-l_half.pth.tar \
+#   "https://huggingface.co/nvidia/RADIO/resolve/main/radio-v2.5-l_half.pth.tar?download=true"
