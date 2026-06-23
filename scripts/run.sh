@@ -2,6 +2,5 @@
 set -euo pipefail
 cd /home/user
 
-# This submission is a lightweight packaging check: regenerate official scores
-# from the completed prediction artifacts after the evaluator contract update.
-scripts/evaluate.sh
+scripts/evaluate_train.sh /home/user/checkpoints
+scripts/evaluate_test.sh /home/user/checkpoints
