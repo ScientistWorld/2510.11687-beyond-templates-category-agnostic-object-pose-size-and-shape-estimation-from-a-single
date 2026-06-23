@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim_plus
-notes: "Reached core_claim_plus: the paper-method implementation beats the PCA sanity baseline on seen and held-out procedural splits. Ablation artifacts are diagnostic-only because their scaled substitute scores are not paper-consistent."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
