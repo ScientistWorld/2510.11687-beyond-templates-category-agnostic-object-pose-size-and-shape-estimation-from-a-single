@@ -6,7 +6,7 @@ Measures pose, size, and complete-shape prediction on object families seen durin
 
 ## rope_ablation_constraints
 
-Records the paper's ablation targets for the components that should matter: RGB-depth input, expert routing, and shape supervision. The current procedural reproduction writes these results as diagnostics, not official scores, because the ablation magnitudes did not match the paper closely enough for automated paper-consistency validation.
+Records the paper's ablation targets for the components that should matter: RGB-depth input, expert routing, and shape supervision. The current procedural reproduction includes these results when prediction artifacts exist, but treats them as a negative secondary result because the ablation ordering did not match the paper closely enough to support the secondary claim.
 
 ## objaverse_unseen_generalization
 

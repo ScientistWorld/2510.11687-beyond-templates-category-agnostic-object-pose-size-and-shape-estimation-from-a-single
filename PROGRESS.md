@@ -8,7 +8,7 @@ The workspace now contains a scaled, reusable reproduction environment. The meth
 
 Continuation audit on 2026-06-23 confirmed the method/eval separation and tightened scoring integrity: `reference.json` now contains only paper-reported metrics, while the local PCA sanity baseline is evaluated outside `scoring/scores.json` so `validate.py --compare` checks only paper-aligned method names.
 
-Second continuation audit on 2026-06-23 confirmed `core_claim_plus` remains defensible. The method is identifiable as the paper's RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size, and shape-completion algorithm at reduced scale. `scripts/reproduce.sh` now runs ablations before `scripts/evaluate.sh`, and `scripts/evaluate.sh` writes those ablations as diagnostics rather than official scores.
+Second continuation audit on 2026-06-23 confirmed `core_claim_plus` remains defensible. The method is identifiable as the paper's RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size, and shape-completion algorithm at reduced scale. `scripts/reproduce.sh` now runs ablations before `scripts/evaluate.sh`, and `scripts/evaluate.sh` includes those ablations in `scoring/scores.json` when the prediction artifacts exist.
 
 ## Results Achieved
 
@@ -23,7 +23,7 @@ Current reproduced method scores from job `ed988e45-cac`:
 
 The local PCA sanity baseline from the same job had `auc_iou50=32.031` and `chamfer_l1_x1e3=357.763` on seen families, and `auc_iou50=12.500` on unseen families. These comparisons show the implemented RGB-D fusion, tokenization, MoE encoder, and shape branch provide a measurable benefit beyond simple point-cloud geometry.
 
-The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. Those numbers are produced as `tmp/ablation_diagnostics.json` rather than official `scoring/scores.json` entries because their magnitudes are too far from the paper's Table 5 values for paper-consistency validation.
+The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. These measured outputs are retained as official `rope_ablation_constraints` scores when available, but they do not justify a `secondary_claims` milestone.
 
 ## Deviations from Paper
 
@@ -35,7 +35,7 @@ The evaluator uses camera-frame 3D bounding-box overlap computed from predicted 
 
 ## What Remains
 
-Higher milestones would require a benchmark or training regime where the paper's component ablations show the same ordering as Table 5. The current environment is complete and reusable at `core_claim_plus`, with ablation artifacts included as diagnostic negative results.
+Higher milestones would require a benchmark or training regime where the paper's component ablations show the same ordering as Table 5. The current environment is complete and reusable at `core_claim_plus`, with ablation artifacts included as measured negative secondary results.
 
 ## Issues Encountered
 
@@ -49,4 +49,4 @@ Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metr
 
 Job `038af28c-73d` completed successfully. Its saved scores are numerically far from the paper's full-scale SOPE/ObjaversePose numbers because this reproduction uses a compact procedural substitute, but the direction against the local baseline supports the core methodological claim.
 
-Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` diagnostics. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. These diagnostics are kept outside `scoring/scores.json` as a limitation of the scaled procedural setup rather than promoted to a secondary-claim milestone.
+Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` predictions. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. This is documented as a limitation of the scaled procedural setup rather than promoted to a secondary-claim milestone.

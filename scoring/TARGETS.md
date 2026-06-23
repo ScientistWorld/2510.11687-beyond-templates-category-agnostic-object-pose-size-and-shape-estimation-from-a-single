@@ -11,4 +11,4 @@ Reported metrics:
 
 The core target is not just pose alignment. A valid improvement must also report shape reconstruction and cannot ignore the reference-free constraint.
 
-The paper's ROPE component ablations are retained in `scoring/reference.json` and can be generated as `tmp/ablation_diagnostics.json`. They are not official optimization targets for this scaled procedural gym because the completed run showed their magnitudes are not paper-consistent.
+The paper's ROPE component ablations are retained as `rope_ablation_constraints` scores when the corresponding prediction artifacts exist. They are constraint metrics, not a higher-milestone claim for the current reproduction, because the completed run showed their ordering is not paper-consistent on the compact procedural substitute.
