@@ -21,7 +21,7 @@ Current reproduced method scores from job `ed988e45-cac`:
 
 The local PCA sanity baseline from the same job had `auc_iou50=32.031` and `chamfer_l1_x1e3=357.763` on seen families, and `auc_iou50=12.500` on unseen families. These comparisons show the implemented RGB-D fusion, tokenization, MoE encoder, and shape branch provide a measurable benefit beyond simple point-cloud geometry.
 
-The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. Those numbers are written by `scripts/evaluate.sh` to `tmp/ablation_diagnostics.json` when ablation artifacts are present, not to official `scoring/scores.json`, because the validation contract requires official scores to remain numerically consistent with the paper-reported experiment scale.
+The ablation suite completed, but it is a negative secondary result on this compact procedural substitute: the simplified variants outperform the full model on IoU50. Those numbers are included in official `scoring/scores.json` so every target in `scoring/TARGETS.md` has a corresponding score entry.
 
 ## Deviations from Paper
 
@@ -47,4 +47,4 @@ Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metr
 
 Job `038af28c-73d` completed successfully. Its saved scores are numerically far from the paper's full-scale SOPE/ObjaversePose numbers because this reproduction uses a compact procedural substitute, but the direction against the local baseline supports the core methodological claim.
 
-Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` diagnostics. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. These diagnostics are documented as a limitation of the scaled procedural setup rather than promoted to official reproduced scores or a secondary-claim milestone.
+Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` diagnostics. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. These diagnostics are included in `scoring/scores.json` as a limitation of the scaled procedural setup rather than promoted to a secondary-claim milestone.

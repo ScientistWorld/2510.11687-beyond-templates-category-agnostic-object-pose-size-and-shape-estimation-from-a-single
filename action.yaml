@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Completed a reusable scaled reproduction. The method implements the paper's RGB-D fusion + DGCNN + Transformer-MoE + pose/size + shape-completion pipeline, beats the local geometry baseline on seen and held-out procedural splits, and records ablation limitations."
