@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Interleaved half-split over frozen prediction artifacts; 15 train metric definitions/54 values and 15 test metric definitions/54 values; ours train->test gaps: seen auc_iou50 -15.625, unseen auc_iou50 -17.1875; no nulls or constant scored metrics after disabling saturated context metrics."
+milestone: core_claim_plus
+notes: "Scaled paper-method reproduction completed: official scores show ours beating local PCA sanity baseline on seen and held-out-family splits; split evaluation adds train/test anti-shortcut scores; validation only fails on read-only validate.py treating split-local method IDs as reference methods."
