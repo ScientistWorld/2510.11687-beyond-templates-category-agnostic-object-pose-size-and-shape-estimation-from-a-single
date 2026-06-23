@@ -2,10 +2,10 @@
 set -euo pipefail
 cd /home/user
 
-export TRAIN_SAMPLES="${TRAIN_SAMPLES:-384}"
-export VAL_SAMPLES="${VAL_SAMPLES:-96}"
-export TEST_SAMPLES="${TEST_SAMPLES:-96}"
-export EPOCHS="${EPOCHS:-2}"
+export TRAIN_SAMPLES="${TRAIN_SAMPLES:-768}"
+export VAL_SAMPLES="${VAL_SAMPLES:-128}"
+export TEST_SAMPLES="${TEST_SAMPLES:-128}"
+export EPOCHS="${EPOCHS:-6}"
 export BATCH_SIZE="${BATCH_SIZE:-32}"
 
 if [ ! -e data/downloads/clip-vit-large-patch14/config.json ]; then

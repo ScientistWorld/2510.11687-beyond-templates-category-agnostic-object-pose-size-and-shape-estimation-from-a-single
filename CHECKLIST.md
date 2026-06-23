@@ -9,5 +9,6 @@
 - [x] Implement artifact-based evaluator
 - [x] Package scripts and container setup
 - [x] Audit continued workspace scoring integrity
-- [ ] Run first compute job end to end
-- [ ] Analyze scores and iterate toward `core_claim`
+- [x] Run first method training and prediction job
+- [x] Analyze smoke scores and iterate toward `core_claim`
+- [ ] Demonstrate `core_claim`

@@ -188,6 +188,9 @@ class PoseShapeNet(nn.Module):
         self.register_buffer("fold_grid", grid)
 
     def forward(self, image: torch.Tensor, points: torch.Tensor, uv: torch.Tensor) -> dict[str, torch.Tensor]:
+        point_center = points.mean(dim=1)
+        centered_points = points - point_center[:, None, :]
+        point_extent = centered_points.abs().quantile(0.95, dim=1) * 2.0
         feats = []
         if self.use_rgb:
             feats.append(gather_point_features(self.visual(image), uv))
@@ -198,7 +201,7 @@ class PoseShapeNet(nn.Module):
         global_feat = tokens.max(dim=1).values
         pose = self.pose(global_feat)
         coarse_candidates = self.candidate(global_feat).reshape(points.shape[0], 256, 3)
-        pool = torch.cat([coarse_candidates, points[:, :256]], dim=1)
+        pool = torch.cat([coarse_candidates, centered_points[:, :256]], dim=1)
         scores = self.rank(pool).squeeze(-1)
         idx = scores.topk(128, dim=1).indices
         batch = torch.arange(points.shape[0], device=points.device).view(-1, 1)
@@ -208,11 +211,13 @@ class PoseShapeNet(nn.Module):
         grid = self.fold_grid.view(1, 1, 4, 2).expand(points.shape[0], coarse.shape[1], -1, -1)
         dense = p + self.fold(torch.cat([g, p, grid], dim=-1)).reshape(points.shape[0], -1, 4, 3)
         dense = dense.reshape(points.shape[0], -1, 3)
+        translation = point_center + 0.35 * torch.tanh(pose[:, 6:9])
+        size = torch.clamp(point_extent + 0.35 * torch.tanh(pose[:, 9:12]), min=0.05)
         return {
             "rotation6d": pose[:, :6],
             "rotation": rotation_6d_to_matrix(pose[:, :6]),
-            "translation": pose[:, 6:9],
-            "size": F.softplus(pose[:, 9:12]) + 1e-3,
+            "translation": translation,
+            "size": size,
             "coarse": coarse,
             "dense": dense,
         }

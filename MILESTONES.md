@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -20,3 +20,9 @@
 - Reviewed failed job `ee034845-2d2`; setup, data generation, PCA prediction, and CLIP loading worked.
 - Method training crashed in a DataLoader worker because `.npz` zip handles were shared across workers.
 - Fixed dataset loading to eagerly materialize arrays and made smoke runs clear stale artifacts before starting.
+
+### [2026-06-23 04:25] - method_runs
+- Job `292da1a7-c5c` trained the scaled paper-method model for 2 epochs and wrote method predictions for seen and unseen procedural splits.
+- Evaluation from saved artifacts completed; schema validation initially failed because extra unseen metrics were emitted, then `scores.json` was filtered to the reference contract.
+- Smoke scores showed the method already improves over the PCA baseline on unseen IoU50 and Chamfer but not yet on seen IoU50, so `core_claim` is not claimed.
+- Added reference-aware metric filtering and residual pose/size heads around observed point-cloud geometry before submitting a longer core-claim run.

@@ -10,7 +10,14 @@ Continuation audit on 2026-06-23 confirmed the method/eval separation and tighte
 
 ## Results Achieved
 
-Job `ee034845-2d2` completed setup, generated the procedural data, and wrote PCA baseline predictions, but failed before the method completed its first training epoch. No method prediction artifact or `scoring/scores.json` exists yet, so no milestone above `none` is claimed.
+Job `292da1a7-c5c` trained the scaled paper-method model for 2 epochs, generated predictions, and produced valid scored artifacts after filtering metrics to the reference schema. This establishes `method_runs`.
+
+Current reproduced scores from the smoke run:
+
+- `sope_seen_pose_shape/ours`: `auc_iou50=21.875`, `auc_iou25=69.792`, `chamfer_l1_x1e3=246.873`.
+- `objaverse_unseen_generalization/ours`: `auc_iou50=20.833`, `auc_iou25=64.583`.
+
+The local PCA sanity baseline from the same job had `auc_iou50=34.375` on seen families and `13.542` on unseen families. The method is better on unseen IoU50 and shape Chamfer, but not yet on the seen primary metric, so `core_claim` is not claimed.
 
 ## Deviations from Paper
 
@@ -22,7 +29,7 @@ The evaluator uses camera-frame 3D bounding-box overlap computed from predicted 
 
 ## What Remains
 
-Rerun the smoke job after the eager `.npz` loading fix, inspect `scoring/scores.json`, and iterate if the method does not beat the PCA baseline on the primary metrics. After a successful core result, add ablation jobs for depth-only, no-MoE, and no-shape-completion variants.
+Run the longer residual-head experiment and inspect whether the method beats the PCA sanity baseline on the seen primary metric while retaining its unseen and shape advantages. After a successful core result, add ablation jobs for depth-only, no-MoE, and no-shape-completion variants.
 
 ## Issues Encountered
 
@@ -31,3 +38,5 @@ The login-node Python environment lacks `numpy`, so local smoke execution was li
 The first audit found two packaging issues before any completed run: baseline predictions were being written into the primary score file under method names absent from `reference.json`, and some reference metrics were inferred rather than reported by the paper. Both were fixed before submitting the first smoke job.
 
 Job `ee034845-2d2` failed with `zipfile.BadZipFile: Bad CRC-32 for file 'image.npy'` from PyTorch DataLoader workers reading a shared open `.npz` archive. `PoseShapeDataset` now materializes archive arrays during initialization, and `scripts/run.sh` clears stale generated data/predictions before each smoke run.
+
+Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metrics for an experiment whose paper reference reports IoU only. `eval.metrics` now restricts emitted metrics to those declared for each experiment in `scoring/reference.json`.

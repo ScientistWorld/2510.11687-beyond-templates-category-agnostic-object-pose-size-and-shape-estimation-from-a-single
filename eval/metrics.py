@@ -61,16 +61,34 @@ def evaluate_file(path: str | Path) -> dict[str, float]:
     return out
 
 
+def metric_filter(reference_path: str | Path | None) -> dict[str, set[str]]:
+    if reference_path is None:
+        return {}
+    path = Path(reference_path)
+    if not path.exists():
+        return {}
+    ref = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        exp_name: set(exp.get("metrics", {}).keys())
+        for exp_name, exp in ref.get("experiments", {}).items()
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prediction", action="append", required=True, help="method_name:experiment_name:path.npz")
     parser.add_argument("--out", default="scoring/scores.json")
+    parser.add_argument("--reference", default="scoring/reference.json", help="Optional reference.json used to restrict emitted metrics per experiment")
     args = parser.parse_args()
+    allowed_metrics = metric_filter(args.reference)
     scores: dict[str, dict[str, dict[str, dict[str, float]]]] = {"experiments": {}}
     for item in args.prediction:
         method, experiment, pred_path = item.split(":", 2)
         scores["experiments"].setdefault(experiment, {"results": {}})
-        scores["experiments"][experiment]["results"][method] = evaluate_file(pred_path)
+        metrics = evaluate_file(pred_path)
+        if experiment in allowed_metrics:
+            metrics = {k: v for k, v in metrics.items() if k in allowed_metrics[experiment]}
+        scores["experiments"][experiment]["results"][method] = metrics
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2), encoding="utf-8")

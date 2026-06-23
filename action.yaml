@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry GPU smoke job after eager npz loading fix: regenerate data, run PCA sanity baseline, train scaled paper-method model for 2 epochs, write predictions, and evaluate artifacts."
+milestone: method_runs
+notes: "Longer core-claim run after residual pose/size and reference-aware scoring fixes: train 6 epochs on 768 procedural samples, score seen/unseen artifacts, and compare against PCA sanity baseline."
