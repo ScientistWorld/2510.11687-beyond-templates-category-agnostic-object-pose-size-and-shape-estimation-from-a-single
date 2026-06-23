@@ -9,3 +9,9 @@
 - Confirmed no official method code/checkpoint is available; SOPE/ROPE and HANDAL are public, ObjaversePose is not released.
 - Implemented a scaled reproduction environment with the paper's RGB-D fusion, DGCNN tokenization, Transformer-MoE encoder, pose/size heads, and coarse-to-fine shape head.
 - Prepared a first GPU test job; no method result has completed yet, so no higher milestone is claimed.
+
+### [2026-06-23 03:55] - none
+- Audited the continued workspace for implementation and scoring integrity.
+- Fixed `reference.json` to remove inferred or copied values that were not actually reported by the paper.
+- Kept PCA baseline evaluation as a local sanity check outside the primary `scores.json` comparison contract.
+- Added a run preflight so the main reproduction cannot silently fall back when local CLIP visual-backbone files are missing.

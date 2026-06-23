@@ -8,5 +8,6 @@
 - [x] Implement PCA geometry baseline
 - [x] Implement artifact-based evaluator
 - [x] Package scripts and container setup
+- [x] Audit continued workspace scoring integrity
 - [ ] Run first compute job end to end
 - [ ] Analyze scores and iterate toward `core_claim`

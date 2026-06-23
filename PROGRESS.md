@@ -6,6 +6,8 @@ The workspace now contains a scaled, reusable reproduction environment. The meth
 
 `data/synthetic_pose.py` generates a compact procedural RGB-D benchmark with seen and held-out shape families. `baseline/pca_baseline.py` provides a geometry-only baseline, and `eval/metrics.py` scores saved prediction artifacts without importing method code.
 
+Continuation audit on 2026-06-23 confirmed the method/eval separation and tightened scoring integrity: `reference.json` now contains only paper-reported metrics, while the local PCA sanity baseline is evaluated outside `scoring/scores.json` so `validate.py --compare` checks only paper-aligned method names.
+
 ## Results Achieved
 
 No compute job has completed yet. The current turn is submitting the first GPU test run to train and evaluate the full model against the PCA baseline.
@@ -25,3 +27,5 @@ Run the submitted job, inspect `scoring/scores.json`, and iterate if the method 
 ## Issues Encountered
 
 The login-node Python environment lacks `numpy`, so local smoke execution was limited. Dependencies are declared in `environment/setup.sh` and will be installed in the job container.
+
+The first audit found two packaging issues before any completed run: baseline predictions were being written into the primary score file under method names absent from `reference.json`, and some reference metrics were inferred rather than reported by the paper. Both were fixed before submitting the first smoke job.
