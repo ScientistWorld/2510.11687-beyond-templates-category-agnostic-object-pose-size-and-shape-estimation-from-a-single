@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Validation fixed. Official scores now exclude paper-inconsistent ablation variants; ablations remain diagnostic. Core and held-out-family experiments validate the scaled paper-method reproduction."
+milestone: core_claim
+notes: ""
