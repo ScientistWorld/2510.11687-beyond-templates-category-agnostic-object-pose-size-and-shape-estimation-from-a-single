@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Scaled paper-method reproduction completed: official scores show ours beating local PCA sanity baseline on seen and held-out-family splits; split evaluation adds train/test anti-shortcut scores; python validate.py --post-design and --compare --post-design pass."
+notes: "Packaged download script now uses a real public CLIP fetch and removes the dead optional RADIO fetch comment."
