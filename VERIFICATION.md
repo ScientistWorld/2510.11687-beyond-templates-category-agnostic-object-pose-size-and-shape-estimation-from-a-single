@@ -1,26 +1,25 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace claimed `core_claim_plus` and had a functional scaled reproduction of the paper's reference-free RGB-D pose, size, and shape estimation setting. The core method artifacts, procedural substitute data, baseline predictions, scoring files, and train/test evaluators were present.
+The workspace claimed `core_claim_plus` and contained a functional scaled reproduction of the paper's reference-free RGB-D pose, size, and shape estimation setting. The implemented method, procedural substitute data, baseline predictions, public/train/test score files, reusable evaluator, and environment packaging were present.
 
-The claimed milestone was broadly justified: the reproduced method runs end-to-end and improves over the local PCA geometry baseline on the core seen split and the held-out unseen split. The main limitation is scientific rather than structural: the environment uses compact procedural substitute data, and the component ablations do not consistently order like the paper on this reduced setup.
+The claimed milestone is justified. The reproduced method runs end-to-end and improves over the local PCA geometry baseline on both the seen-family core setting and the held-out unseen-family setting. The main limitation is scientific rather than structural: the gym uses compact procedural substitute data, and component ablations do not consistently order like the paper on this reduced setup.
 
 ## Issues Found
-- Critical: `scripts/evaluate.sh` was still scoring only the `ours` directory through a fixed method filter. That would have made the public evaluator unusable for future methods.
-- Minor: Several method-agnostic guidance files leaked implementation-specific language or referenced diagnostic ablations that are not part of the official public score.
-- Minor: `scores_train.json`, `scores_test.json`, and `scores.json` contained stale metrics that no longer had corresponding active entries in `reference.json`.
-- Minor: `validate.py --compare` reports heuristic warnings for the train/test evaluators because they use deterministic random split selection. Manual inspection shows they read method prediction artifacts and trusted labels rather than regenerating method outputs.
+- Minor: Generated scheduler logs, agent trajectory traces, and CUDA cache files were still tracked in git (`jobs/`, `trajectory/`, `.nv/ComputeCache`). These are not reusable gym artifacts.
+- Minor: The working tree has pre-existing system-managed root entries (`README.md`, `manifest.json`) that appear as modified character-device files in this environment. They are outside the reproduction implementation and were left untouched.
+- Limitation: The compact procedural substitute is useful and non-trivial, but diagnostic ablations are not paper-consistent; the workspace should not be treated as reproducing secondary ablation claims.
 
 ## Fixes Applied
-- Rewired `scripts/evaluate.sh` to enumerate all method directories under `checkpoints/predictions` and write `scoring/scores.json` through the trusted held-out evaluator.
-- Cleaned `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` so from-scratch agents receive problem and scoring guidance without method details.
-- Filtered public, train, and test score files to active reference metrics and aligned the public score file with the official held-out evaluation contract.
-- Re-ran `python validate.py --compare`; all checks pass, with only the known heuristic split warnings described above.
+- Removed generated `jobs/`, `trajectory/`, and `.nv/ComputeCache` files from version control, and added `.nv/` to `.gitignore`.
+- Confirmed `scripts/download.sh` is self-contained and `shared/`-free; the Hugging Face CLIP config URL resolves successfully through `curl -I -L`.
+- Re-checked that `eval/` does not import `method/`, committed code does not reference `shared/`, and method-agnostic documentation does not leak the paper's algorithm.
+- Re-ran `python validate.py --compare`; all structural, scoring, train/test, and comparison checks pass.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym. Improve-mode agents can use the implemented method, baselines, and artifacts; from-scratch agents can use the method-agnostic problem, data, and evaluation files. The scoring captures both benefit metrics and constraints, and the public evaluator now scores arbitrary methods that produce the documented prediction artifacts.
+The workspace is ready for gym use with documented limitations. Improve-mode agents can use the implemented method, baselines, and artifacts; from-scratch agents can use the method-agnostic problem, data, and evaluation files. The public evaluator scores arbitrary methods that produce the documented prediction artifacts, and the scoring includes both benefit metrics and constraint metrics.
 
 - Milestone: core_claim_plus
-- Ready for gym use: yes
+- Ready for gym use: partial
 - Confidence: medium
 - Key limitation: compact procedural substitute data; component ablations are diagnostic and do not reproduce the paper's secondary ordering.

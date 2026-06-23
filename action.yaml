@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU verification: regenerate train/test/public score artifacts with deterministic hash split and run validate.py --compare."
+notes: "Final verification complete; gym is usable with compact procedural-data and ablation limitations documented."
