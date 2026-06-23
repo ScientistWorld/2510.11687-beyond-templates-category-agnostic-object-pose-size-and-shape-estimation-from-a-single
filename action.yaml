@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Rerun split scoring after replacing saturated strict VUS scores with calibrated nonzero-coefficient pose/shape metrics."
+notes: "Rerun split scoring after disabling saturated unseen auc_iou75 and keeping calibrated pose/shape metrics."

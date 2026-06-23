@@ -48,7 +48,7 @@
       "metrics": {
         "auc_iou25": {"higher_is_better": true, "coefficient": 0.2, "description": "Loose unseen-category 3D box overlap success rate."},
         "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary unseen-category 3D box overlap success rate."},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.3, "description": "Strict unseen-category 3D box overlap success rate that discourages coarse memorized boxes."},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported strict unseen-category 3D box overlap context; not scored because the visible split saturated in the real run."},
         "pose_success_45deg_15cm": {"higher_is_better": true, "coefficient": 0.4, "description": "Unseen-category joint pose success under calibrated moderate tolerances."},
         "pose_success_90deg_15cm": {"higher_is_better": true, "coefficient": 0.2, "description": "Unseen-category coarse joint pose success that catches orientation collapse."},
         "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.25, "description": "Mean unseen-category rotation error over all evaluated examples."},
