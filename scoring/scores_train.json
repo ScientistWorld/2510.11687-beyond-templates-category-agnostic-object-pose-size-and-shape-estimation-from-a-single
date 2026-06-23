@@ -124,7 +124,6 @@
         "ours": {
           "auc_iou25": 92.1875,
           "auc_iou50": 45.3125,
-          "auc_iou75": 0.0,
           "pose_success_45deg_15cm": 17.1875,
           "pose_success_90deg_15cm": 31.25,
           "mean_rot_deg": 51.811241149902344,
@@ -134,7 +133,6 @@
         "pca_baseline": {
           "auc_iou25": 96.875,
           "auc_iou50": 12.5,
-          "auc_iou75": 0.0,
           "pose_success_45deg_15cm": 0.0,
           "pose_success_90deg_15cm": 0.0,
           "mean_rot_deg": 146.88751220703125,
