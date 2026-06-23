@@ -2,21 +2,23 @@
   "experiments": {
     "sope_seen_pose_shape": {
       "description": "SOPE seen-category pose, size, and shape estimation reported in the paper's Table 1 and Table 4.",
-      "weight": 0.55,
+      "weight": 0.45,
       "primary_metric": "auc_iou50",
       "metrics": {
-        "auc_iou25": {"higher_is_better": true, "coefficient": 0.5},
-        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4},
-        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.5},
-        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.5},
-        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.3},
-        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3},
-        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.6}
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.4, "description": "Loose 3D box overlap success rate for pose-size alignment."},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Headline 3D box overlap success rate for pose-size alignment."},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.5, "description": "Strict 3D box overlap success rate that catches coarse box-only tuning."},
+        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.5, "description": "Strict joint rotation and translation success rate."},
+        "vus_5deg_5cm": {"higher_is_better": true, "coefficient": 0.3, "description": "Rotation-strict joint pose success rate with moderate translation tolerance."},
+        "vus_10deg_2cm": {"higher_is_better": true, "coefficient": 0.3, "description": "Translation-strict joint pose success rate with moderate rotation tolerance."},
+        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.5, "description": "Moderate joint pose success rate reported by the paper."},
+        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean rotation error over all evaluated examples."},
+        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean translation error over all evaluated examples."},
+        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.7, "description": "Dense shape reconstruction error that constrains pose-only shortcuts."}
       },
       "results": {
-        "genpose_plus_plus": {"type": "baseline", "auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14},
-        "ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93}
+        "genpose_plus_plus": {"type": "baseline", "auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 23.0, "vus_10deg_2cm": 31.9, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14},
+        "ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 22.1, "vus_10deg_2cm": 32.8, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93}
       }
     },
     "rope_ablation_constraints": {
@@ -24,11 +26,11 @@
       "weight": 0.25,
       "primary_metric": "auc_iou50",
       "metrics": {
-        "auc_iou25": {"higher_is_better": true, "coefficient": 0.5},
-        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4},
-        "vus_5deg_5cm": {"higher_is_better": true, "coefficient": 0.4},
-        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.4}
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.5, "description": "Loose 3D box overlap success rate for component diagnostics."},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary 3D box overlap success rate for component diagnostics."},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4, "description": "Strict 3D box overlap success rate for component diagnostics."},
+        "vus_5deg_5cm": {"higher_is_better": true, "coefficient": 0.4, "description": "Strict-rotation joint pose success rate for component diagnostics."},
+        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.4, "description": "Moderate joint pose success rate for component diagnostics."}
       },
       "results": {
         "ours": {"type": "proposed", "auc_iou25": 44.9, "auc_iou50": 26.1, "auc_iou75": 4.9, "vus_5deg_5cm": 10.1, "vus_10deg_5cm": 20.0},
@@ -39,12 +41,12 @@
     },
     "objaverse_unseen_generalization": {
       "description": "Unseen-category 3D IoU generalization inspired by ObjaversePose no-occlusion results in Table 2.",
-      "weight": 0.20,
+      "weight": 0.30,
       "primary_metric": "auc_iou50",
       "metrics": {
-        "auc_iou25": {"higher_is_better": true, "coefficient": 0.7},
-        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.3}
+        "auc_iou25": {"higher_is_better": true, "coefficient": 0.7, "description": "Loose unseen-category 3D box overlap success rate."},
+        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary unseen-category 3D box overlap success rate."},
+        "auc_iou75": {"higher_is_better": true, "coefficient": 0.4, "description": "Strict unseen-category 3D box overlap success rate that discourages coarse memorized boxes."}
       },
       "results": {
         "genpose_plus_plus": {"type": "baseline", "auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8},

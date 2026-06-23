@@ -9,11 +9,13 @@ import numpy as np
 
 
 EXPERIMENT_ARTIFACTS = {
-    "sope_seen_pose_shape": "test_seen.npz",
-    "objaverse_unseen_generalization": "test_unseen.npz",
+    "sope_seen_pose_shape": ("test_seen", "test_seen.npz"),
+    "objaverse_unseen_generalization": ("test_unseen", "test_unseen.npz"),
 }
 SPLIT_VERSION = "interleaved_npz_half_v1"
 SPLIT_FRACTION = 0.5
+GT_KEYS = ("rotation", "translation", "size", "dense")
+PRED_KEYS = ("pred_rotation", "pred_translation", "pred_size", "pred_dense")
 
 
 def corners(size: np.ndarray) -> np.ndarray:
@@ -92,33 +94,62 @@ def split_indices(count: int, experiment: str) -> np.ndarray:
     return np.sort(order[split_at:])
 
 
-def take_examples(data: np.lib.npyio.NpzFile, indices: np.ndarray) -> dict[str, np.ndarray]:
+def take_examples(data: np.lib.npyio.NpzFile, indices: np.ndarray, count_key: str) -> dict[str, np.ndarray]:
     arrays: dict[str, np.ndarray] = {}
+    count = data[count_key].shape[0]
     for key in data.files:
         value = data[key]
-        if value.ndim > 0 and value.shape[0] == data["pred_size"].shape[0]:
+        if value.ndim > 0 and value.shape[0] == count:
             arrays[key] = value[indices]
         else:
             arrays[key] = value
     return arrays
 
 
-def evaluate_file(path: str | Path, experiment: str) -> tuple[dict[str, float], int, int]:
+def load_ground_truth(data_root: Path, split_name: str, expected_count: int) -> dict[str, np.ndarray]:
+    gt_path = data_root / f"{split_name}.npz"
+    if not gt_path.exists():
+        raise SystemExit(f"Missing trusted ground-truth split: {gt_path}")
+    with np.load(gt_path, allow_pickle=False) as gt:
+        missing = [key for key in GT_KEYS if key not in gt.files]
+        if missing:
+            raise SystemExit(f"Ground-truth split {gt_path} is missing keys: {', '.join(missing)}")
+        if int(gt["size"].shape[0]) != expected_count:
+            raise SystemExit(
+                f"Prediction count {expected_count} does not match trusted split "
+                f"{gt_path} count {int(gt['size'].shape[0])}"
+            )
+        return {key: gt[key] for key in GT_KEYS}
+
+
+def evaluate_file(path: str | Path, experiment: str, data_root: Path) -> tuple[dict[str, float], int, int]:
+    split_name, _ = EXPERIMENT_ARTIFACTS[experiment]
     with np.load(path, allow_pickle=False) as raw:
+        missing = [key for key in PRED_KEYS if key not in raw.files]
+        if missing:
+            raise SystemExit(f"Prediction artifact {path} is missing keys: {', '.join(missing)}")
         count = int(raw["pred_size"].shape[0])
+        mismatched = [key for key in PRED_KEYS if raw[key].shape[0] != count]
+        if mismatched:
+            raise SystemExit(
+                f"Prediction artifact {path} has inconsistent example counts for: "
+                f"{', '.join(mismatched)}"
+            )
+        gt = load_ground_truth(data_root, split_name, count)
         indices = split_indices(count, experiment)
-        d = take_examples(raw, indices)
+        pred = take_examples(raw, indices, "pred_size")
+    gt_slice = {key: value[indices] for key, value in gt.items()}
     iou = bbox_iou_camera(
-        d["pred_rotation"],
-        d["pred_translation"],
-        d["pred_size"],
-        d["gt_rotation"],
-        d["gt_translation"],
-        d["gt_size"],
+        pred["pred_rotation"],
+        pred["pred_translation"],
+        pred["pred_size"],
+        gt_slice["rotation"],
+        gt_slice["translation"],
+        gt_slice["size"],
     )
-    rot = rotation_error_deg(d["pred_rotation"], d["gt_rotation"])
-    trans = np.linalg.norm(d["pred_translation"] - d["gt_translation"], axis=1) * 100.0
-    chamfer = chamfer_l1_np(d["pred_dense"], d["gt_dense"]) * 1000.0
+    rot = rotation_error_deg(pred["pred_rotation"], gt_slice["rotation"])
+    trans = np.linalg.norm(pred["pred_translation"] - gt_slice["translation"], axis=1) * 100.0
+    chamfer = chamfer_l1_np(pred["pred_dense"], gt_slice["dense"]) * 1000.0
     return (
         {
             "auc_iou25": float((iou >= 0.25).mean() * 100.0),
@@ -126,6 +157,7 @@ def evaluate_file(path: str | Path, experiment: str) -> tuple[dict[str, float], 
             "auc_iou75": float((iou >= 0.75).mean() * 100.0),
             "vus_5deg_2cm": float(((rot <= 5.0) & (trans <= 2.0)).mean() * 100.0),
             "vus_5deg_5cm": float(((rot <= 5.0) & (trans <= 5.0)).mean() * 100.0),
+            "vus_10deg_2cm": float(((rot <= 10.0) & (trans <= 2.0)).mean() * 100.0),
             "vus_10deg_5cm": float(((rot <= 10.0) & (trans <= 5.0)).mean() * 100.0),
             "mean_rot_deg": float(rot.mean()),
             "mean_trans_cm": float(trans.mean()),
@@ -136,48 +168,38 @@ def evaluate_file(path: str | Path, experiment: str) -> tuple[dict[str, float], 
     )
 
 
-def requested_predictions(train_scores_path: Path, predictions_root: Path) -> list[tuple[str, str, Path]]:
-    if not train_scores_path.exists():
-        raise SystemExit(
-            f"{train_scores_path} is required so the held-out evaluator can score the same methods as train"
-        )
-    train_scores = json.loads(train_scores_path.read_text(encoding="utf-8"))
-    experiments = train_scores.get("experiments", {})
+def discover_predictions(predictions_root: Path) -> list[tuple[str, str, Path]]:
     items: list[tuple[str, str, Path]] = []
-    for experiment, exp_data in sorted(experiments.items()):
-        if experiment not in EXPERIMENT_ARTIFACTS:
-            continue
-        results = exp_data.get("results", exp_data)
-        for method in sorted(results):
-            path = predictions_root / method / EXPERIMENT_ARTIFACTS[experiment]
+    if not predictions_root.exists():
+        return items
+    for method_dir in sorted(p for p in predictions_root.iterdir() if p.is_dir()):
+        for experiment, (_, artifact_name) in EXPERIMENT_ARTIFACTS.items():
+            path = method_dir / artifact_name
             if not path.exists():
-                raise SystemExit(
-                    f"Missing prediction artifact for train-scored method {method!r}, "
-                    f"experiment {experiment!r}: {path}"
-                )
-            items.append((method, experiment, path))
-    if not items:
-        raise SystemExit(f"No train-scored methods found in {train_scores_path}")
+                continue
+            items.append((method_dir.name, experiment, path))
     return items
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions-root", default="checkpoints/predictions")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--data-root", default="data/procedural_pose")
     parser.add_argument("--out", default="scoring/scores_test.json")
     parser.add_argument("--reference", default="scoring/reference.json")
     args = parser.parse_args()
 
-    predictions = requested_predictions(Path(args.train_scores), Path(args.predictions_root))
+    predictions = discover_predictions(Path(args.predictions_root))
+    if not predictions:
+        raise SystemExit(f"No prediction artifacts found under {args.predictions_root}")
     allowed_metrics = metric_filter(args.reference)
     scores: dict[str, object] = {
         "_metadata": {
             "slice": "test",
             "split_version": SPLIT_VERSION,
             "split_fraction": 1.0 - SPLIT_FRACTION,
-            "train_scores": args.train_scores,
             "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+            "ground_truth_source": args.data_root,
         },
         "experiments": {},
     }
@@ -189,7 +211,7 @@ def main() -> None:
 
     for method, experiment, pred_path in predictions:
         experiments.setdefault(experiment, {"results": {}})
-        metrics, total_count, scored_count = evaluate_file(pred_path, experiment)
+        metrics, total_count, scored_count = evaluate_file(pred_path, experiment, Path(args.data_root))
         if experiment in allowed_metrics:
             metrics = {k: v for k, v in metrics.items() if k in allowed_metrics[experiment]}
         experiments[experiment]["results"][method] = metrics
