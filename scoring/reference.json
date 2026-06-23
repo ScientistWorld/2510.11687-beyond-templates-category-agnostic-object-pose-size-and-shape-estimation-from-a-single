@@ -20,7 +20,11 @@
       },
       "results": {
         "genpose_plus_plus": {"type": "baseline", "auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 23.0, "vus_10deg_2cm": 31.9, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14},
-        "ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 22.1, "vus_10deg_2cm": 32.8, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93}
+        "ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 22.1, "vus_10deg_2cm": 32.8, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93},
+        "depth_only": {"type": "baseline"},
+        "no_moe": {"type": "baseline"},
+        "no_shape_completion": {"type": "baseline"},
+        "pca_baseline": {"type": "baseline"}
       }
     },
     "rope_ablation_constraints": {
@@ -57,7 +61,8 @@
       },
       "results": {
         "genpose_plus_plus": {"type": "baseline", "auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8},
-        "ours": {"type": "proposed", "auc_iou25": 42.2, "auc_iou50": 23.1, "auc_iou75": 3.6}
+        "ours": {"type": "proposed", "auc_iou25": 42.2, "auc_iou50": 23.1, "auc_iou75": 3.6},
+        "pca_baseline": {"type": "baseline"}
       }
     }
   }
