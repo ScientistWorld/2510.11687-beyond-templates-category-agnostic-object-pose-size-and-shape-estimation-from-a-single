@@ -14,3 +14,5 @@
 - [x] Demonstrate `core_claim`
 - [x] Extend validation to held-out shape families
 - [x] Run component ablations for secondary claims
+- [x] Regenerate final score artifact with ablation constraints included
+- [x] Validate final packaged environment

@@ -10,6 +10,8 @@ Continuation audit on 2026-06-23 confirmed the method/eval separation and tighte
 
 Second continuation audit on 2026-06-23 confirmed `core_claim_plus` remains defensible. The method is identifiable as the paper's RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size, and shape-completion algorithm at reduced scale. `scripts/reproduce.sh` now runs ablations before `scripts/evaluate.sh`, and `scripts/evaluate.sh` includes those ablations in `scoring/scores.json` when the prediction artifacts exist.
 
+Job `c3468750-134` completed the final CPU packaging check. It regenerated `scoring/scores.json` from existing prediction artifacts, included `rope_ablation_constraints`, kept the local PCA sanity baseline outside the official score file, and passed `python validate.py --compare`.
+
 ## Results Achieved
 
 Job `292da1a7-c5c` trained the scaled paper-method model for 2 epochs, generated predictions, and produced valid scored artifacts after filtering metrics to the reference schema. This established `method_runs`.
@@ -50,3 +52,5 @@ Job `292da1a7-c5c` exited nonzero only because `scores.json` included extra metr
 Job `038af28c-73d` completed successfully. Its saved scores are numerically far from the paper's full-scale SOPE/ObjaversePose numbers because this reproduction uses a compact procedural substitute, but the direction against the local baseline supports the core methodological claim.
 
 Job `ed988e45-cac` completed successfully and generated `rope_ablation_constraints` predictions. The ablations did not match the paper's ordering: the depth-only, no-MoE, and no-shape-supervision variants all exceeded the full model on IoU50. This is documented as a limitation of the scaled procedural setup rather than promoted to a secondary-claim milestone.
+
+Job `c3468750-134` completed successfully as a CPU-only validation run. It confirmed the final evaluator contract and score artifact are reusable: all declared official experiments are present, and the independent evaluator still passes structure checks.
