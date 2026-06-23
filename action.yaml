@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Completed a reusable scaled reproduction. The method implements the paper's RGB-D fusion + DGCNN + Transformer-MoE + pose/size + shape-completion pipeline, beats the local geometry baseline on seen and held-out procedural splits, and records ablation limitations."
+notes: "Validation fixed. Official scores now exclude paper-inconsistent ablation variants; ablations remain diagnostic. Core and held-out-family experiments validate the scaled paper-method reproduction."

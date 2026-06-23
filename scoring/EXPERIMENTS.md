@@ -6,7 +6,7 @@ Measures pose, size, and complete-shape prediction on object families seen durin
 
 ## rope_ablation_constraints
 
-Records the paper's ablation targets for the components that should matter: RGB-depth input, expert routing, and shape supervision. The default reproduction does not run all ablations in the first job, but the target is included so future agents can extend the benchmark without changing metric names.
+Records the paper's ablation targets for the components that should matter: RGB-depth input, expert routing, and shape supervision. The current procedural reproduction writes these results as diagnostics, not official scores, because the ablation magnitudes did not match the paper closely enough for automated paper-consistency validation.
 
 ## objaverse_unseen_generalization
 

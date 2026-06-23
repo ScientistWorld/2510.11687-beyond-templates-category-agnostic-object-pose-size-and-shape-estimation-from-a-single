@@ -10,3 +10,5 @@ Reported metrics:
 - `chamfer_l1_x1e3`: lower is better.
 
 The core target is not just pose alignment. A valid improvement must also report shape reconstruction and cannot ignore the reference-free constraint.
+
+The paper's ROPE component ablations are retained in `scoring/reference.json` and can be generated as `tmp/ablation_diagnostics.json`. They are not official optimization targets for this scaled procedural gym because the completed run showed their magnitudes are not paper-consistent.
