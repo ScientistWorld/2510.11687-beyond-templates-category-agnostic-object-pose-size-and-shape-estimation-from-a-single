@@ -59,11 +59,11 @@ Pose and size are evaluated with 3D bounding-box IoU success rates at 0.25, 0.50
 
 ## Baselines and Targets
 
-The paper reports SOPE, ROPE, ObjaversePose, and HANDAL results. This reproduction records the paper targets in `scoring/reference.json` and uses a PCA partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free RGB-D model improves pose-size alignment and shape completion over a geometry-only baseline on the procedural seen and held-out splits.
+The published targets for comparable pose, size, and shape metrics are recorded in `scoring/reference.json`. This gym also includes a simple partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free solver improves pose-size alignment and shape completion on the procedural seen and held-out splits.
 
 ## Evaluation Protocol
 
-Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing predicted rotation, translation, size, and dense shape along with ground truth. `scripts/evaluate.sh` reads these artifacts and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.
+Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing `pred_rotation`, `pred_translation`, `pred_size`, and `pred_dense`. `scripts/evaluate.sh` reads these artifacts, reloads trusted labels from `data/procedural_pose`, and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.
 
 ---
 
@@ -262,6 +262,37 @@ Methods must write prediction artifacts under `checkpoints/predictions/<method>/
 - Completed continuation packaging audit after job `c3468750-134`.
 - Kept ablation outputs as diagnostics because they are not paper-consistent on the compact substitute.
 - `python validate.py --compare` passes on the official core/generalization scores; the final honest milestone remains `core_claim_plus`.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 8 total (6 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 04:16] - core_claim_plus
+- Implemented the paper's scaled RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size regression, and coarse-to-fine shape-completion method.
+- Completed GPU runs that train the method, generate prediction artifacts, and evaluate seen-family and held-out-family procedural substitutes.
+- The method improves over the local PCA geometry sanity baseline on the seen core setting and on unseen held-out shape families.
+- Component ablations were run, but they are a negative secondary result on this compact substitute and do not support a higher milestone.
+
+### [2026-06-23 04:28] - core_claim_plus
+- Completed continuation packaging audit after job `c3468750-134`.
+- Kept ablation outputs as diagnostics because they are not paper-consistent on the compact substitute.
+- `python validate.py --compare` passes on the official core/generalization scores; the final honest milestone remains `core_claim_plus`.
+
+### [2026-06-23 05:02] - core_claim_plus
+- Audited the scoring entrypoint and found that `scripts/evaluate.sh` still used an older artifact evaluator that trusted ground-truth arrays saved beside predictions.
+- Rewired the official evaluator to use `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and scores only the held-out half of each test split.
+- Submitted a CPU validation job to regenerate `scoring/scores.json` through the corrected scoring path.
+
+### [2026-06-23 05:24] - core_claim_plus
+- Completed final verification of structure, scoring, documentation separation, and train/test evaluator wiring.
+- Fixed the public evaluator so it scores every method directory rather than a hardcoded reproduced method.
+- Confirmed `python validate.py --compare` passes; the remaining limitation is the compact procedural substitute data and imperfect secondary ablation ordering.
 
 </details>
 
