@@ -1,0 +1,11 @@
+better_100ep                 proxy  +1.38 | seen IoU50  71.01 CD  6.00 rot  5.43 | unseen IoU50  28.19 CD 10.60
+no_moe                       proxy  +0.02 | seen IoU50  65.00 CD  7.16 rot  6.44 | unseen IoU50  26.86 CD 10.16
+ours                         proxy  +0.00 | seen IoU50  65.15 CD  6.90 rot  5.89 | unseen IoU50  25.60 CD 10.59
+ours_s0                      proxy  -0.59 | seen IoU50  61.94 CD  7.39 rot  8.52 | unseen IoU50  25.74 CD 11.12
+ours_s1                      proxy  +0.00 | seen IoU50  65.15 CD  6.90 rot  5.89 | unseen IoU50  25.60 CD 10.59
+ours_s2                      proxy  +0.09 | seen IoU50  65.92 CD  6.90 rot  5.56 | unseen IoU50  24.95 CD  9.93
+pca_baseline                 proxy  -8.80 | seen IoU50   2.85 CD  8.61 rot 98.39 | unseen IoU50   2.87 CD 10.73
+retrieval_baseline           proxy  -8.07 | seen IoU50  22.11 CD 10.71 rot 21.01 | unseen IoU50   3.13 CD 21.40
+v_better_100ep_s1            proxy  +0.79 | seen IoU50  66.34 CD  6.05 rot  6.45 | unseen IoU50  27.22 CD  9.97
+v_ref                        proxy  -1.43 | seen IoU50  55.78 CD  7.14 rot 11.92 | unseen IoU50  23.28 CD 10.60
+vprobe_nomoe_s1              proxy  +0.33 | seen IoU50  66.84 CD  7.02 rot  5.56 | unseen IoU50  26.37 CD 11.09
