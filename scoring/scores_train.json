@@ -1,125 +1,53 @@
 {
   "_metadata": {
     "slice": "train",
-    "split_version": "interleaved_npz_half_v1",
-    "split_fraction": 0.5,
-    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
-    "ground_truth_source": "data/procedural_pose",
-    "artifacts": [
-      {
-        "slice": "train",
-        "method": "depth_only",
-        "experiment": "sope_seen_pose_shape",
-        "path": "/home/user/checkpoints/predictions/depth_only/test_seen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "no_moe",
-        "experiment": "sope_seen_pose_shape",
-        "path": "/home/user/checkpoints/predictions/no_moe/test_seen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "no_shape_completion",
-        "experiment": "sope_seen_pose_shape",
-        "path": "/home/user/checkpoints/predictions/no_shape_completion/test_seen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "ours",
-        "experiment": "sope_seen_pose_shape",
-        "path": "/home/user/checkpoints/predictions/ours/test_seen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "ours",
-        "experiment": "objaverse_unseen_generalization",
-        "path": "/home/user/checkpoints/predictions/ours/test_unseen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "pca_baseline",
-        "experiment": "sope_seen_pose_shape",
-        "path": "/home/user/checkpoints/predictions/pca_baseline/test_seen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      },
-      {
-        "slice": "train",
-        "method": "pca_baseline",
-        "experiment": "objaverse_unseen_generalization",
-        "path": "/home/user/checkpoints/predictions/pca_baseline/test_unseen.npz",
-        "total_examples": 128,
-        "scored_examples": 64
-      }
-    ]
+    "predictions_root": "checkpoints/predictions",
+    "failures": {},
+    "examples": {
+      "sope_seen_pose_shape": 256,
+      "objaverse_unseen_generalization": 256
+    }
   },
   "experiments": {
     "sope_seen_pose_shape": {
       "results": {
-        "depth_only": {
-          "auc_iou25": 100.0,
-          "auc_iou50": 68.75,
-          "auc_iou75": 6.25,
-          "mean_rot_deg": 111.93199157714844,
-          "mean_trans_cm": 10.861767768859863,
-          "chamfer_l1_x1e3": 255.80143928527832
-        },
-        "no_moe": {
-          "auc_iou25": 100.0,
-          "auc_iou50": 67.1875,
-          "auc_iou75": 4.6875,
-          "mean_rot_deg": 59.86429214477539,
-          "mean_trans_cm": 12.139808654785156,
-          "chamfer_l1_x1e3": 233.62204432487488
-        },
-        "no_shape_completion": {
-          "auc_iou25": 98.4375,
-          "auc_iou50": 76.5625,
-          "auc_iou75": 6.25,
-          "mean_rot_deg": 48.84828186035156,
-          "mean_trans_cm": 12.906014442443848,
-          "chamfer_l1_x1e3": 394.2103683948517
-        },
-        "ours": {
-          "auc_iou25": 98.4375,
-          "auc_iou50": 56.25,
-          "auc_iou75": 3.125,
-          "mean_rot_deg": 37.620147705078125,
-          "mean_trans_cm": 11.013992309570312,
-          "chamfer_l1_x1e3": 224.67854619026184
-        },
         "pca_baseline": {
-          "auc_iou25": 100.0,
-          "auc_iou50": 28.125,
-          "auc_iou75": 0.0,
-          "mean_rot_deg": 144.36029052734375,
-          "mean_trans_cm": 27.812164306640625,
-          "chamfer_l1_x1e3": 359.14990305900574
+          "auc_iou25": 21.63246486467279,
+          "auc_iou50": 3.0776106743987914,
+          "auc_iou75": 0.12322292238158508,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 99.44504215606334,
+          "mean_trans_cm": 3.6304408713811416,
+          "chamfer_l1_x1e3": 8.179202594874369
+        },
+        "retrieval_baseline": {
+          "auc_iou25": 29.34117688129679,
+          "auc_iou50": 9.679657320801345,
+          "auc_iou75": 0.6326452877838062,
+          "vus_5deg_2cm": 1.8548683554879466,
+          "vus_10deg_5cm": 11.048267013688053,
+          "mean_rot_deg": 32.36068794925796,
+          "mean_trans_cm": 2.4833271934952608,
+          "chamfer_l1_x1e3": 13.958160004222009
         }
       }
     },
     "objaverse_unseen_generalization": {
       "results": {
-        "ours": {
-          "auc_iou25": 92.1875,
-          "auc_iou50": 45.3125,
-          "auc_iou75": 0.78125
-        },
         "pca_baseline": {
-          "auc_iou25": 96.875,
-          "auc_iou50": 12.5,
-          "auc_iou75": 0.0
+          "auc_iou25": 27.19495827061158,
+          "auc_iou50": 5.961415343862105,
+          "auc_iou75": 0.06614208671912608,
+          "mean_trans_cm": 3.715122576894945,
+          "chamfer_l1_x1e3": 9.087178701520315
+        },
+        "retrieval_baseline": {
+          "auc_iou25": 16.554038227067483,
+          "auc_iou50": 2.4537278704735943,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 3.317217392592834,
+          "chamfer_l1_x1e3": 21.25020872699679
         }
       }
     }
