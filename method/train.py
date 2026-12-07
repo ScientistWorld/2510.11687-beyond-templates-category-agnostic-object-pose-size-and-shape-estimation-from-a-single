@@ -102,7 +102,7 @@ def main() -> None:
 
     set_seed(args.seed)
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
-    if device.type == "cuda":
+    if device.type == "cuda" and device.index is not None:
         torch.cuda.set_device(device)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -128,6 +128,7 @@ def main() -> None:
 
     history = []
     step = 0
+    t10, s10 = None, 0
     t_start = time.time()
     for epoch in range(args.epochs):
         model.train()
@@ -152,11 +153,15 @@ def main() -> None:
                 run[k] = run.get(k, 0.0) + v * bs
             n += bs
             step += 1
+            if step == 10:
+                t10, s10 = time.time(), step
             if args.max_steps and step >= args.max_steps:
                 break
         sched.step()
         row = {"epoch": epoch + 1, "lr": opt.param_groups[0]["lr"], "bn_momentum": bn_m,
                "sec": round(time.time() - t0, 1), **{f"train_{k}": v / max(n, 1) for k, v in run.items()}}
+        if t10 is not None and step > s10:
+            row["sec_per_step"] = round((time.time() - t10) / (step - s10), 4)
         if (epoch + 1) % args.val_every == 0 or epoch + 1 == args.epochs or (args.max_steps and step >= args.max_steps):
             row.update(validate(model, val_loader, crit, device))
         history.append(row)

@@ -647,7 +647,8 @@ class StarPrismF(Family):
     name = "star_prism"
 
     def sample_params(self, rng):
-        return {"n": float(rng.integers(5, 9)), "Ro": U(rng, 0.04, 0.10), "ratio": U(rng, 0.4, 0.7),
+        # even point counts keep the star centre at the canonical box centre (the symmetry axis)
+        return {"n": float(rng.choice([4, 6, 8])), "Ro": U(rng, 0.04, 0.10), "ratio": U(rng, 0.4, 0.7),
                 "h": U(rng, 0.02, 0.18)}
 
     def build(self, q):

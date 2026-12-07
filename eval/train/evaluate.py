@@ -19,6 +19,7 @@ import json
 import math
 import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -219,7 +220,7 @@ def load_prediction(path: Path, n: int, ids: np.ndarray):
     return arr, None
 
 
-def score_experiment(pred: dict, gt: dict, metrics) -> dict[str, float]:
+def score_experiment(pred: dict, gt: dict, metrics, per_example: dict | None = None) -> dict[str, float]:
     n = len(gt["size"])
     iou = np.zeros(n)
     rot = np.zeros(n)
@@ -230,6 +231,8 @@ def score_experiment(pred: dict, gt: dict, metrics) -> dict[str, float]:
         iou[i] = box_iou(Rp, pred["pred_translation"][i], pred["pred_size"][i], Rg, gt["translation"][i], gt["size"][i])
     trans = np.minimum(np.linalg.norm(pred["pred_translation"] - gt["translation"], axis=1) * 100.0, TRANS_CAP_CM)
     cham = np.minimum(chamfer_l1_mm(pred["pred_dense"], gt["dense"]), CHAMFER_CAP_MM)
+    if per_example is not None:
+        per_example.update({"iou": iou, "rot_deg": rot, "trans_cm": trans, "chamfer_mm": cham})
 
     def auc(th):
         return float(np.clip((iou - th) / (1.0 - th), 0.0, 1.0).mean() * 100.0)
@@ -249,6 +252,7 @@ def score_experiment(pred: dict, gt: dict, metrics) -> dict[str, float]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--predictions-root", default="checkpoints/predictions")
+    ap.add_argument("--per-example", default=None, help="optional .npz path for per-example diagnostics")
     ap.add_argument("--out", default="scoring/scores_train.json")
     ap.add_argument("--label-dir", default=DEFAULT_LABEL_DIR)
     args = ap.parse_args()
@@ -257,7 +261,10 @@ def main() -> None:
     if out.exists() or out.is_symlink():
         out.unlink()
 
+    t0 = time.time()
     labels = load_labels(args.label_dir)
+    print(f"labels ready in {time.time() - t0:.1f}s", flush=True)
+    per_ex: dict = {}
     root = Path(args.predictions_root)
     methods = sorted(p.name for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
     scores: dict = {"_metadata": {"slice": "train", "predictions_root": str(root), "failures": {},
@@ -271,10 +278,15 @@ def main() -> None:
                 res = {m: WORST[m] for m in metrics}
                 scores["_metadata"]["failures"].setdefault(method, {})[exp] = why
             else:
-                res = score_experiment(pred, gt, metrics)
+                pe: dict = {}
+                res = score_experiment(pred, gt, metrics, pe)
+                for k, v in pe.items():
+                    per_ex[f"{method}|{exp}|{k}"] = v
             scores["experiments"][exp]["results"][method] = res
             print(f"{method:32s} {exp:34s} " + " ".join(f"{k}={v:.3f}" for k, v in res.items())
                   + (f"   [FAILED: {why}]" if pred is None else ""), flush=True)
+    if args.per_example:
+        np.savez_compressed(args.per_example, **per_ex)
     tmp = out.with_name(out.name + ".tmp")
     tmp.write_text(json.dumps(scores, indent=2))
     os.replace(tmp, out)
