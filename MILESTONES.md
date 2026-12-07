@@ -28,3 +28,8 @@
 ### [2026-06-23 05:30] - core_claim_plus
 - Replaced seeded pseudo-random train/test score slicing in both evaluators with deterministic hash ordering.
 - Prepared a CPU verification job to regenerate `scores_train.json`, `scores_test.json`, and `scores.json` through the corrected evaluator path.
+
+### [2026-12-07] - core_claim_plus
+- Hardening (iteration 11): rebuilt the benchmark as a rendered 13-family RGB-D tabletop set with a hidden 1000+1000 test (4 test-only families), an oriented-box-IoU evaluator that fails bad artifacts at the worst value, and the paper's architecture and 50-epoch schedule (CLIP backbone, the paper's own ablation setting).
+- Core claim holds on the hidden test: seen IoU50 65.2 vs 22.1 (retrieval) / 2.9 (PCA); unseen IoU50 25.6 vs 3.1 / 2.9; shape CD-L1 6.90 vs 8.61 / 10.71 mm. The RGB-fusion ablation is lower at both seeds; MoE and shape-supervision ablations are within seed noise, so secondary claims are only partly reproduced.
+

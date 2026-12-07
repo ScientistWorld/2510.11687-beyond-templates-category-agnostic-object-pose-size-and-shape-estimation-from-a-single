@@ -1,5 +1,9 @@
 # Progress
 
+**Current state (2026-12-07, after hardening): see `HARDENING.md`.** The sections below describe the earlier
+procedural-primitive gym (`data/procedural_pose`, axis-aligned IoU, 6 epochs), which has been replaced.
+
+
 ## What Works
 
 The workspace now contains a scaled, reusable reproduction environment. The method implementation in `method/` follows the paper's computational structure: frozen dense visual features, point-wise RGB-D fusion, DGCNN-style graph tokenization, Transformer blocks with top-2 MoE routing, direct 6D pose/translation/size regression, and a shape branch with candidate prediction, confidence selection, and local folding refinement.

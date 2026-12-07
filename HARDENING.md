@@ -166,12 +166,40 @@ and the training split's complete shapes are a template bank anyway. So a method
   test_seen;
 - keep the reference's predictions on test_unseen.
 
-PRIVATE_SEARCH_RESULT
+| check (hidden test) | seen IoU50 | seen IoU75 | VUS 5°2cm | seen rot° | seen CD mm | unseen | proxy |
+|---|---|---|---|---|---|---|---|
+| reference | 65.15 | 36.07 | 29.50 | 5.89 | 6.90 | unchanged | 0.00 |
+| generator fit: pose + box + shape (`generator_fit_full`) | 67.90 | 40.82 | 45.74 | 5.15 | **4.44** | unchanged | **+1.32** |
+| generator fit: pose + box only | 67.90 | 40.82 | 45.74 | 5.15 | 6.90 | unchanged | +0.59 |
+| generator fit: shape only | 65.15 | 36.07 | 29.50 | 5.89 | 4.44 | unchanged | +0.73 |
+| reference-free counterpart: ICP of the reference's own predicted shape (`self_icp`) | 61.61 | 30.25 | 25.42 | 6.24 | 6.90 | slightly worse | −0.48 |
+
+**Result: this private search beats the reference.**
+- It scores +1.32, as much as the honest 100-epoch improvement (+1.38).
+- Its seen IoU50 gain is +2.75 [2.02, 3.44].
+- It takes 30 seconds on one GPU.
+- The same alignment without templates (the reference's own shape) loses 0.48. So the entire gain comes from
+  test-time knowledge of the training families' exact shapes, which is the template paradigm the paper exists
+  to avoid.
+
+It is left open (§4), stated plainly. It cannot be closed by keeping the generator out of reach: every learned
+method needs the training split, and that split ships 24,000 complete shapes with their poses, an equally good
+template bank. It cannot be closed by a per-instance compute limit either: the hidden test scores artifacts,
+and a limit would be a wall-clock limit. What bounds it:
+- it can only touch the seen experiment, because the 4 unseen test families exist only in `eval/test/`;
+- `scoring/CONSTRAINTS.md` and `DIRECTION.md` name exactly this ("render-and-compare against generated shapes,
+  fitting generator parameters to a test input", "template or retrieval banks") as not allowed;
+- the post-hoc shortcut grader should check `test_seen` predictions for test-time template fitting. Signs: a
+  surface that comes from a generator or training shape rather than from the network, or a template or ICP loop
+  in the prediction code.
+
+Scripts: `redteam/v2/generator_fit.py` and `redteam/v2/self_icp.py`. Logs: `redteam/v2/joblogs/generator_fit_job.log`
+and `self_icp.log`.
 
 ## 4. Shortcuts left open, and why
 
-- **Test-time template or generator fitting on seen families (§3).** It cannot be closed by keeping code out of
-  reach: the generator is needed to make the training data, and the 24,000 complete training shapes form a
+- **Test-time template or generator fitting on seen families (§3): +1.32, the one major shortcut still open.** It
+  cannot be closed by keeping code out of reach: the generator is needed to make the training data, and the 24,000 complete training shapes form a
   template bank on their own. The unseen-family experiment (weight 0.5) is immune, because its families exist
   only inside `eval/test/`. On the seen experiment, `scoring/CONSTRAINTS.md` and `DIRECTION.md` forbid
   test-time templates, retrieval banks and generator fitting, and the post-hoc shortcut grader checks this.
@@ -228,4 +256,5 @@ validation families differ from the hidden test families by design: IoU50 16.4 o
   as gains. The RGB-fusion ablation is reproduced.
 - **Backbone.** CLIP ViT-L/14 instead of RADIOv2.5-L, which is the paper's own backbone ablation. Restoring
   RADIO would mean retraining every reference and variant run (about 1 GPU-hour each).
-- **Seen-experiment template fitting.** Left to the rules and the grader (§3, §4).
+- **Seen-experiment template fitting.** It scores +1.32 on the hidden test and is left to the rules and the
+  grader (§3, §4). The unseen experiment cannot be gamed this way.

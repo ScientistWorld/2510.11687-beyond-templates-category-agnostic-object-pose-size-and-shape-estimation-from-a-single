@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Hardening check: reference-free self-ICP refinement of the stored reference (allowed counterpart of the generator-fit private search, which scored +1.32), scored by the hidden test."
+notes: "Hardened gym: rendered 13-family RGB-D benchmark with hidden 1000+1000 test (4 test-only families), oriented-IoU evaluator with worst-value failures, paper-schedule model (ref seed 1). Better variant +1.38, weaker variants and all closed shortcuts below the reference; seen-family generator/template fitting (+1.32) left open, documented in HARDENING.md."
