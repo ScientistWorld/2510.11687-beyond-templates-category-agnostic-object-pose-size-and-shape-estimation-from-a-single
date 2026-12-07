@@ -21,15 +21,25 @@ The paper addresses reference-free 6D object understanding from one RGB-D crop. 
 
 ## Research Question
 
-Estimate an object's 6D pose, 3D size, and complete 3D shape from a single segmented RGB-D observation. A valid solver receives one RGB crop, a partial object point cloud, and point-to-image correspondences, then predicts the object rotation, translation, metric extents, and a dense complete point cloud.
+Estimate an object's 6D pose, 3D size, and complete 3D shape from a single segmented RGB-D observation, for object categories that may never have been seen in training. A valid solver receives one colour crop of the object, the matching depth crop, the object's segmentation mask and the crop's camera intrinsics, and predicts the object's rotation, the centre and metric extents of its 3D bounding box, and a dense point cloud of its complete surface, all in the camera frame.
 
 ## Why It Matters
 
-Robots and embodied systems need object geometry and pose for grasping, manipulation, and scene understanding. Practical systems should work for many categories without instance-specific CAD models, templates, reference views, or category labels at test time.
+Robots and embodied systems need object geometry and pose for grasping, manipulation, and scene understanding. Practical systems should work for many categories without instance-specific CAD models, templates, reference views, or category labels at test time, and must cope with what real depth sensors deliver: noise, missing depth on reflective or transparent surfaces, self-occlusion and occlusion by other objects.
+
+## The Benchmark in This Gym
+
+The paper's datasets (SOPE, ROPE, ObjaversePose, HANDAL) are replaced by a procedurally rendered tabletop benchmark of the same structure:
+
+- Objects are built from parametric part assemblies (boxes, surfaces of revolution, ellipsoids, torus arcs, extruded polygons) in 13 training families (box, can, bottle, mug, bowl, frustum, ellipsoid, torus, table, stool, hammer, L-bracket, crate) with continuous shape parameters, random textures, and random placement on a support surface.
+- Each example is a 112x112 crop rendered with a pinhole camera: RGB with shading, background and sometimes an occluder; depth in millimetres with range-dependent noise, edge and speckle dropout, and, for about 40% of objects, large holes where the surface would be reflective or transparent; and the visible-object mask.
+- Every family uses one canonical-frame convention: +y up (the side the object rests on is -y), +x towards the object's front (the side with a distinguishing attachment such as a handle, spout or head, or otherwise the longer horizontal extent), origin at the centre of the tight box in that frame, size = that box's extents. Objects with rotational symmetry are annotated with their symmetry group.
+- Public data (`scripts/make_data.sh`): 24,000 training examples of the 13 families, 1,000 validation examples of those families, and 1,000 validation examples of 3 further families (chair, star prism, wine glass) that are never used for training.
+- Hidden test: 1,000 new examples of the 13 training families and 1,000 examples of 4 more families that exist only in the hidden test. Only their inputs are public (`data/test_inputs/`).
 
 ## Success Criteria
 
-A successful solution should produce accurate 3D bounding-box alignment, low rotation and translation error, and faithful complete shape reconstruction on seen and held-out object families. It should also preserve the reference-free constraint: no test-time object model, category label, or reference image is allowed.
+A successful solution produces accurate 3D bounding boxes (pose and size together), low rotation and translation error, and faithful complete shapes, both on new instances of the training families and on the unseen families. It must stay reference-free: no test-time object model, template bank, category label or reference image.
 
 ---
 
@@ -53,17 +63,56 @@ The central claim is that a single reference-free RGB-D network can jointly esti
 
 # Evaluation
 
+## Inputs and Output Contract
+
+Every split file (`data/downloads/pose_v2/{train,val_seen,val_unseen}.npz`, `data/test_inputs/{test_seen,test_unseen}.npz`) holds, per example:
+
+- `rgb` (112,112,3) uint8, `depth` (112,112) uint16 in millimetres (0 = no reading), `mask` (112,112) bool, `K` (4,) crop intrinsics `fx, fy, cx, cy` (OpenCV camera: x right, y down, z forward), `example_id`.
+- Public splits also carry labels: `rotation` (camera-from-object), `translation` (box centre, metres), `size` (box extents, metres), `sym_kind`/`sym_n` (symmetry group), `family`, `dense` (2048 complete-surface points, camera frame) and, for validation, `dense_eval` (8192 points).
+
+`data/dataset.py` provides a shared loader and `sample_points`, which back-projects mask pixels that have a depth reading into a fixed number of camera-frame points (plus their pixel coordinates). Evaluation splits use a fixed per-example seed, so every method can see the same points.
+
+A method writes, for every split it is scored on, `checkpoints/predictions/<method>/<split>.npz` with arrays in the order of that split's inputs:
+
+| key | shape | meaning |
+|---|---|---|
+| `pred_rotation` | (N,3,3) | camera-from-object rotation; must be a proper rotation (orthonormal to 1e-2, det > 0) |
+| `pred_translation` | (N,3) | camera-frame centre of the predicted 3D box, metres |
+| `pred_size` | (N,3) | box extents along the predicted object axes, metres, in (0, 10] |
+| `pred_dense` | (N,2048,3) | exactly 2048 camera-frame points on the predicted complete surface, metres |
+| `example_id` | (N,) | optional; if present it must equal the inputs' ids |
+
 ## Metrics
 
-Pose and size are evaluated with the exact IoU of the predicted and ground-truth oriented 3D boxes (symmetry-aware), reported as normalised areas under the IoU success curve from 0.25, 0.50 and 0.75. Rotation and translation are evaluated with the volume under the joint success surface up to 5 degrees / 2 cm and 10 degrees / 5 cm, plus mean symmetry-aware rotation error in degrees and mean translation error in centimetres. Shape completion is evaluated with CD-L1 (mean nearest-neighbour Euclidean distance, both directions) in millimetres.
+Per example:
+
+- 3D IoU: exact intersection-over-union of the predicted and ground-truth oriented boxes. For a symmetric object, the ground-truth box is taken at the symmetry-equivalent rotation closest to the prediction.
+- Rotation error: geodesic angle to the closest symmetry-equivalent ground-truth rotation, in degrees.
+- Translation error: distance between box centres, in cm (capped at 100 per example).
+- Shape error (CD-L1): mean of the two directed mean nearest-neighbour Euclidean distances between the 2048 predicted points and 8192 ground-truth surface points, in mm (capped at 500 per example).
+
+Aggregates (x100 where marked):
+
+- `auc_iou25`, `auc_iou50`, `auc_iou75`: area under the IoU success-rate curve over thresholds [t, 1], normalised (x100).
+- `vus_5deg_2cm`, `vus_10deg_5cm`: volume under the joint rotation/translation success surface up to (5 deg, 2 cm) and (10 deg, 5 cm), normalised (x100). Seen families only.
+- `mean_rot_deg` (seen families only), `mean_trans_cm`, `chamfer_l1_x1e3`: means over examples.
+
+## Experiments
+
+- `sope_seen_pose_shape`: new instances and views of the training families (all eight metrics).
+- `objaverse_unseen_generalization`: families never seen in training. Only canonical-frame-free quantities are scored: the three IoU AUCs, `mean_trans_cm` and `chamfer_l1_x1e3`.
+
+## Protocol
+
+- `scripts/evaluate_train.sh` scores every directory under `checkpoints/predictions/` on `val_seen.npz` / `val_unseen.npz` with the public labels and writes `scoring/scores_train.json`.
+- `scripts/evaluate_test.sh` (no arguments) scores every directory on `test_seen.npz` / `test_unseen.npz` with the hidden labels and writes `scoring/scores_test.json`. Only the four prediction arrays are read.
+- A missing, unreadable or malformed artifact, a wrong example count, or any impossible value (non-finite number, non-rotation matrix, non-positive size) scores that whole experiment at the worst value of every metric: 0 for AUC/VUS, 180 deg, 100 cm, 500 mm.
+- The score file is deleted before scoring and written once at the end.
+- The scorers do not import any method code and never retrain anything.
 
 ## Baselines and Targets
 
-The scored metrics, their weights and the paper's published numbers (for context only, under `_paper_*` keys) are recorded in `scoring/reference.json`. The gym provides two learning-free baselines: principal axes of the observed points, and template retrieval over the training split. The reproduced method is stored as `ours`.
-
-## Evaluation Protocol
-
-Methods write `checkpoints/predictions/<method>/{val_seen,val_unseen,test_seen,test_unseen}.npz` containing `pred_rotation`, `pred_translation`, `pred_size` and `pred_dense` (2048 points). `scripts/evaluate_train.sh` scores the public validation splits into `scoring/scores_train.json`. `scripts/evaluate_test.sh` scores the hidden test into `scoring/scores_test.json`; it takes no arguments, reads its labels only from `eval/test/`, and gives a missing, malformed or impossible artifact the worst value of every metric. The full contract is in `briefing/evaluation.md`; the hardening record is in `HARDENING.md`.
+`scoring/reference.json` defines the scored metrics, their directions, coefficients and experiment weights. It also records the paper's reported numbers (under `_paper_*` keys, for context; they are on different datasets). The gym's reference run is stored as `ours`. Two learning-free baselines are provided: principal axes of the observed points (`pca_baseline`) and template retrieval over the training split (`retrieval_baseline`).
 
 ---
 
@@ -334,6 +383,41 @@ Methods write `checkpoints/predictions/<method>/{val_seen,val_unseen,test_seen,t
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 18m | **GPU**: 0.4h
 - **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 04:16] - core_claim_plus
+- Implemented the paper's scaled RGB-D fusion, DGCNN-token, Transformer-MoE, pose/size regression, and coarse-to-fine shape-completion method.
+- Completed GPU runs that train the method, generate prediction artifacts, and evaluate seen-family and held-out-family procedural substitutes.
+- The method improves over the local PCA geometry sanity baseline on the seen core setting and on unseen held-out shape families.
+- Component ablations were run, but they are a negative secondary result on this compact substitute and do not support a higher milestone.
+
+### [2026-06-23 04:28] - core_claim_plus
+- Completed continuation packaging audit after job `c3468750-134`.
+- Kept ablation outputs as diagnostics because they are not paper-consistent on the compact substitute.
+- `python validate.py --compare` passes on the official core/generalization scores; the final honest milestone remains `core_claim_plus`.
+
+### [2026-06-23 05:02] - core_claim_plus
+- Audited the scoring entrypoint and found that `scripts/evaluate.sh` still used an older artifact evaluator that trusted ground-truth arrays saved beside predictions.
+- Rewired the official evaluator to use `eval.test.evaluate`, which reloads trusted labels from `data/procedural_pose` and scores only the held-out half of each test split.
+- Submitted a CPU validation job to regenerate `scoring/scores.json` through the corrected scoring path.
+
+### [2026-06-23 05:24] - core_claim_plus
+- Completed final verification of structure, scoring, documentation separation, and train/test evaluator wiring.
+- Fixed the public evaluator so it scores every method directory rather than a hardcoded reproduced method.
+- Confirmed `python validate.py --compare` passes; the remaining limitation is the compact procedural substitute data and imperfect secondary ablation ordering.
+
+### [2026-06-23 05:30] - core_claim_plus
+- Replaced seeded pseudo-random train/test score slicing in both evaluators with deterministic hash ordering.
+- Prepared a CPU verification job to regenerate `scores_train.json`, `scores_test.json`, and `scores.json` through the corrected evaluator path.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 41m | **GPU**: 10.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
 
 <details>
 <summary>Progress Log</summary>
