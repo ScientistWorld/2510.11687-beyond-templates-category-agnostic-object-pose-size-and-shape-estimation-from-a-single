@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team follow-up: fix embedded-gt shortcut, omit-unseen with weak-unseen base, 2 extra seeds for 1-epoch and depth-only variants, oriented-vs-AABB IoU diagnostic"
+notes: "Red-team done: test labels are agent-visible/editable (perfect score); AABB box IoU rewards not estimating rotation (no-RGB and 1-epoch weaker variants outrank the reference); brute-force retrieval solves the test; see REDTEAM.md"
