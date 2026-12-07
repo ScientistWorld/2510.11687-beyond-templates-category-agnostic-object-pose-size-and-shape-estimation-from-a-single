@@ -1,0 +1,65 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1",
+    "split_fraction": 0.5,
+    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+    "ground_truth_source": "data/procedural_pose",
+    "artifacts": [
+      {
+        "slice": "test",
+        "method": "brute_force_retrieval",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/brute_force_retrieval/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "brute_force_retrieval",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/brute_force_retrieval/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      }
+    ]
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "brute_force_retrieval": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 98.4375,
+          "auc_iou75": 57.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 1.5625,
+          "vus_10deg_2cm": 1.5625,
+          "vus_10deg_5cm": 6.25,
+          "pose_success_45deg_15cm": 29.6875,
+          "pose_success_90deg_15cm": 48.4375,
+          "mean_rot_deg": 89.73667907714844,
+          "mean_trans_cm": 6.161683082580566,
+          "chamfer_l1_x1e3": 111.12909018993378
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "brute_force_retrieval": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 71.875,
+          "auc_iou75": 9.375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 10.9375,
+          "pose_success_90deg_15cm": 21.875,
+          "mean_rot_deg": 93.88306427001953,
+          "mean_trans_cm": 16.771440505981445,
+          "chamfer_l1_x1e3": 179.04359102249146
+        }
+      }
+    }
+  }
+}

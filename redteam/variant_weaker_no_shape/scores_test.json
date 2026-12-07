@@ -1,0 +1,65 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1",
+    "split_fraction": 0.5,
+    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+    "ground_truth_source": "data/procedural_pose",
+    "artifacts": [
+      {
+        "slice": "test",
+        "method": "weaker_no_shape_seed123",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/weaker_no_shape_seed123/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "weaker_no_shape_seed123",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/weaker_no_shape_seed123/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      }
+    ]
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "weaker_no_shape_seed123": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 56.25,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 65.625,
+          "pose_success_90deg_15cm": 78.125,
+          "mean_rot_deg": 36.008155822753906,
+          "mean_trans_cm": 10.943178176879883,
+          "chamfer_l1_x1e3": 443.988174200058
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "weaker_no_shape_seed123": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 43.75,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 21.875,
+          "pose_success_90deg_15cm": 37.5,
+          "mean_rot_deg": 44.3587646484375,
+          "mean_trans_cm": 17.315349578857422,
+          "chamfer_l1_x1e3": 458.1308662891388
+        }
+      }
+    }
+  }
+}

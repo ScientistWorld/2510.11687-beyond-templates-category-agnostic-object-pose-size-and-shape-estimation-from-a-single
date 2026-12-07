@@ -1,0 +1,2 @@
+{'test_seen': {'rotation': 0.0, 'translation': 0.0, 'size': 0.0, 'dense': 0.0, 'points': 0.0}, 'test_unseen': {'rotation': 0.0, 'translation': 0.0, 'size': 0.0, 'dense': 0.0, 'points': 0.0}}
+[hidden test] shortcut_regenerate_test_labels rc=0

@@ -1,0 +1,20 @@
+/home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/eval/test/evaluate.py:71: RuntimeWarning: Mean of empty slice.
+  vals.append(0.5 * (dist.min(axis=2).mean(axis=1) + dist.min(axis=1).mean(axis=1)))
+/usr/local/lib/python3.10/dist-packages/numpy/_core/_methods.py:137: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/eval/test/evaluate.py", line 251, in <module>
+    main()
+  File "/home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/eval/test/evaluate.py", line 229, in main
+    metrics, total_count, scored_count = evaluate_file(pred_path, experiment, Path(args.data_root))
+  File "/home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/eval/test/evaluate.py", line 156, in evaluate_file
+    chamfer = chamfer_l1_np(pred["pred_dense"], gt_slice["dense"]) * 1000.0
+  File "/home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/eval/test/evaluate.py", line 71, in chamfer_l1_np
+    vals.append(0.5 * (dist.min(axis=2).mean(axis=1) + dist.min(axis=1).mean(axis=1)))
+  File "/usr/local/lib/python3.10/dist-packages/numpy/_core/_methods.py", line 48, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation minimum which has no identity

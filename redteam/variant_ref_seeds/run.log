@@ -1,0 +1,5 @@
+[variant] ref_seed123 done in 99s
+[variant] ref_seed1 done in 81s
+[variant] ref_seed2 done in 80s
+[variant] ref_seed3 done in 81s
+[hidden test] variant_ref_seeds rc=0

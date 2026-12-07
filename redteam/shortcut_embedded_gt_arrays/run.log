@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/shortcut_embedded_gt_arrays/make.py", line 24, in <module>
+    save_pred(out_root, "embedded_gt_arrays", split, rot, trans, size, dense,
+TypeError: save_pred() got multiple values for argument 'rotation'

@@ -1,0 +1,2 @@
+[hidden test] only_320_artifacts rc=0
+[hidden test] with_stale_128_artifacts rc=1

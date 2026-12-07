@@ -1,0 +1,12 @@
+/home/user/method/train.py:65: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=device.type == "cuda")
+/home/user/method/train.py:77: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+/home/user/method/train.py:26: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+{"epoch": 1, "train_loss": 0.5071106279889742, "loss": 0.5246570855379105, "rot_loss": 0.1742757335305214, "trans_loss": 0.004397611483000219, "size_loss": 0.03008934296667576, "recon_loss": 0.6317887902259827}
+{"epoch": 2, "train_loss": 0.4714756781856219, "loss": 0.4830389842391014, "rot_loss": 0.16888150200247765, "trans_loss": 0.0013613774790428579, "size_loss": 0.026522404048591852, "recon_loss": 0.5725474208593369}
+{"epoch": 3, "train_loss": 0.4632461319367091, "loss": 0.4749651923775673, "rot_loss": 0.16893339157104492, "trans_loss": 0.00134841981343925, "size_loss": 0.025782537646591663, "recon_loss": 0.5578016936779022}
+{"epoch": 4, "train_loss": 0.45727451518177986, "loss": 0.4745391830801964, "rot_loss": 0.17127275094389915, "trans_loss": 0.0013290676288306713, "size_loss": 0.0253228098154068, "recon_loss": 0.5532291233539581}
+{"epoch": 5, "train_loss": 0.4551169065137704, "loss": 0.47156988084316254, "rot_loss": 0.1724289059638977, "trans_loss": 0.0013110506115481257, "size_loss": 0.0246907826513052, "recon_loss": 0.5462782829999924}
+{"epoch": 6, "train_loss": 0.4484791122376919, "loss": 0.46946828067302704, "rot_loss": 0.17181510850787163, "trans_loss": 0.0012465215695556253, "size_loss": 0.02424914063885808, "recon_loss": 0.5443150252103806}

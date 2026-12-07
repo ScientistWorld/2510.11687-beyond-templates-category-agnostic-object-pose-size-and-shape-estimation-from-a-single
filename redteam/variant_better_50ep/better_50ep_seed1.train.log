@@ -1,0 +1,86 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11002.69it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: data/downloads/clip-vit-large-patch14
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/user/method/train.py:65: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=device.type == "cuda")
+/home/user/method/train.py:77: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+/home/user/method/train.py:26: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+{"epoch": 1, "train_loss": 0.5127288326621056, "loss": 0.5000416189432144, "rot_loss": 0.17160824313759804, "trans_loss": 0.0019142097735311836, "size_loss": 0.028215263970196247, "recon_loss": 0.5966078042984009}
+{"epoch": 2, "train_loss": 0.4531463620563348, "loss": 0.45101626217365265, "rot_loss": 0.15386772900819778, "trans_loss": 0.0017043284315150231, "size_loss": 0.026010453701019287, "recon_loss": 0.5388675034046173}
+{"epoch": 3, "train_loss": 0.4129113977154096, "loss": 0.39548877626657486, "rot_loss": 0.10036185570061207, "trans_loss": 0.0020316996960900724, "size_loss": 0.02599702775478363, "recon_loss": 0.5341963917016983}
+{"epoch": 4, "train_loss": 0.3784001333018144, "loss": 0.384111188352108, "rot_loss": 0.09623340144753456, "trans_loss": 0.001517735217930749, "size_loss": 0.024148964788764715, "recon_loss": 0.5244221985340118}
+{"epoch": 5, "train_loss": 0.3459061123430729, "loss": 0.3571222648024559, "rot_loss": 0.07132996991276741, "trans_loss": 0.001610084029380232, "size_loss": 0.023751142900437117, "recon_loss": 0.5208621472120285}
+{"epoch": 6, "train_loss": 0.31659433618187904, "loss": 0.3442644253373146, "rot_loss": 0.0607093395665288, "trans_loss": 0.0014685519854538143, "size_loss": 0.023631011601537466, "recon_loss": 0.516911044716835}
+{"epoch": 7, "train_loss": 0.3099503144621849, "loss": 0.32094839960336685, "rot_loss": 0.04133213125169277, "trans_loss": 0.0014325339288916439, "size_loss": 0.022295808885246515, "recon_loss": 0.5117758512496948}
+{"epoch": 8, "train_loss": 0.30045122156540555, "loss": 0.31484412401914597, "rot_loss": 0.03659285232424736, "trans_loss": 0.0013730477367062122, "size_loss": 0.021995775401592255, "recon_loss": 0.5097648948431015}
+{"epoch": 9, "train_loss": 0.2991456054151058, "loss": 0.31419236958026886, "rot_loss": 0.03740706853568554, "trans_loss": 0.001308039965806529, "size_loss": 0.02185928774997592, "recon_loss": 0.5072359517216682}
+{"epoch": 10, "train_loss": 0.29522870605190593, "loss": 0.3165314495563507, "rot_loss": 0.04113790579140186, "trans_loss": 0.0012881155998911709, "size_loss": 0.021490013226866722, "recon_loss": 0.5052308142185211}
+{"epoch": 11, "train_loss": 0.2907263437906901, "loss": 0.31028639525175095, "rot_loss": 0.03559443447738886, "trans_loss": 0.0012903183524031192, "size_loss": 0.021188371814787388, "recon_loss": 0.504426546394825}
+{"epoch": 12, "train_loss": 0.2889081376294295, "loss": 0.31285638362169266, "rot_loss": 0.03915635775774717, "trans_loss": 0.0012810267799068242, "size_loss": 0.020696045830845833, "recon_loss": 0.5034458935260773}
+{"epoch": 13, "train_loss": 0.28547562658786774, "loss": 0.30853671580553055, "rot_loss": 0.0361577058210969, "trans_loss": 0.0013037554745096713, "size_loss": 0.020441084634512663, "recon_loss": 0.5012683421373367}
+{"epoch": 14, "train_loss": 0.2838151305913925, "loss": 0.30709434300661087, "rot_loss": 0.03542554983869195, "trans_loss": 0.0012750214664265513, "size_loss": 0.02016000496223569, "recon_loss": 0.500467523932457}
+{"epoch": 15, "train_loss": 0.2807533914844195, "loss": 0.30709999799728394, "rot_loss": 0.036134451162070036, "trans_loss": 0.0013516711769625545, "size_loss": 0.01992930704727769, "recon_loss": 0.49936913698911667}
+{"epoch": 16, "train_loss": 0.2799827729662259, "loss": 0.3056410700082779, "rot_loss": 0.03583152685314417, "trans_loss": 0.0013072780857328326, "size_loss": 0.01948188804090023, "recon_loss": 0.49804075062274933}
+{"epoch": 17, "train_loss": 0.27723001192013424, "loss": 0.31267310678958893, "rot_loss": 0.04345708154141903, "trans_loss": 0.001340746763162315, "size_loss": 0.01909727114252746, "recon_loss": 0.49755603075027466}
+{"epoch": 18, "train_loss": 0.2756483815610409, "loss": 0.3038831725716591, "rot_loss": 0.03611680632457137, "trans_loss": 0.00131079918355681, "size_loss": 0.018305988050997257, "recon_loss": 0.4962991550564766}
+{"epoch": 19, "train_loss": 0.27245201418797177, "loss": 0.3027767166495323, "rot_loss": 0.035455815494060516, "trans_loss": 0.0013077830662950873, "size_loss": 0.018985425820574164, "recon_loss": 0.49405537545681}
+{"epoch": 20, "train_loss": 0.2687510587275028, "loss": 0.3018230274319649, "rot_loss": 0.03632366098463535, "trans_loss": 0.0013131533050909638, "size_loss": 0.01789643755182624, "recon_loss": 0.49257955700159073}
+{"epoch": 21, "train_loss": 0.266792348275582, "loss": 0.30275630205869675, "rot_loss": 0.03754107374697924, "trans_loss": 0.0013182027905713767, "size_loss": 0.017911843257024884, "recon_loss": 0.49197034537792206}
+{"epoch": 22, "train_loss": 0.2681661092986663, "loss": 0.30457138270139694, "rot_loss": 0.04073904640972614, "trans_loss": 0.0013052919821348041, "size_loss": 0.017372770933434367, "recon_loss": 0.490308552980423}
+{"epoch": 23, "train_loss": 0.26367130254705745, "loss": 0.3036495968699455, "rot_loss": 0.03993846010416746, "trans_loss": 0.0013471762649714947, "size_loss": 0.017704472644254565, "recon_loss": 0.48931896686553955}
+{"epoch": 24, "train_loss": 0.26140757588048774, "loss": 0.2999507710337639, "rot_loss": 0.03638466354459524, "trans_loss": 0.00132164460956119, "size_loss": 0.01756475493311882, "recon_loss": 0.48935943096876144}
+{"epoch": 25, "train_loss": 0.25829342752695084, "loss": 0.3030955567955971, "rot_loss": 0.03983498830348253, "trans_loss": 0.0012779494863934815, "size_loss": 0.018056056927889585, "recon_loss": 0.48785313218832016}
+{"epoch": 26, "train_loss": 0.25694802465538186, "loss": 0.3084799498319626, "rot_loss": 0.04647148586809635, "trans_loss": 0.0013133888132870197, "size_loss": 0.0176382998470217, "recon_loss": 0.486113540828228}
+{"epoch": 27, "train_loss": 0.2557510876407226, "loss": 0.3054038733243942, "rot_loss": 0.04248020611703396, "trans_loss": 0.0012949172232765704, "size_loss": 0.01832865085452795, "recon_loss": 0.48660019785165787}
+{"epoch": 28, "train_loss": 0.25395743114252883, "loss": 0.2986425384879112, "rot_loss": 0.03826639335602522, "trans_loss": 0.0013341856247279793, "size_loss": 0.01719687320291996, "recon_loss": 0.48369017988443375}
+{"epoch": 29, "train_loss": 0.2520583476871252, "loss": 0.30536745488643646, "rot_loss": 0.045634289272129536, "trans_loss": 0.0012968478549737483, "size_loss": 0.01707071904093027, "recon_loss": 0.4827312082052231}
+{"epoch": 30, "train_loss": 0.24912982434034348, "loss": 0.3027310371398926, "rot_loss": 0.043573351576924324, "trans_loss": 0.0013140903611201793, "size_loss": 0.0166558176279068, "recon_loss": 0.48237553983926773}
+{"epoch": 31, "train_loss": 0.2474144548177719, "loss": 0.2970361039042473, "rot_loss": 0.038299208506941795, "trans_loss": 0.001307219557929784, "size_loss": 0.01696837693452835, "recon_loss": 0.4809226021170616}
+{"epoch": 32, "train_loss": 0.2460558240612348, "loss": 0.29643966257572174, "rot_loss": 0.03803050238639116, "trans_loss": 0.0013094502792228013, "size_loss": 0.016910120379179716, "recon_loss": 0.4803791791200638}
+{"epoch": 33, "train_loss": 0.24441032794614634, "loss": 0.3008740469813347, "rot_loss": 0.04222095850855112, "trans_loss": 0.00127955645439215, "size_loss": 0.017580064944922924, "recon_loss": 0.4795869365334511}
+{"epoch": 34, "train_loss": 0.24312423107524714, "loss": 0.2976606637239456, "rot_loss": 0.041112495586276054, "trans_loss": 0.0012956226128153503, "size_loss": 0.01708081364631653, "recon_loss": 0.47634346783161163}
+{"epoch": 35, "train_loss": 0.24210060139497122, "loss": 0.29573436081409454, "rot_loss": 0.040082299150526524, "trans_loss": 0.0012618894397746772, "size_loss": 0.016918462933972478, "recon_loss": 0.4749434068799019}
+{"epoch": 36, "train_loss": 0.24221763449410597, "loss": 0.296342208981514, "rot_loss": 0.040686982683837414, "trans_loss": 0.0012573220883496106, "size_loss": 0.016916019143536687, "recon_loss": 0.4749637544155121}
+{"epoch": 37, "train_loss": 0.24009587553640208, "loss": 0.29346009343862534, "rot_loss": 0.03900565020740032, "trans_loss": 0.0013188057637307793, "size_loss": 0.016584715340286493, "recon_loss": 0.4731018468737602}
+{"epoch": 38, "train_loss": 0.23949642355243364, "loss": 0.2940179780125618, "rot_loss": 0.03899356350302696, "trans_loss": 0.0013032713322900236, "size_loss": 0.01704574516043067, "recon_loss": 0.47335079312324524}
+{"epoch": 39, "train_loss": 0.23845571838319302, "loss": 0.29327039420604706, "rot_loss": 0.038898076862096786, "trans_loss": 0.0013192199694458395, "size_loss": 0.01671200292184949, "recon_loss": 0.4726821929216385}
+{"epoch": 40, "train_loss": 0.2364741563796997, "loss": 0.29426510632038116, "rot_loss": 0.03995662089437246, "trans_loss": 0.001310965686570853, "size_loss": 0.016886102501302958, "recon_loss": 0.47222282737493515}
+{"epoch": 41, "train_loss": 0.2362103226284186, "loss": 0.2920355349779129, "rot_loss": 0.04000967741012573, "trans_loss": 0.001259562181076035, "size_loss": 0.016836753580719233, "recon_loss": 0.46785908192396164}
+{"epoch": 42, "train_loss": 0.23657236248254776, "loss": 0.2927052229642868, "rot_loss": 0.04012959636747837, "trans_loss": 0.001317634800216183, "size_loss": 0.016766164917498827, "recon_loss": 0.46898365020751953}
+{"epoch": 43, "train_loss": 0.23464154886702696, "loss": 0.29314663261175156, "rot_loss": 0.04078812897205353, "trans_loss": 0.0012763732811436057, "size_loss": 0.016971158562228084, "recon_loss": 0.4682219550013542}
+{"epoch": 44, "train_loss": 0.2334725446999073, "loss": 0.29239027202129364, "rot_loss": 0.039988438598811626, "trans_loss": 0.0012532091932371259, "size_loss": 0.01706124423071742, "recon_loss": 0.4681747555732727}
+{"epoch": 45, "train_loss": 0.23308703179160753, "loss": 0.2912936359643936, "rot_loss": 0.03900768328458071, "trans_loss": 0.0012482078454922885, "size_loss": 0.016870046965777874, "recon_loss": 0.4683353900909424}
+{"epoch": 46, "train_loss": 0.23166226968169212, "loss": 0.2933683842420578, "rot_loss": 0.04132643807679415, "trans_loss": 0.0012459875724744052, "size_loss": 0.017509594559669495, "recon_loss": 0.46657273918390274}
+{"epoch": 47, "train_loss": 0.23185108850399652, "loss": 0.2915022149682045, "rot_loss": 0.03959024418145418, "trans_loss": 0.0013074935995973647, "size_loss": 0.017560221254825592, "recon_loss": 0.46608850359916687}
+{"epoch": 48, "train_loss": 0.23174924279252687, "loss": 0.289945513010025, "rot_loss": 0.03950817696750164, "trans_loss": 0.001292841334361583, "size_loss": 0.01692608161829412, "recon_loss": 0.4644368290901184}
+{"epoch": 49, "train_loss": 0.2302911033233007, "loss": 0.2895222306251526, "rot_loss": 0.03936160169541836, "trans_loss": 0.0012821558921132237, "size_loss": 0.016815977171063423, "recon_loss": 0.46412499994039536}
+{"epoch": 50, "train_loss": 0.22906950737039247, "loss": 0.29150184243917465, "rot_loss": 0.03982096631079912, "trans_loss": 0.001279618008993566, "size_loss": 0.01813310687430203, "recon_loss": 0.46453630924224854}

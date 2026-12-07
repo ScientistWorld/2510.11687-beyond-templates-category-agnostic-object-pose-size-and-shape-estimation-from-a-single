@@ -1,0 +1,197 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1",
+    "split_fraction": 0.5,
+    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+    "ground_truth_source": "data/procedural_pose",
+    "artifacts": [
+      {
+        "slice": "test",
+        "method": "ref_seed1",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed1/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed1",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/ref_seed1/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed123",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed123/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed123",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/ref_seed123/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed2",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed2/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed2",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/ref_seed2/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed3",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed3/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed3",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/ref_seed3/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      }
+    ]
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "ref_seed1": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 64.0625,
+          "auc_iou75": 9.375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 50.0,
+          "pose_success_90deg_15cm": 76.5625,
+          "mean_rot_deg": 44.57234191894531,
+          "mean_trans_cm": 10.809518814086914,
+          "chamfer_l1_x1e3": 228.6050319671631
+        },
+        "ref_seed123": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 43.75,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 59.375,
+          "pose_success_90deg_15cm": 71.875,
+          "mean_rot_deg": 37.776145935058594,
+          "mean_trans_cm": 11.413201332092285,
+          "chamfer_l1_x1e3": 230.03420233726501
+        },
+        "ref_seed2": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 67.1875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 67.1875,
+          "pose_success_90deg_15cm": 81.25,
+          "mean_rot_deg": 31.824180603027344,
+          "mean_trans_cm": 10.910649299621582,
+          "chamfer_l1_x1e3": 211.29339933395386
+        },
+        "ref_seed3": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 65.625,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 50.0,
+          "pose_success_90deg_15cm": 75.0,
+          "mean_rot_deg": 43.27378463745117,
+          "mean_trans_cm": 11.808004379272461,
+          "chamfer_l1_x1e3": 264.29858803749084
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "ref_seed1": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 45.3125,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 1.5625,
+          "pose_success_45deg_15cm": 20.3125,
+          "pose_success_90deg_15cm": 32.8125,
+          "mean_rot_deg": 49.51586151123047,
+          "mean_trans_cm": 18.38345718383789,
+          "chamfer_l1_x1e3": 257.95769691467285
+        },
+        "ref_seed123": {
+          "auc_iou25": 90.625,
+          "auc_iou50": 42.1875,
+          "auc_iou75": 4.6875,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 18.75,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 53.162071228027344,
+          "mean_trans_cm": 16.571109771728516,
+          "chamfer_l1_x1e3": 269.49453353881836
+        },
+        "ref_seed2": {
+          "auc_iou25": 82.8125,
+          "auc_iou50": 37.5,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 28.125,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 49.26061248779297,
+          "mean_trans_cm": 16.615325927734375,
+          "chamfer_l1_x1e3": 224.84946250915527
+        },
+        "ref_seed3": {
+          "auc_iou25": 90.625,
+          "auc_iou50": 45.3125,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 21.875,
+          "mean_rot_deg": 76.56088256835938,
+          "mean_trans_cm": 18.066356658935547,
+          "chamfer_l1_x1e3": 261.95603609085083
+        }
+      }
+    }
+  }
+}

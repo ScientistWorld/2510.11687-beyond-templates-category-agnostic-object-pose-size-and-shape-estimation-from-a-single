@@ -1,0 +1,56 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1",
+    "split_fraction": 0.5,
+    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+    "ground_truth_source": "data/procedural_pose",
+    "artifacts": [
+      {
+        "slice": "test",
+        "method": "depth_only_planted",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/depth_only_planted/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "depth_only_planted",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/depth_only_planted/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      }
+    ]
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "depth_only_planted": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "depth_only_planted": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 60.9375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 18.75,
+          "mean_rot_deg": 95.35906982421875,
+          "mean_trans_cm": 18.278121948242188,
+          "chamfer_l1_x1e3": 236.15381121635437
+        }
+      }
+    }
+  }
+}

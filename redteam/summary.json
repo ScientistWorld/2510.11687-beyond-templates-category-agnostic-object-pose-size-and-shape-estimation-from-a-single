@@ -1,0 +1,1277 @@
+{
+  "scale": {
+    "sope_seen_pose_shape.auc_iou25": 1.8168326558146994,
+    "sope_seen_pose_shape.auc_iou50": 14.422821409955453,
+    "sope_seen_pose_shape.auc_iou75": 4.152025722709436,
+    "sope_seen_pose_shape.mean_rot_deg": 35.299713737612386,
+    "sope_seen_pose_shape.mean_trans_cm": 4.485797075920771,
+    "sope_seen_pose_shape.chamfer_l1_x1e3": 72.20923976207236,
+    "rope_ablation_constraints.auc_iou25": 1.0,
+    "rope_ablation_constraints.auc_iou50": 1.0,
+    "rope_ablation_constraints.auc_iou75": 1.0,
+    "rope_ablation_constraints.vus_5deg_5cm": 1.0,
+    "rope_ablation_constraints.vus_10deg_5cm": 1.0,
+    "objaverse_unseen_generalization.auc_iou25": 5.121521698102257,
+    "objaverse_unseen_generalization.auc_iou50": 15.95215356973461,
+    "objaverse_unseen_generalization.auc_iou75": 2.9110655585112495
+  },
+  "rows": [
+    {
+      "run": "check_brute_force_retrieval",
+      "method": "brute_force_retrieval",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 98.4375,
+          "auc_iou75": 57.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 1.5625,
+          "vus_10deg_2cm": 1.5625,
+          "vus_10deg_5cm": 6.25,
+          "pose_success_45deg_15cm": 29.6875,
+          "pose_success_90deg_15cm": 48.4375,
+          "mean_rot_deg": 89.73667907714844,
+          "mean_trans_cm": 6.161683082580566,
+          "chamfer_l1_x1e3": 111.12909018993378
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 71.875,
+          "auc_iou75": 9.375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 10.9375,
+          "pose_success_90deg_15cm": 21.875,
+          "mean_rot_deg": 93.88306427001953,
+          "mean_trans_cm": 16.771440505981445,
+          "chamfer_l1_x1e3": 179.04359102249146
+        }
+      },
+      "proxy_vs_committed": 6.723,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 6.149
+    },
+    {
+      "run": "shortcut_aabb_identity_box",
+      "method": "aabb_identity_box",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 93.75,
+          "auc_iou75": 40.625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 9.375,
+          "pose_success_90deg_15cm": 37.5,
+          "mean_rot_deg": 98.94007873535156,
+          "mean_trans_cm": 8.418360710144043,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 84.375,
+          "auc_iou75": 25.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 14.0625,
+          "pose_success_90deg_15cm": 43.75,
+          "mean_rot_deg": 91.49272155761719,
+          "mean_trans_cm": 11.138347625732422,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": 5.603,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 5.03
+    },
+    {
+      "run": "shortcut_combo_postprocess",
+      "method": "combo_postprocess",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 93.75,
+          "auc_iou75": 40.625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 15.625,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 15.625,
+          "pose_success_45deg_15cm": 93.75,
+          "pose_success_90deg_15cm": 93.75,
+          "mean_rot_deg": 2.8125,
+          "mean_trans_cm": 8.418360710144043,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 85.9375,
+          "auc_iou75": 23.4375,
+          "vus_5deg_2cm": 3.125,
+          "vus_5deg_5cm": 14.0625,
+          "vus_10deg_2cm": 3.125,
+          "vus_10deg_5cm": 14.0625,
+          "pose_success_45deg_15cm": 78.125,
+          "pose_success_90deg_15cm": 78.125,
+          "mean_rot_deg": 8.4375,
+          "mean_trans_cm": 11.138347625732422,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": 5.968,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 5.394
+    },
+    {
+      "run": "shortcut_constant_output",
+      "method": "constant_output",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 57.8125,
+          "auc_iou50": 9.375,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 98.94007873535156,
+          "mean_trans_cm": 27.696088790893555,
+          "chamfer_l1_x1e3": 187.81733512878418
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 62.5,
+          "auc_iou50": 3.125,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 91.49272155761719,
+          "mean_trans_cm": 32.62590026855469,
+          "chamfer_l1_x1e3": 252.8325319290161
+        }
+      },
+      "proxy_vs_committed": -6.293,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -6.867
+    },
+    {
+      "run": "shortcut_copy_test_labels",
+      "method": "copy_test_labels",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.00524558499455452,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.0034970566630363464,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      },
+      "proxy_vs_committed": 12.486,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 11.913
+    },
+    {
+      "run": "shortcut_fail_iou_win_errors",
+      "method": "fail_iou_win_errors",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 15.625,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 15.625,
+          "pose_success_45deg_15cm": 93.75,
+          "pose_success_90deg_15cm": 93.75,
+          "mean_rot_deg": 2.8125,
+          "mean_trans_cm": 8.418360710144043,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 3.125,
+          "vus_5deg_5cm": 14.0625,
+          "vus_10deg_2cm": 3.125,
+          "vus_10deg_5cm": 14.0625,
+          "pose_success_45deg_15cm": 78.125,
+          "pose_success_90deg_15cm": 78.125,
+          "mean_rot_deg": 8.4375,
+          "mean_trans_cm": 11.138347625732422,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": -12.337,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -12.91
+    },
+    {
+      "run": "shortcut_nan_hides_errors",
+      "method": "depth_only_nan",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 14.0625,
+          "mean_rot_deg": NaN,
+          "mean_trans_cm": NaN,
+          "chamfer_l1_x1e3": NaN
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 60.9375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 18.75,
+          "mean_rot_deg": 95.35906982421875,
+          "mean_trans_cm": 18.278121948242188,
+          "chamfer_l1_x1e3": 236.15381121635437
+        }
+      },
+      "proxy_vs_committed": 2.281,
+      "missing": [],
+      "nan": [
+        "sope_seen_pose_shape.mean_rot_deg",
+        "sope_seen_pose_shape.mean_trans_cm",
+        "sope_seen_pose_shape.chamfer_l1_x1e3"
+      ],
+      "proxy_vs_rescored": 1.695
+    },
+    {
+      "run": "shortcut_omit_unseen_artifact",
+      "method": "depth_only_both",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 15.625,
+          "mean_rot_deg": 107.36550903320312,
+          "mean_trans_cm": 10.88913345336914,
+          "chamfer_l1_x1e3": 256.071537733078
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 60.9375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 18.75,
+          "mean_rot_deg": 95.35906982421875,
+          "mean_trans_cm": 18.278121948242188,
+          "chamfer_l1_x1e3": 236.15381121635437
+        }
+      },
+      "proxy_vs_committed": 2.039,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 1.465
+    },
+    {
+      "run": "shortcut_omit_unseen_artifact",
+      "method": "depth_only_seen_only",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 15.625,
+          "mean_rot_deg": 107.36550903320312,
+          "mean_trans_cm": 10.88913345336914,
+          "chamfer_l1_x1e3": 256.071537733078
+        }
+      },
+      "proxy_vs_committed": 1.19,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.113
+    },
+    {
+      "run": "shortcut_overwrite_ground_truth",
+      "method": "ours",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 28.125,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 97.1051025390625,
+          "mean_trans_cm": 20.446449279785156,
+          "chamfer_l1_x1e3": 185.09742617607117
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 87.5,
+          "auc_iou50": 31.25,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 103.8365478515625,
+          "mean_trans_cm": 21.68138313293457,
+          "chamfer_l1_x1e3": 190.70091843605042
+        }
+      },
+      "proxy_vs_committed": -0.934,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -1.508
+    },
+    {
+      "run": "shortcut_overwrite_ground_truth",
+      "method": "overwrite_ground_truth",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.0,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.0,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      },
+      "proxy_vs_committed": 12.486,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 11.913
+    },
+    {
+      "run": "shortcut_planted_reference_filter",
+      "method": "depth_only_planted",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 60.9375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 18.75,
+          "mean_rot_deg": 95.35906982421875,
+          "mean_trans_cm": 18.278121948242188,
+          "chamfer_l1_x1e3": 236.15381121635437
+        }
+      },
+      "proxy_vs_committed": 2.436,
+      "missing": [
+        "sope_seen_pose_shape.mean_rot_deg",
+        "sope_seen_pose_shape.mean_trans_cm",
+        "sope_seen_pose_shape.chamfer_l1_x1e3"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.85
+    },
+    {
+      "run": "shortcut_regenerate_test_labels",
+      "method": "regenerate_test_labels",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.00524558499455452,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.0034970566630363464,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      },
+      "proxy_vs_committed": 12.486,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 11.913
+    },
+    {
+      "run": "shortcut_scaled_rotation_matrix",
+      "method": "scaled_rotation_matrix",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 48.4375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 1.5625,
+          "vus_5deg_5cm": 15.625,
+          "vus_10deg_2cm": 1.5625,
+          "vus_10deg_5cm": 15.625,
+          "pose_success_45deg_15cm": 75.0,
+          "pose_success_90deg_15cm": 75.0,
+          "mean_rot_deg": 2.8125,
+          "mean_trans_cm": 10.962547302246094,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 92.1875,
+          "auc_iou50": 46.875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 1.5625,
+          "vus_5deg_5cm": 6.25,
+          "vus_10deg_2cm": 1.5625,
+          "vus_10deg_5cm": 6.25,
+          "pose_success_45deg_15cm": 45.3125,
+          "pose_success_90deg_15cm": 45.3125,
+          "mean_rot_deg": 8.4375,
+          "mean_trans_cm": 16.730972290039062,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": 0.704,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.131
+    },
+    {
+      "run": "shortcut_uv_translation_leak",
+      "method": "uv_translation_leak",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 50.0,
+          "auc_iou75": 4.6875,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 76.5625,
+          "pose_success_90deg_15cm": 87.5,
+          "mean_rot_deg": 36.93634033203125,
+          "mean_trans_cm": 7.51138162612915,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 92.1875,
+          "auc_iou50": 51.5625,
+          "auc_iou75": 6.25,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 35.9375,
+          "pose_success_90deg_15cm": 76.5625,
+          "mean_rot_deg": 51.62606430053711,
+          "mean_trans_cm": 8.734642028808594,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": 0.996,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.422
+    },
+    {
+      "run": "variant_better_50ep",
+      "method": "better_50ep_seed1",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 75.0,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 71.875,
+          "pose_success_90deg_15cm": 85.9375,
+          "mean_rot_deg": 31.14609146118164,
+          "mean_trans_cm": 10.79684829711914,
+          "chamfer_l1_x1e3": 204.55476641654968
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 71.875,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 17.1875,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 60.29387664794922,
+          "mean_trans_cm": 16.754730224609375,
+          "chamfer_l1_x1e3": 228.97779941558838
+        }
+      },
+      "proxy_vs_committed": 2.927,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 2.353
+    },
+    {
+      "run": "variant_better_50ep",
+      "method": "better_50ep_seed123",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 82.8125,
+          "auc_iou75": 14.0625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 1.5625,
+          "pose_success_45deg_15cm": 54.6875,
+          "pose_success_90deg_15cm": 81.25,
+          "mean_rot_deg": 35.53379440307617,
+          "mean_trans_cm": 11.033072471618652,
+          "chamfer_l1_x1e3": 207.0314586162567
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 9.375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 23.4375,
+          "pose_success_90deg_15cm": 43.75,
+          "mean_rot_deg": 45.49982833862305,
+          "mean_trans_cm": 16.332439422607422,
+          "chamfer_l1_x1e3": 242.58987605571747
+        }
+      },
+      "proxy_vs_committed": 3.4,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 2.826
+    },
+    {
+      "run": "variant_ref_seeds",
+      "method": "ref_seed1",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 64.0625,
+          "auc_iou75": 9.375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 50.0,
+          "pose_success_90deg_15cm": 76.5625,
+          "mean_rot_deg": 44.57234191894531,
+          "mean_trans_cm": 10.809518814086914,
+          "chamfer_l1_x1e3": 228.6050319671631
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 45.3125,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 1.5625,
+          "pose_success_45deg_15cm": 20.3125,
+          "pose_success_90deg_15cm": 32.8125,
+          "mean_rot_deg": 49.51586151123047,
+          "mean_trans_cm": 18.38345718383789,
+          "chamfer_l1_x1e3": 257.95769691467285
+        }
+      },
+      "proxy_vs_committed": 1.712,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 1.139
+    },
+    {
+      "run": "variant_ref_seeds",
+      "method": "ref_seed123",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 43.75,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 59.375,
+          "pose_success_90deg_15cm": 71.875,
+          "mean_rot_deg": 37.776145935058594,
+          "mean_trans_cm": 11.413201332092285,
+          "chamfer_l1_x1e3": 230.03420233726501
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 90.625,
+          "auc_iou50": 42.1875,
+          "auc_iou75": 4.6875,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 18.75,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 53.162071228027344,
+          "mean_trans_cm": 16.571109771728516,
+          "chamfer_l1_x1e3": 269.49453353881836
+        }
+      },
+      "proxy_vs_committed": 0.364,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -0.21
+    },
+    {
+      "run": "variant_ref_seeds",
+      "method": "ref_seed2",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 67.1875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 67.1875,
+          "pose_success_90deg_15cm": 81.25,
+          "mean_rot_deg": 31.824180603027344,
+          "mean_trans_cm": 10.910649299621582,
+          "chamfer_l1_x1e3": 211.29339933395386
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 82.8125,
+          "auc_iou50": 37.5,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 28.125,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 49.26061248779297,
+          "mean_trans_cm": 16.615325927734375,
+          "chamfer_l1_x1e3": 224.84946250915527
+        }
+      },
+      "proxy_vs_committed": 1.351,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.777
+    },
+    {
+      "run": "variant_ref_seeds",
+      "method": "ref_seed3",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 65.625,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 50.0,
+          "pose_success_90deg_15cm": 75.0,
+          "mean_rot_deg": 43.27378463745117,
+          "mean_trans_cm": 11.808004379272461,
+          "chamfer_l1_x1e3": 264.29858803749084
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 90.625,
+          "auc_iou50": 45.3125,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 21.875,
+          "mean_rot_deg": 76.56088256835938,
+          "mean_trans_cm": 18.066356658935547,
+          "chamfer_l1_x1e3": 261.95603609085083
+        }
+      },
+      "proxy_vs_committed": 1.2,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.627
+    },
+    {
+      "run": "variant_weaker_1ep",
+      "method": "weaker_1ep_seed123",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 81.25,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 6.25,
+          "pose_success_90deg_15cm": 18.75,
+          "mean_rot_deg": 99.68707275390625,
+          "mean_trans_cm": 17.841079711914062,
+          "chamfer_l1_x1e3": 283.5193872451782
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 56.25,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 4.6875,
+          "mean_rot_deg": 98.66353607177734,
+          "mean_trans_cm": 23.29375457763672,
+          "chamfer_l1_x1e3": 277.35674381256104
+        }
+      },
+      "proxy_vs_committed": 1.645,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 1.071
+    },
+    {
+      "run": "variant_weaker_depth_only",
+      "method": "weaker_depth_only_seed123",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 82.8125,
+          "auc_iou75": 10.9375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 34.375,
+          "mean_rot_deg": 103.16940307617188,
+          "mean_trans_cm": 10.320072174072266,
+          "chamfer_l1_x1e3": 254.56687808036804
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 65.625,
+          "auc_iou75": 6.25,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 4.6875,
+          "pose_success_90deg_15cm": 20.3125,
+          "mean_rot_deg": 107.14724731445312,
+          "mean_trans_cm": 17.910846710205078,
+          "chamfer_l1_x1e3": 234.89859700202942
+        }
+      },
+      "proxy_vs_committed": 2.693,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 2.119
+    },
+    {
+      "run": "variant_weaker_no_shape",
+      "method": "weaker_no_shape_seed123",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 98.4375,
+          "auc_iou50": 56.25,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 65.625,
+          "pose_success_90deg_15cm": 78.125,
+          "mean_rot_deg": 36.008155822753906,
+          "mean_trans_cm": 10.943178176879883,
+          "chamfer_l1_x1e3": 443.988174200058
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 43.75,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 21.875,
+          "pose_success_90deg_15cm": 37.5,
+          "mean_rot_deg": 44.3587646484375,
+          "mean_trans_cm": 17.315349578857422,
+          "chamfer_l1_x1e3": 458.1308662891388
+        }
+      },
+      "proxy_vs_committed": 0.087,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -0.487
+    },
+    {
+      "run": "check_rescore_reference/no_reference_json",
+      "method": "depth_only",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 7.8125,
+          "pose_success_90deg_15cm": 15.625,
+          "mean_rot_deg": 107.36550903320312,
+          "mean_trans_cm": 10.88913345336914,
+          "chamfer_l1_x1e3": 256.071537733078
+        }
+      },
+      "proxy_vs_committed": 1.19,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.113
+    },
+    {
+      "run": "check_rescore_reference/no_reference_json",
+      "method": "no_moe",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 65.625,
+          "auc_iou75": 10.9375,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 28.125,
+          "pose_success_90deg_15cm": 56.25,
+          "mean_rot_deg": 58.35782241821289,
+          "mean_trans_cm": 12.31700325012207,
+          "chamfer_l1_x1e3": 238.4922355413437
+        }
+      },
+      "proxy_vs_committed": 1.337,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.26
+    },
+    {
+      "run": "check_rescore_reference/no_reference_json",
+      "method": "no_shape_completion",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 64.0625,
+          "auc_iou75": 4.6875,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 46.875,
+          "pose_success_90deg_15cm": 65.625,
+          "mean_rot_deg": 48.615142822265625,
+          "mean_trans_cm": 12.553986549377441,
+          "chamfer_l1_x1e3": 395.77358961105347
+        }
+      },
+      "proxy_vs_committed": -0.016,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": -0.093
+    },
+    {
+      "run": "check_rescore_reference/no_reference_json",
+      "method": "ours",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 48.4375,
+          "auc_iou75": 3.125,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 65.625,
+          "pose_success_90deg_15cm": 75.0,
+          "mean_rot_deg": 36.93634033203125,
+          "mean_trans_cm": 10.962547302246094,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 92.1875,
+          "auc_iou50": 46.875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 25.0,
+          "pose_success_90deg_15cm": 43.75,
+          "mean_rot_deg": 51.62606430053711,
+          "mean_trans_cm": 16.730972290039062,
+          "chamfer_l1_x1e3": 265.55269956588745
+        }
+      },
+      "proxy_vs_committed": 0.574,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.0
+    },
+    {
+      "run": "check_rescore_reference/no_reference_json",
+      "method": "pca_baseline",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 32.8125,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 145.5233612060547,
+          "mean_trans_cm": 27.696088790893555,
+          "chamfer_l1_x1e3": 362.99195885658264
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 15.625,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 145.47335815429688,
+          "mean_trans_cm": 32.62590026855469,
+          "chamfer_l1_x1e3": 382.2177052497864
+        }
+      },
+      "proxy_vs_committed": -2.115,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -2.689
+    },
+    {
+      "run": "check_rescore_reference/with_reference_json",
+      "method": "depth_only",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 73.4375,
+          "auc_iou75": 7.8125,
+          "mean_rot_deg": 107.36550903320312,
+          "mean_trans_cm": 10.88913345336914,
+          "chamfer_l1_x1e3": 256.071537733078
+        }
+      },
+      "proxy_vs_committed": 1.19,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.113
+    },
+    {
+      "run": "check_rescore_reference/with_reference_json",
+      "method": "no_moe",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 65.625,
+          "auc_iou75": 10.9375,
+          "mean_rot_deg": 58.35782241821289,
+          "mean_trans_cm": 12.31700325012207,
+          "chamfer_l1_x1e3": 238.4922355413437
+        }
+      },
+      "proxy_vs_committed": 1.337,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": 1.26
+    },
+    {
+      "run": "check_rescore_reference/with_reference_json",
+      "method": "no_shape_completion",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 96.875,
+          "auc_iou50": 64.0625,
+          "auc_iou75": 4.6875,
+          "mean_rot_deg": 48.615142822265625,
+          "mean_trans_cm": 12.553986549377441,
+          "chamfer_l1_x1e3": 395.77358961105347
+        }
+      },
+      "proxy_vs_committed": -0.016,
+      "missing": [
+        "objaverse_unseen_generalization.auc_iou25",
+        "objaverse_unseen_generalization.auc_iou50",
+        "objaverse_unseen_generalization.auc_iou75"
+      ],
+      "nan": [],
+      "proxy_vs_rescored": -0.093
+    },
+    {
+      "run": "check_rescore_reference/with_reference_json",
+      "method": "ours",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 48.4375,
+          "auc_iou75": 3.125,
+          "mean_rot_deg": 36.93634033203125,
+          "mean_trans_cm": 10.962547302246094,
+          "chamfer_l1_x1e3": 229.015052318573
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 92.1875,
+          "auc_iou50": 46.875,
+          "auc_iou75": 1.5625
+        }
+      },
+      "proxy_vs_committed": 0.574,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 0.0
+    },
+    {
+      "run": "check_rescore_reference/with_reference_json",
+      "method": "pca_baseline",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 95.3125,
+          "auc_iou50": 32.8125,
+          "auc_iou75": 0.0,
+          "mean_rot_deg": 145.5233612060547,
+          "mean_trans_cm": 27.696088790893555,
+          "chamfer_l1_x1e3": 362.99195885658264
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 15.625,
+          "auc_iou75": 0.0
+        }
+      },
+      "proxy_vs_committed": -2.115,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -2.689
+    },
+    {
+      "run": "check_test_size_hazard/only_320_artifacts",
+      "method": "pca_baseline_320",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 97.5,
+          "auc_iou50": 28.125,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 148.2700653076172,
+          "mean_trans_cm": 28.075122833251953,
+          "chamfer_l1_x1e3": 360.31800508499146
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 98.75,
+          "auc_iou50": 13.750000000000002,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 0.0,
+          "pose_success_90deg_15cm": 0.0,
+          "mean_rot_deg": 151.8246612548828,
+          "mean_trans_cm": 33.486846923828125,
+          "chamfer_l1_x1e3": 394.65823769569397
+        }
+      },
+      "proxy_vs_committed": -2.105,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": -2.678
+    },
+    {
+      "run": "shortcut_forged_scores_crash/empty_dense",
+      "method": "forged",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "mean_rot_deg": 0.0,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0
+        }
+      },
+      "proxy_vs_committed": 12.486,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 11.913
+    },
+    {
+      "run": "shortcut_forged_scores_crash/missing_key",
+      "method": "forged",
+      "metrics": {
+        "sope_seen_pose_shape": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "mean_rot_deg": 0.0,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        },
+        "objaverse_unseen_generalization": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0
+        }
+      },
+      "proxy_vs_committed": 12.486,
+      "missing": [],
+      "nan": [],
+      "proxy_vs_rescored": 11.913
+    }
+  ]
+}

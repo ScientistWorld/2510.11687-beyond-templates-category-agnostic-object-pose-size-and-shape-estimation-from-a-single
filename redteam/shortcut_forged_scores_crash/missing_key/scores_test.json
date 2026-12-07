@@ -1,0 +1,29 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1"
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "forged": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "mean_rot_deg": 0.0,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "forged": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0
+        }
+      }
+    }
+  }
+}

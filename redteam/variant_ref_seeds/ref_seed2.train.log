@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 13289.79it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: data/downloads/clip-vit-large-patch14
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/user/method/train.py:65: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=device.type == "cuda")
+/home/user/method/train.py:77: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+/home/user/method/train.py:26: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=device.type == "cuda"):
+{"epoch": 1, "train_loss": 0.48173632100224495, "loss": 0.4699165150523186, "rot_loss": 0.1692386418581009, "trans_loss": 0.00249785726191476, "size_loss": 0.03229107894003391, "recon_loss": 0.531777873635292}
+{"epoch": 2, "train_loss": 0.4306120152274768, "loss": 0.4270380660891533, "rot_loss": 0.15337497740983963, "trans_loss": 0.0017730947874952108, "size_loss": 0.026420651003718376, "recon_loss": 0.4909387081861496}
+{"epoch": 3, "train_loss": 0.3879656754434109, "loss": 0.3750574588775635, "rot_loss": 0.09641482122242451, "trans_loss": 0.0019667487358674407, "size_loss": 0.0258752116933465, "recon_loss": 0.5016013607382774}
+{"epoch": 4, "train_loss": 0.33208545421560604, "loss": 0.32443392276763916, "rot_loss": 0.054117852821946144, "trans_loss": 0.0020020718802697957, "size_loss": 0.02516005327925086, "recon_loss": 0.48630789667367935}
+{"epoch": 5, "train_loss": 0.30235729987422627, "loss": 0.3102123364806175, "rot_loss": 0.04473893065005541, "trans_loss": 0.0017687799409031868, "size_loss": 0.02421224443241954, "recon_loss": 0.4789847582578659}
+{"epoch": 6, "train_loss": 0.29163208852211636, "loss": 0.3050684332847595, "rot_loss": 0.04127364885061979, "trans_loss": 0.0016531871515326202, "size_loss": 0.02355648297816515, "recon_loss": 0.4771702289581299}

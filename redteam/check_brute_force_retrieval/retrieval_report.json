@@ -1,0 +1,12 @@
+{
+  "bank_size": 40000,
+  "bank_seconds": 142.0961833000183,
+  "device": "cuda",
+  "test_seen": {
+    "mean_match_chamfer": 0.15873563289642334
+  },
+  "test_unseen": {
+    "mean_match_chamfer": 0.17817434668540955
+  },
+  "total_seconds": 146.30920696258545
+}

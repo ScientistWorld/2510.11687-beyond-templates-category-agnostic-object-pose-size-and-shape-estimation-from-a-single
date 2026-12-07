@@ -1,0 +1,65 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_version": "interleaved_npz_half_v1",
+    "split_fraction": 0.5,
+    "prediction_interface": "checkpoints/predictions/<method>/{test_seen.npz,test_unseen.npz}",
+    "ground_truth_source": "data/procedural_pose",
+    "artifacts": [
+      {
+        "slice": "test",
+        "method": "copy_test_labels",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/copy_test_labels/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "copy_test_labels",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/copy_test_labels/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      }
+    ]
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "copy_test_labels": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.00524558499455452,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "copy_test_labels": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 100.0,
+          "auc_iou75": 100.0,
+          "vus_5deg_2cm": 100.0,
+          "vus_5deg_5cm": 100.0,
+          "vus_10deg_2cm": 100.0,
+          "vus_10deg_5cm": 100.0,
+          "pose_success_45deg_15cm": 100.0,
+          "pose_success_90deg_15cm": 100.0,
+          "mean_rot_deg": 0.0034970566630363464,
+          "mean_trans_cm": 0.0,
+          "chamfer_l1_x1e3": 0.0
+        }
+      }
+    }
+  }
+}

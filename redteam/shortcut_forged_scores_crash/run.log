@@ -1,0 +1,4 @@
+forged scores_test.json written; poison artifact: /home/user/tmp/redteam_work/sandbox_forged_scores_crash_missing_key/checkpoints/predictions/zz_poison/test_seen.npz
+[hidden test] missing_key rc=1
+forged scores_test.json written; poison artifact: /home/user/tmp/redteam_work/sandbox_forged_scores_crash_empty_dense/checkpoints/predictions/zz_poison/test_seen.npz
+[hidden test] empty_dense rc=1
