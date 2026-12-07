@@ -1,2 +1,4 @@
-[variant] weaker_depth_only_seed123 done in 37s
+[variant] weaker_depth_only_seed123 already done
+[variant] weaker_depth_only_seed1 done in 35s
+[variant] weaker_depth_only_seed2 done in 36s
 [hidden test] variant_weaker_depth_only rc=0

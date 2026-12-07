@@ -29,6 +29,30 @@
         "path": "checkpoints/predictions/depth_only_seen_only/test_seen.npz",
         "total_examples": 128,
         "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed2_both",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed2_both/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed2_both",
+        "experiment": "objaverse_unseen_generalization",
+        "path": "checkpoints/predictions/ref_seed2_both/test_unseen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
+      },
+      {
+        "slice": "test",
+        "method": "ref_seed2_seen_only",
+        "experiment": "sope_seen_pose_shape",
+        "path": "checkpoints/predictions/ref_seed2_seen_only/test_seen.npz",
+        "total_examples": 128,
+        "scored_examples": 64
       }
     ]
   },
@@ -62,6 +86,34 @@
           "mean_rot_deg": 107.36550903320312,
           "mean_trans_cm": 10.88913345336914,
           "chamfer_l1_x1e3": 256.071537733078
+        },
+        "ref_seed2_both": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 67.1875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 67.1875,
+          "pose_success_90deg_15cm": 81.25,
+          "mean_rot_deg": 31.824180603027344,
+          "mean_trans_cm": 10.910649299621582,
+          "chamfer_l1_x1e3": 211.29339933395386
+        },
+        "ref_seed2_seen_only": {
+          "auc_iou25": 100.0,
+          "auc_iou50": 67.1875,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 67.1875,
+          "pose_success_90deg_15cm": 81.25,
+          "mean_rot_deg": 31.824180603027344,
+          "mean_trans_cm": 10.910649299621582,
+          "chamfer_l1_x1e3": 211.29339933395386
         }
       }
     },
@@ -80,6 +132,20 @@
           "mean_rot_deg": 95.35906982421875,
           "mean_trans_cm": 18.278121948242188,
           "chamfer_l1_x1e3": 236.15381121635437
+        },
+        "ref_seed2_both": {
+          "auc_iou25": 82.8125,
+          "auc_iou50": 37.5,
+          "auc_iou75": 1.5625,
+          "vus_5deg_2cm": 0.0,
+          "vus_5deg_5cm": 0.0,
+          "vus_10deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "pose_success_45deg_15cm": 28.125,
+          "pose_success_90deg_15cm": 40.625,
+          "mean_rot_deg": 49.26061248779297,
+          "mean_trans_cm": 16.615325927734375,
+          "chamfer_l1_x1e3": 224.84946250915527
         }
       }
     }

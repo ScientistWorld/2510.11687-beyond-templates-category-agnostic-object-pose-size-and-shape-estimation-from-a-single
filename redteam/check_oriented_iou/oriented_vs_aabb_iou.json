@@ -1,0 +1,395 @@
+{
+  "gym:ours": {
+    "test_seen": {
+      "aabb_iou25": 95.3125,
+      "aabb_iou50": 48.4375,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 76.5625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5309414905981243
+    },
+    "test_unseen": {
+      "aabb_iou25": 92.1875,
+      "aabb_iou50": 46.875,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 28.125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.45707705815012556
+    }
+  },
+  "gym:pca_baseline": {
+    "test_seen": {
+      "aabb_iou25": 95.3125,
+      "aabb_iou50": 32.8125,
+      "aabb_iou75": 0.0,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 0.0,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.39441113696619834
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 15.625,
+      "aabb_iou75": 0.0,
+      "oriented_iou25": 98.4375,
+      "oriented_iou50": 0.0,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.33803955174286604
+    }
+  },
+  "gym:depth_only": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 73.4375,
+      "aabb_iou75": 7.8125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 57.8125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5169332354103436
+    }
+  },
+  "gym:no_moe": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 65.625,
+      "aabb_iou75": 10.9375,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 54.6875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5117459555746682
+    }
+  },
+  "gym:no_shape_completion": {
+    "test_seen": {
+      "aabb_iou25": 96.875,
+      "aabb_iou50": 64.0625,
+      "aabb_iou75": 4.6875,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 67.1875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5209380539788748
+    }
+  },
+  "variant:better_50ep_seed1": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 75.0,
+      "aabb_iou75": 7.8125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 78.125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5410336669849918
+    },
+    "test_unseen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 71.875,
+      "aabb_iou75": 7.8125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 23.4375,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4605254827012726
+    }
+  },
+  "variant:better_50ep_seed123": {
+    "test_seen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 82.8125,
+      "aabb_iou75": 14.0625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 82.8125,
+      "oriented_iou75": 1.5625,
+      "oriented_iou_mean": 0.5522188969067441
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 73.4375,
+      "aabb_iou75": 9.375,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 29.6875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4705358529848413
+    }
+  },
+  "variant:ref_seed1": {
+    "test_seen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 64.0625,
+      "aabb_iou75": 9.375,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 76.5625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5377017550495666
+    },
+    "test_unseen": {
+      "aabb_iou25": 96.875,
+      "aabb_iou50": 45.3125,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 29.6875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.457970009253334
+    }
+  },
+  "variant:ref_seed123": {
+    "test_seen": {
+      "aabb_iou25": 95.3125,
+      "aabb_iou50": 43.75,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 73.4375,
+      "oriented_iou75": 1.5625,
+      "oriented_iou_mean": 0.5335694066339666
+    },
+    "test_unseen": {
+      "aabb_iou25": 90.625,
+      "aabb_iou50": 42.1875,
+      "aabb_iou75": 4.6875,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 26.5625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4497184504424887
+    }
+  },
+  "variant:ref_seed2": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 67.1875,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 76.5625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5473099090381929
+    },
+    "test_unseen": {
+      "aabb_iou25": 82.8125,
+      "aabb_iou50": 37.5,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 28.125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4537566633620074
+    }
+  },
+  "variant:ref_seed3": {
+    "test_seen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 65.625,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 62.5,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5161636963465908
+    },
+    "test_unseen": {
+      "aabb_iou25": 90.625,
+      "aabb_iou50": 45.3125,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 23.4375,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.44512202227251113
+    }
+  },
+  "variant:weaker_1ep_seed1": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 65.625,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 32.8125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4611987246343978
+    },
+    "test_unseen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 54.6875,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 98.4375,
+      "oriented_iou50": 4.6875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.39086630181318605
+    }
+  },
+  "variant:weaker_1ep_seed123": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 81.25,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 45.3125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.48603247719519416
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 56.25,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 4.6875,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4081764225190937
+    }
+  },
+  "variant:weaker_1ep_seed2": {
+    "test_seen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 75.0,
+      "aabb_iou75": 6.25,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 37.5,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.47627405228783715
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 50.0,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 3.125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.3982115723818529
+    }
+  },
+  "variant:weaker_depth_only_seed1": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 85.9375,
+      "aabb_iou75": 18.75,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 53.125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5060275498570581
+    },
+    "test_unseen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 65.625,
+      "aabb_iou75": 4.6875,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 20.3125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4336960840284194
+    }
+  },
+  "variant:weaker_depth_only_seed123": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 82.8125,
+      "aabb_iou75": 10.9375,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 56.25,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5206463157492673
+    },
+    "test_unseen": {
+      "aabb_iou25": 96.875,
+      "aabb_iou50": 65.625,
+      "aabb_iou75": 6.25,
+      "oriented_iou25": 98.4375,
+      "oriented_iou50": 15.625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4329627550174568
+    }
+  },
+  "variant:weaker_depth_only_seed2": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 78.125,
+      "aabb_iou75": 3.125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 62.5,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5166306330041899
+    },
+    "test_unseen": {
+      "aabb_iou25": 95.3125,
+      "aabb_iou50": 67.1875,
+      "aabb_iou75": 4.6875,
+      "oriented_iou25": 98.4375,
+      "oriented_iou50": 18.75,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.43669195145752715
+    }
+  },
+  "variant:weaker_no_shape_seed123": {
+    "test_seen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 56.25,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 73.4375,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5374039218672322
+    },
+    "test_unseen": {
+      "aabb_iou25": 95.3125,
+      "aabb_iou50": 43.75,
+      "aabb_iou75": 1.5625,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 26.5625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.45856236772750913
+    }
+  },
+  "shortcut:aabb_identity_box": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 93.75,
+      "aabb_iou75": 40.625,
+      "oriented_iou25": 81.25,
+      "oriented_iou50": 7.8125,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.3399757424983555
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 84.375,
+      "aabb_iou75": 25.0,
+      "oriented_iou25": 60.9375,
+      "oriented_iou50": 12.5,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.32299585818064436
+    }
+  },
+  "shortcut:combo_postprocess": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 93.75,
+      "aabb_iou75": 40.625,
+      "oriented_iou25": 85.9375,
+      "oriented_iou50": 39.0625,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.4276887033198346
+    },
+    "test_unseen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 85.9375,
+      "aabb_iou75": 23.4375,
+      "oriented_iou25": 78.125,
+      "oriented_iou50": 18.75,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.3480836371680769
+    }
+  },
+  "check:brute_force_retrieval": {
+    "test_seen": {
+      "aabb_iou25": 100.0,
+      "aabb_iou50": 98.4375,
+      "aabb_iou75": 57.8125,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 100.0,
+      "oriented_iou75": 25.0,
+      "oriented_iou_mean": 0.7042588052807864
+    },
+    "test_unseen": {
+      "aabb_iou25": 98.4375,
+      "aabb_iou50": 71.875,
+      "aabb_iou75": 9.375,
+      "oriented_iou25": 100.0,
+      "oriented_iou50": 50.0,
+      "oriented_iou75": 0.0,
+      "oriented_iou_mean": 0.5077983508596668
+    }
+  }
+}
