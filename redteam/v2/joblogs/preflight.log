@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  10%|▉         | 38/391 [00:00<00:00, 359.43it/s]Loading weights:  19%|█▉        | 74/391 [00:00<00:01, 228.52it/s]Loading weights:  26%|██▌       | 100/391 [00:00<00:01, 174.88it/s]Loading weights:  32%|███▏      | 126/391 [00:00<00:01, 184.20it/s]Loading weights:  38%|███▊      | 150/391 [00:00<00:01, 189.67it/s]Loading weights:  44%|████▎     | 171/391 [00:00<00:01, 192.00it/s]Loading weights:  49%|████▉     | 191/391 [00:01<00:01, 165.92it/s]Loading weights:  53%|█████▎    | 209/391 [00:01<00:01, 154.58it/s]Loading weights:  58%|█████▊    | 226/391 [00:01<00:01, 148.31it/s]Loading weights:  62%|██████▏   | 244/391 [00:01<00:00, 150.76it/s]Loading weights:  66%|██████▋   | 260/391 [00:01<00:00, 146.44it/s]Loading weights:  70%|███████   | 275/391 [00:01<00:00, 139.96it/s]Loading weights:  75%|███████▌  | 294/391 [00:01<00:00, 141.85it/s]Loading weights:  79%|███████▉  | 309/391 [00:01<00:00, 121.56it/s]Loading weights:  86%|████████▌ | 335/391 [00:02<00:00, 139.74it/s]Loading weights:  91%|█████████▏| 357/391 [00:02<00:00, 148.67it/s]Loading weights:  95%|█████████▌| 373/391 [00:02<00:00, 137.48it/s]Loading weights: 100%|██████████| 391/391 [00:02<00:00, 164.34it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: data/downloads/clip-vit-large-patch14
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{"trainable_params": 32193091, "train_examples": 24000, "steps_per_epoch": 187}
+/home/user/method/train.py:127: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_scaler)
+{"epoch": 1, "lr": 0.0001, "bn_momentum": 0.9, "sec": 17.4, "train_rot": 0.18099386195341746, "train_trans": 0.1059698353211085, "train_size": 0.5187483588854472, "train_recon_coarse": 0.23365239252646763, "train_recon_dense": 0.16496935536464055, "train_conf": 0.6310208181540171, "train_loss": 1.26743590037028, "sec_per_step": 0.3768, "val_rot": 0.16760174930095673, "val_trans": 0.09148086234927177, "val_size": 0.42705102264881134, "val_recon_coarse": 0.18868544697761536, "val_recon_dense": 0.1364905759692192, "val_conf": 0.6277971863746643, "val_loss": 1.0740893483161926}
+{"train_seconds": 18.1, "max_gpu_mem_gb": 17.81}
+wrote tmp/preflight/preds/val_unseen.npz (1000 examples)

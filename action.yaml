@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened gym: unit checks (IoU/symmetry), small public data, build hidden test set, short training/bench, baselines, train/test scoring, failure modes."
+notes: "Main hardening job: generate public data (24k train) + hidden test set, preflight, reference method 3 seeds (50 ep, paper schedule), better variants (100 ep, 3-seed ensemble), weaker variants/ablations (depth-only, no-MoE, no-shape, 10 ep), PCA/retrieval baselines, 100k-bank brute force, hidden-test scoring and shortcut suite."

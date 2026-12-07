@@ -1,0 +1,5 @@
+generated bank of 100000 in 429s
+wrote checkpoints/variants/brute_force_retrieval_100k/val_seen.npz
+wrote checkpoints/variants/brute_force_retrieval_100k/val_unseen.npz
+wrote checkpoints/variants/brute_force_retrieval_100k/test_seen.npz
+wrote checkpoints/variants/brute_force_retrieval_100k/test_unseen.npz

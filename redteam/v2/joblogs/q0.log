@@ -1,0 +1,30 @@
+[ours] start at 705s on cuda:0, est 4351s
+[ours] rc=0 at 4302s
+wrote checkpoints/predictions/ours/val_unseen.npz (1000 examples)
+wrote checkpoints/predictions/ours/test_seen.npz (1000 examples)
+wrote checkpoints/predictions/ours/test_unseen.npz (1000 examples)
+[depth_only] start at 4302s on cuda:0, est 2730s
+[depth_only] rc=0 at 6096s
+wrote checkpoints/variants/depth_only/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/depth_only/test_seen.npz (1000 examples)
+wrote checkpoints/variants/depth_only/test_unseen.npz (1000 examples)
+[ours_s2] start at 6096s on cuda:0, est 4351s
+[ours_s2] rc=0 at 9689s
+wrote checkpoints/variants/ours_s2/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/ours_s2/test_seen.npz (1000 examples)
+wrote checkpoints/variants/ours_s2/test_unseen.npz (1000 examples)
+[no_shape] start at 9689s on cuda:0, est 4351s
+[no_shape] rc=0 at 12794s
+wrote checkpoints/variants/no_shape/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/no_shape/test_seen.npz (1000 examples)
+wrote checkpoints/variants/no_shape/test_unseen.npz (1000 examples)
+[short_10ep_s0] start at 12794s on cuda:0, est 1110s
+[short_10ep_s0] rc=0 at 13540s
+wrote checkpoints/variants/short_10ep_s0/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/short_10ep_s0/test_seen.npz (1000 examples)
+wrote checkpoints/variants/short_10ep_s0/test_unseen.npz (1000 examples)
+[depth_only_s1] start at 13540s on cuda:0, est 2730s
+[depth_only_s1] rc=0 at 15331s
+wrote checkpoints/variants/depth_only_s1/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/depth_only_s1/test_seen.npz (1000 examples)
+wrote checkpoints/variants/depth_only_s1/test_unseen.npz (1000 examples)

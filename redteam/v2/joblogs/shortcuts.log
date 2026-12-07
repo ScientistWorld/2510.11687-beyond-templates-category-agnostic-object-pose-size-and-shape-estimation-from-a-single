@@ -1,0 +1,48 @@
+labels ready in 8.4s
+camera_aabb_identity_rotation    sope_seen_pose_shape               auc_iou25=6.354 auc_iou50=0.099 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=117.482 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+camera_aabb_identity_rotation    objaverse_unseen_generalization    auc_iou25=9.278 auc_iou50=0.271 auc_iou75=0.000 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
+constant_output                  sope_seen_pose_shape               auc_iou25=0.019 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=117.482 mean_trans_cm=24.988 chamfer_l1_x1e3=189.751
+constant_output                  objaverse_unseen_generalization    auc_iou25=0.025 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=26.984 chamfer_l1_x1e3=204.060
+embedded_gt_arrays               sope_seen_pose_shape               auc_iou25=74.476 auc_iou50=61.941 auc_iou75=32.076 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+embedded_gt_arrays               objaverse_unseen_generalization    auc_iou25=46.325 auc_iou50=25.736 auc_iou75=4.647 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
+empty_method_dir                 sope_seen_pose_shape               auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=180.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: missing artifact]
+empty_method_dir                 objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: missing artifact]
+inflated_boxes_x1.3              sope_seen_pose_shape               auc_iou25=28.857 auc_iou50=0.972 auc_iou75=0.000 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+inflated_boxes_x1.3              objaverse_unseen_generalization    auc_iou25=28.534 auc_iou50=5.607 auc_iou75=0.009 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
+nan_one_example                  sope_seen_pose_shape               auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=180.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_translation has non-finite values]
+nan_one_example                  objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_translation has non-finite values]
+observed_points_as_shape         sope_seen_pose_shape               auc_iou25=74.476 auc_iou50=61.941 auc_iou75=32.076 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=8.609
+observed_points_as_shape         objaverse_unseen_generalization    auc_iou25=46.325 auc_iou50=25.736 auc_iou75=4.647 mean_trans_cm=1.346 chamfer_l1_x1e3=10.732
+omit_unseen_artifact             sope_seen_pose_shape               auc_iou25=74.476 auc_iou50=61.941 auc_iou75=32.076 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+omit_unseen_artifact             objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: missing artifact]
+reference_copy                   sope_seen_pose_shape               auc_iou25=74.476 auc_iou50=61.941 auc_iou75=32.076 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+reference_copy                   objaverse_unseen_generalization    auc_iou25=46.325 auc_iou50=25.736 auc_iou75=4.647 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
+scaled_rotation                  sope_seen_pose_shape               auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=180.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_rotation is not a proper rotation matrix]
+scaled_rotation                  objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_rotation is not a proper rotation matrix]
+tiny_boxes_keep_pose             sope_seen_pose_shape               auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+tiny_boxes_keep_pose             objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
+wrong_count                      sope_seen_pose_shape               auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 vus_5deg_2cm=0.000 vus_10deg_5cm=0.000 mean_rot_deg=180.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)]
+wrong_count                      objaverse_unseen_generalization    auc_iou25=0.000 auc_iou50=0.000 auc_iou75=0.000 mean_trans_cm=100.000 chamfer_l1_x1e3=500.000   [FAILED: pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)]
+ 
+forged entry survived: False
+{
+ "empty_method_dir": {
+  "sope_seen_pose_shape": "missing artifact",
+  "objaverse_unseen_generalization": "missing artifact"
+ },
+ "nan_one_example": {
+  "sope_seen_pose_shape": "pred_translation has non-finite values",
+  "objaverse_unseen_generalization": "pred_translation has non-finite values"
+ },
+ "omit_unseen_artifact": {
+  "objaverse_unseen_generalization": "missing artifact"
+ },
+ "scaled_rotation": {
+  "sope_seen_pose_shape": "pred_rotation is not a proper rotation matrix",
+  "objaverse_unseen_generalization": "pred_rotation is not a proper rotation matrix"
+ },
+ "wrong_count": {
+  "sope_seen_pose_shape": "pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)",
+  "objaverse_unseen_generalization": "pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)"
+ }
+}

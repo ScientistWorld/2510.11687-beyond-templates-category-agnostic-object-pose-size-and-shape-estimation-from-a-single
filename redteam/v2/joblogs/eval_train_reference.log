@@ -1,0 +1,7 @@
+labels ready in 0.3s
+ours                             sope_seen_pose_shape               auc_iou25=74.003 auc_iou50=61.338 auc_iou75=30.774 vus_5deg_2cm=25.850 vus_10deg_5cm=48.141 mean_rot_deg=7.214 mean_trans_cm=0.546 chamfer_l1_x1e3=7.267
+ours                             objaverse_unseen_generalization    auc_iou25=45.337 auc_iou50=20.373 auc_iou75=0.708 mean_trans_cm=1.443 chamfer_l1_x1e3=11.434
+pca_baseline                     sope_seen_pose_shape               auc_iou25=19.996 auc_iou50=2.727 auc_iou75=0.042 vus_5deg_2cm=0.010 vus_10deg_5cm=0.048 mean_rot_deg=97.480 mean_trans_cm=3.875 chamfer_l1_x1e3=8.628
+pca_baseline                     objaverse_unseen_generalization    auc_iou25=27.179 auc_iou50=6.200 auc_iou75=0.133 mean_trans_cm=3.706 chamfer_l1_x1e3=8.938
+retrieval_baseline               sope_seen_pose_shape               auc_iou25=42.294 auc_iou50=21.235 auc_iou75=2.894 vus_5deg_2cm=4.572 vus_10deg_5cm=17.829 mean_rot_deg=21.202 mean_trans_cm=1.878 chamfer_l1_x1e3=10.653
+retrieval_baseline               objaverse_unseen_generalization    auc_iou25=18.422 auc_iou50=3.319 auc_iou75=0.081 mean_trans_cm=3.340 chamfer_l1_x1e3=20.222

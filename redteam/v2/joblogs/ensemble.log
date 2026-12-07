@@ -1,0 +1,4 @@
+wrote checkpoints/variants/ensemble3/val_seen.npz
+wrote checkpoints/variants/ensemble3/val_unseen.npz
+wrote checkpoints/variants/ensemble3/test_seen.npz
+wrote checkpoints/variants/ensemble3/test_unseen.npz

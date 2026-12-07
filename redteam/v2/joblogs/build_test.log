@@ -1,0 +1,3 @@
+{"split": "test_seen", "seconds": 6.6, "families": {"hammer": 72, "table": 75, "bottle": 76, "crate": 85, "ellipsoid": 73, "frustum": 75, "box": 77, "l_bracket": 98, "torus": 72, "bowl": 77, "stool": 82, "can": 71, "mug": 67}, "bytes": 33905203}
+{"split": "test_unseen", "seconds": 7.2, "families": {"tee_pipe": 257, "arm_lamp": 245, "teapot": 241, "bookshelf": 257}, "bytes": 33335344}
+labels bytes 1251586

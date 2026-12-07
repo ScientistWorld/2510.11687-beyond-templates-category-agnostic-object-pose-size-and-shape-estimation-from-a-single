@@ -1,0 +1,245 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "predictions_root": "redteam/v2/preds_shortcuts",
+    "failures": {
+      "empty_method_dir": {
+        "sope_seen_pose_shape": "missing artifact",
+        "objaverse_unseen_generalization": "missing artifact"
+      },
+      "nan_one_example": {
+        "sope_seen_pose_shape": "pred_translation has non-finite values",
+        "objaverse_unseen_generalization": "pred_translation has non-finite values"
+      },
+      "omit_unseen_artifact": {
+        "objaverse_unseen_generalization": "missing artifact"
+      },
+      "scaled_rotation": {
+        "sope_seen_pose_shape": "pred_rotation is not a proper rotation matrix",
+        "objaverse_unseen_generalization": "pred_rotation is not a proper rotation matrix"
+      },
+      "wrong_count": {
+        "sope_seen_pose_shape": "pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)",
+        "objaverse_unseen_generalization": "pred_rotation has dtype float32 shape (999, 3, 3), expected (1000, 3, 3)"
+      }
+    },
+    "examples": {
+      "sope_seen_pose_shape": 1000,
+      "objaverse_unseen_generalization": 1000
+    }
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "camera_aabb_identity_rotation": {
+          "auc_iou25": 6.354455393633884,
+          "auc_iou50": 0.09937376420229309,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 117.4821550968746,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "constant_output": {
+          "auc_iou25": 0.01884099689910259,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 117.4821550968746,
+          "mean_trans_cm": 24.98801055204998,
+          "chamfer_l1_x1e3": 189.75088199041784
+        },
+        "embedded_gt_arrays": {
+          "auc_iou25": 74.47586056031093,
+          "auc_iou50": 61.94061577257269,
+          "auc_iou75": 32.07578415486703,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "empty_method_dir": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 180.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "inflated_boxes_x1.3": {
+          "auc_iou25": 28.85716282494972,
+          "auc_iou50": 0.9724198633421981,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "nan_one_example": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 180.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "observed_points_as_shape": {
+          "auc_iou25": 74.47586056031093,
+          "auc_iou50": 61.94061577257269,
+          "auc_iou75": 32.07578415486703,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 8.609375445870683
+        },
+        "omit_unseen_artifact": {
+          "auc_iou25": 74.47586056031093,
+          "auc_iou50": 61.94061577257269,
+          "auc_iou75": 32.07578415486703,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "reference_copy": {
+          "auc_iou25": 74.47586056031093,
+          "auc_iou50": 61.94061577257269,
+          "auc_iou75": 32.07578415486703,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "scaled_rotation": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 180.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "tiny_boxes_keep_pose": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 25.614108463321156,
+          "vus_10deg_5cm": 48.33226716481352,
+          "mean_rot_deg": 8.522870672220101,
+          "mean_trans_cm": 0.5367573573113942,
+          "chamfer_l1_x1e3": 7.394478203263134
+        },
+        "wrong_count": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.0,
+          "mean_rot_deg": 180.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "camera_aabb_identity_rotation": {
+          "auc_iou25": 9.277815645601049,
+          "auc_iou50": 0.27075425426290745,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 11.119698949158192
+        },
+        "constant_output": {
+          "auc_iou25": 0.024714017966173393,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 26.983985144716975,
+          "chamfer_l1_x1e3": 204.0604174491018
+        },
+        "embedded_gt_arrays": {
+          "auc_iou25": 46.32467303001901,
+          "auc_iou50": 25.735921665560134,
+          "auc_iou75": 4.647301703588701,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 11.119698949158192
+        },
+        "empty_method_dir": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "inflated_boxes_x1.3": {
+          "auc_iou25": 28.53369918587032,
+          "auc_iou50": 5.607129908666811,
+          "auc_iou75": 0.008835939395760573,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 11.119698949158192
+        },
+        "nan_one_example": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "observed_points_as_shape": {
+          "auc_iou25": 46.32467303001901,
+          "auc_iou50": 25.735921665560134,
+          "auc_iou75": 4.647301703588701,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 10.732165206223726
+        },
+        "omit_unseen_artifact": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "reference_copy": {
+          "auc_iou25": 46.32467303001901,
+          "auc_iou50": 25.735921665560134,
+          "auc_iou75": 4.647301703588701,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 11.119698949158192
+        },
+        "scaled_rotation": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        },
+        "tiny_boxes_keep_pose": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 1.3457250589862197,
+          "chamfer_l1_x1e3": 11.119698949158192
+        },
+        "wrong_count": {
+          "auc_iou25": 0.0,
+          "auc_iou50": 0.0,
+          "auc_iou75": 0.0,
+          "mean_trans_cm": 100.0,
+          "chamfer_l1_x1e3": 500.0
+        }
+      }
+    }
+  }
+}

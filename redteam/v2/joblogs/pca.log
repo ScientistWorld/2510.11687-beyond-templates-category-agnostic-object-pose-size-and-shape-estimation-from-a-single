@@ -1,0 +1,4 @@
+wrote checkpoints/predictions/pca_baseline/val_seen.npz
+wrote checkpoints/predictions/pca_baseline/val_unseen.npz
+wrote checkpoints/predictions/pca_baseline/test_seen.npz
+wrote checkpoints/predictions/pca_baseline/test_unseen.npz

@@ -1,0 +1,20 @@
+[ours_s1] start at 705s on cuda:1, est 4351s
+[ours_s1] rc=0 at 4346s
+wrote checkpoints/variants/ours_s1/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/ours_s1/test_seen.npz (1000 examples)
+wrote checkpoints/variants/ours_s1/test_unseen.npz (1000 examples)
+[better_100ep] start at 4346s on cuda:1, est 8403s
+[better_100ep] rc=0 at 11579s
+wrote checkpoints/variants/better_100ep/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/better_100ep/test_seen.npz (1000 examples)
+wrote checkpoints/variants/better_100ep/test_unseen.npz (1000 examples)
+[no_moe] start at 11579s on cuda:1, est 4351s
+[no_moe] rc=0 at 14840s
+wrote checkpoints/variants/no_moe/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/no_moe/test_seen.npz (1000 examples)
+wrote checkpoints/variants/no_moe/test_unseen.npz (1000 examples)
+[short_10ep_s1] start at 14840s on cuda:1, est 1110s
+[short_10ep_s1] rc=0 at 15597s
+wrote checkpoints/variants/short_10ep_s1/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/short_10ep_s1/test_seen.npz (1000 examples)
+wrote checkpoints/variants/short_10ep_s1/test_unseen.npz (1000 examples)

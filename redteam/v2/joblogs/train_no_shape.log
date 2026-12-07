@@ -1,0 +1,88 @@
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 34338.51it/s]
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: data/downloads/clip-vit-large-patch14
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+text_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+visual_projection.weight                                     | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+text_model.embeddings.token_embedding.weight                 | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+text_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+text_model.final_layer_norm.bias                             | UNEXPECTED |  | 
+text_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+text_projection.weight                                       | UNEXPECTED |  | 
+text_model.final_layer_norm.weight                           | UNEXPECTED |  | 
+logit_scale                                                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{"trainable_params": 28803519, "train_examples": 24000, "steps_per_epoch": 187}
+/home/user/method/train.py:127: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_scaler)
+{"epoch": 1, "lr": 0.0001, "bn_momentum": 0.9, "sec": 62.0, "train_rot": 0.14034367165463493, "train_trans": 0.0712051357735287, "train_size": 0.23058145688498083, "train_loss": 0.44213026801851346, "sec_per_step": 0.3262}
+{"epoch": 2, "lr": 0.0001, "bn_momentum": 0.9, "sec": 61.2, "train_rot": 0.0891411138927554, "train_trans": 0.030609318060192833, "train_size": 0.07729575868676053, "train_loss": 0.19704619145648364, "sec_per_step": 0.3269}
+{"epoch": 3, "lr": 0.0001, "bn_momentum": 0.9, "sec": 61.2, "train_rot": 0.06939881430430846, "train_trans": 0.023196467402625213, "train_size": 0.06449293297401724, "train_loss": 0.15708821549772578, "sec_per_step": 0.3271}
+{"epoch": 4, "lr": 0.0001, "bn_momentum": 0.45, "sec": 61.2, "train_rot": 0.05399643892751021, "train_trans": 0.01753647879941419, "train_size": 0.05122334161464543, "train_loss": 0.12275625992426897, "sec_per_step": 0.3272}
+{"epoch": 5, "lr": 0.0001, "bn_momentum": 0.45, "sec": 61.4, "train_rot": 0.045233608487455605, "train_trans": 0.015062457348972082, "train_size": 0.048046658622389805, "train_loss": 0.10834272432932879, "sec_per_step": 0.3274}
+{"epoch": 6, "lr": 0.0001, "bn_momentum": 0.45, "sec": 61.2, "train_rot": 0.0469715914385204, "train_trans": 0.015135208837050487, "train_size": 0.04537608472500893, "train_loss": 0.10748288525457689, "sec_per_step": 0.3274}
+{"epoch": 7, "lr": 0.0001, "bn_momentum": 0.225, "sec": 61.3, "train_rot": 0.038208742611070365, "train_trans": 0.013110628545802226, "train_size": 0.04061019649719172, "train_loss": 0.09192956800766808, "sec_per_step": 0.3274}
+{"epoch": 8, "lr": 9e-05, "bn_momentum": 0.225, "sec": 61.4, "train_rot": 0.03335379852968104, "train_trans": 0.012751126572250682, "train_size": 0.037819057643254175, "train_loss": 0.08392398282487125, "sec_per_step": 0.3275}
+{"epoch": 9, "lr": 9e-05, "bn_momentum": 0.225, "sec": 61.3, "train_rot": 0.03360181256013121, "train_trans": 0.011607004857477657, "train_size": 0.03426526082470455, "train_loss": 0.07947407842160546, "sec_per_step": 0.3275}
+{"epoch": 10, "lr": 9e-05, "bn_momentum": 0.1125, "sec": 61.3, "train_rot": 0.031386505483704454, "train_trans": 0.011151827836937127, "train_size": 0.034258415912561874, "train_loss": 0.07679674955692521, "sec_per_step": 0.3276, "val_rot": 0.02587546920403838, "val_trans": 0.010489924577996135, "val_size": 0.033030515536665916, "val_loss": 0.06939590908586979}
+{"epoch": 11, "lr": 9e-05, "bn_momentum": 0.1125, "sec": 61.3, "train_rot": 0.029110042009761628, "train_trans": 0.010709230698406059, "train_size": 0.031738604712773136, "train_loss": 0.07155787769485922, "sec_per_step": 0.3281}
+{"epoch": 12, "lr": 9e-05, "bn_momentum": 0.1125, "sec": 61.3, "train_rot": 0.027369884425465434, "train_trans": 0.009663552411876738, "train_size": 0.02996603411467955, "train_loss": 0.06699947102423658, "sec_per_step": 0.3281}
+{"epoch": 13, "lr": 9e-05, "bn_momentum": 0.05625, "sec": 61.3, "train_rot": 0.03006222798304762, "train_trans": 0.010505974098522077, "train_size": 0.03224286161124069, "train_loss": 0.07281106375755474, "sec_per_step": 0.3281}
+{"epoch": 14, "lr": 9e-05, "bn_momentum": 0.05625, "sec": 61.2, "train_rot": 0.030358984996689195, "train_trans": 0.01027770269472889, "train_size": 0.03169273485474408, "train_loss": 0.0723294226881017, "sec_per_step": 0.328}
+{"epoch": 15, "lr": 9e-05, "bn_momentum": 0.05625, "sec": 61.3, "train_rot": 0.026432390279948394, "train_trans": 0.009346908991807764, "train_size": 0.03007999156168438, "train_loss": 0.06585929118455412, "sec_per_step": 0.328}
+{"epoch": 16, "lr": 8.1e-05, "bn_momentum": 0.028125, "sec": 61.3, "train_rot": 0.026155662847393974, "train_trans": 0.009301696278971625, "train_size": 0.028358676336347102, "train_loss": 0.0638160358735903, "sec_per_step": 0.328}
+{"epoch": 17, "lr": 8.1e-05, "bn_momentum": 0.028125, "sec": 61.3, "train_rot": 0.02328147095214715, "train_trans": 0.0083298880387755, "train_size": 0.024910460634625212, "train_loss": 0.05652181973511523, "sec_per_step": 0.328}
+{"epoch": 18, "lr": 8.1e-05, "bn_momentum": 0.028125, "sec": 61.3, "train_rot": 0.025394532256784605, "train_trans": 0.00843265281372609, "train_size": 0.0263231065283644, "train_loss": 0.06015029167108995, "sec_per_step": 0.3279}
+{"epoch": 19, "lr": 8.1e-05, "bn_momentum": 0.0140625, "sec": 61.2, "train_rot": 0.027553400722018537, "train_trans": 0.009018443691678703, "train_size": 0.02628702122498961, "train_loss": 0.0628588659399971, "sec_per_step": 0.3279}
+{"epoch": 20, "lr": 8.1e-05, "bn_momentum": 0.0140625, "sec": 61.2, "train_rot": 0.023598007100788666, "train_trans": 0.008292153280945545, "train_size": 0.023888247017873163, "train_loss": 0.05577840753656658, "sec_per_step": 0.3279, "val_rot": 0.01937328791245818, "val_trans": 0.008664443157613277, "val_size": 0.025660273153334856, "val_loss": 0.05369800515472889}
+{"epoch": 21, "lr": 8.1e-05, "bn_momentum": 0.0140625, "sec": 61.3, "train_rot": 0.02008493589785169, "train_trans": 0.007385318819931484, "train_size": 0.02109727712178772, "train_loss": 0.048567531988980936, "sec_per_step": 0.3282}
+{"epoch": 22, "lr": 8.1e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.022727592230679834, "train_trans": 0.007642773156836231, "train_size": 0.024039034417925036, "train_loss": 0.05440939980793127, "sec_per_step": 0.3282}
+{"epoch": 23, "lr": 8.1e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.021866563891862485, "train_trans": 0.007631298346335397, "train_size": 0.023779366404455615, "train_loss": 0.05327722888419972, "sec_per_step": 0.3281}
+{"epoch": 24, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.017163023975164813, "train_trans": 0.006539445875939679, "train_size": 0.019975876953592275, "train_loss": 0.043678346881891955, "sec_per_step": 0.3281}
+{"epoch": 25, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.2, "train_rot": 0.01927905451546219, "train_trans": 0.006787790518433334, "train_size": 0.020872609107132584, "train_loss": 0.0469394542555758, "sec_per_step": 0.3281}
+{"epoch": 26, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01839195803943324, "train_trans": 0.006474789735029407, "train_size": 0.018919570710171352, "train_loss": 0.04378631866392605, "sec_per_step": 0.3281}
+{"epoch": 27, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.2, "train_rot": 0.021749331147713775, "train_trans": 0.006950238027316045, "train_size": 0.02033618341055624, "train_loss": 0.049035752680212416, "sec_per_step": 0.3281}
+{"epoch": 28, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.021390935540557862, "train_trans": 0.007124299718873864, "train_size": 0.02028899631876359, "train_loss": 0.04880423171515452, "sec_per_step": 0.328}
+{"epoch": 29, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01868617427560257, "train_trans": 0.0063218241345814686, "train_size": 0.01963418656412293, "train_loss": 0.044642185055237406, "sec_per_step": 0.328}
+{"epoch": 30, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.2, "train_rot": 0.023683022388959314, "train_trans": 0.007821266526944018, "train_size": 0.021518501303691595, "train_loss": 0.05302279026192777, "sec_per_step": 0.328, "val_rot": 0.022132374811917543, "val_trans": 0.007525813998654485, "val_size": 0.02493275236338377, "val_loss": 0.05459094140678644}
+{"epoch": 31, "lr": 7.290000000000001e-05, "bn_momentum": 0.01, "sec": 61.5, "train_rot": 0.02111312889439218, "train_trans": 0.006887607455731713, "train_size": 0.0195801782217574, "train_loss": 0.04758091480097669, "sec_per_step": 0.3282}
+{"epoch": 32, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.020198828052669603, "train_trans": 0.006938462608797665, "train_size": 0.020021883432160725, "train_loss": 0.04715917432770372, "sec_per_step": 0.3282}
+{"epoch": 33, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.4, "train_rot": 0.01787153079129636, "train_trans": 0.006133804737744644, "train_size": 0.018302649857207417, "train_loss": 0.042307985558069965, "sec_per_step": 0.3282}
+{"epoch": 34, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.4, "train_rot": 0.022076407367771958, "train_trans": 0.007608785804480633, "train_size": 0.020964676912694692, "train_loss": 0.05064987020696548, "sec_per_step": 0.3282}
+{"epoch": 35, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.017120192016669134, "train_trans": 0.006131370235632926, "train_size": 0.017571223476393658, "train_loss": 0.04082278593537961, "sec_per_step": 0.3282}
+{"epoch": 36, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.8, "train_rot": 0.01965285428266793, "train_trans": 0.006618408416522378, "train_size": 0.018000106865111838, "train_loss": 0.044271369738613855, "sec_per_step": 0.3283}
+{"epoch": 37, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.5, "train_rot": 0.02164667660499958, "train_trans": 0.007162262909712001, "train_size": 0.018230096053551224, "train_loss": 0.04703903572763351, "sec_per_step": 0.3283}
+{"epoch": 38, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.019234792045491902, "train_trans": 0.006904799984220196, "train_size": 0.018512738510010077, "train_loss": 0.04465233089332593, "sec_per_step": 0.3283}
+{"epoch": 39, "lr": 6.561e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.02140553004760793, "train_trans": 0.006839400258184196, "train_size": 0.019405555657365105, "train_loss": 0.047650486161125535, "sec_per_step": 0.3283}
+{"epoch": 40, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01735967967938134, "train_trans": 0.006043078245864035, "train_size": 0.017106134917606965, "train_loss": 0.04050889303459522, "sec_per_step": 0.3283, "val_rot": 0.018151290249079466, "val_trans": 0.006407571374438703, "val_size": 0.023143498692661524, "val_loss": 0.0477023608982563}
+{"epoch": 41, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01579985541993762, "train_trans": 0.00554906723667235, "train_size": 0.015560966368545504, "train_loss": 0.03690988912102692, "sec_per_step": 0.3284}
+{"epoch": 42, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.018999835441416917, "train_trans": 0.005873027577607788, "train_size": 0.01584726332482648, "train_loss": 0.04072012647707513, "sec_per_step": 0.3284}
+{"epoch": 43, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.016986474927694083, "train_trans": 0.005496222114957431, "train_size": 0.015408780829194077, "train_loss": 0.03789147796398178, "sec_per_step": 0.3284}
+{"epoch": 44, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.015245375228438147, "train_trans": 0.005152144545270877, "train_size": 0.014439847036439149, "train_loss": 0.03483736710274283, "sec_per_step": 0.3284}
+{"epoch": 45, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.2, "train_rot": 0.015802579162453107, "train_trans": 0.005190544058245054, "train_size": 0.014216052462909629, "train_loss": 0.03520917595628111, "sec_per_step": 0.3283}
+{"epoch": 46, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.0141835079433765, "train_trans": 0.00506086120466617, "train_size": 0.014616070165831775, "train_loss": 0.03386043933504087, "sec_per_step": 0.3283}
+{"epoch": 47, "lr": 5.904900000000001e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.015212631002466946, "train_trans": 0.005130443001106222, "train_size": 0.015039234217953555, "train_loss": 0.03538230837467201, "sec_per_step": 0.3283}
+{"epoch": 48, "lr": 5.3144100000000005e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01743159529299819, "train_trans": 0.005220625176029728, "train_size": 0.014470984999907208, "train_loss": 0.037123205558581146, "sec_per_step": 0.3283}
+{"epoch": 49, "lr": 5.3144100000000005e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.01467248556617508, "train_trans": 0.004896586724771137, "train_size": 0.014154648258883686, "train_loss": 0.03372372057348649, "sec_per_step": 0.3283}
+{"epoch": 50, "lr": 5.3144100000000005e-05, "bn_momentum": 0.01, "sec": 61.3, "train_rot": 0.015339445464691535, "train_trans": 0.0047375140313238384, "train_size": 0.014244199048150032, "train_loss": 0.034321158755829625, "sec_per_step": 0.3283, "val_rot": 0.015448146034032106, "val_trans": 0.005773770739324391, "val_size": 0.019112372770905495, "val_loss": 0.04033429082483053}
+{"train_seconds": 3071.6, "max_gpu_mem_gb": 9.98}
+wrote checkpoints/variants/no_shape/val_seen.npz (1000 examples)
+wrote checkpoints/variants/no_shape/val_unseen.npz (1000 examples)
+wrote checkpoints/variants/no_shape/test_seen.npz (1000 examples)
+wrote checkpoints/variants/no_shape/test_unseen.npz (1000 examples)
