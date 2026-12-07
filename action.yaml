@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: private search with the public generator (pose-conditioned template refit of the stored reference on test_seen) scored by the unchanged hidden test, then the rank-proxy summary."

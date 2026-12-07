@@ -25,9 +25,10 @@ FILES = {
     "reference": Path("scoring/scores_test.json"),
     "variants": OUT / "variants_scores_test.json",
     "shortcuts": OUT / "shortcut_scores_test.json",
+    "private_search": OUT / "generator_fit_scores_test.json",
 }
 PER_EX = {"reference": OUT / "reference_per_example.npz", "variants": OUT / "variants_per_example.npz",
-          "shortcuts": OUT / "shortcut_per_example.npz"}
+          "shortcuts": OUT / "shortcut_per_example.npz", "private_search": OUT / "generator_fit_per_example.npz"}
 HONEST_GROUPS = ("reference", "variants")
 
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Scored experiments run on the gym's procedural rendered RGB-D benchmark (13 training object families, 4 hidden test-only families), not on SOPE/ROPE/ObjaversePose/HANDAL. The paper's own numbers are on a different scale and are kept under keys starting with '_' for context only; 'ours' holds the gym's reference run of the reproduced method (hidden test, seed 0).",
+  "_note": "Scored experiments run on the gym's procedural rendered RGB-D benchmark (13 training object families, 4 hidden test-only families, 1000 hidden-label test examples per experiment), not on SOPE/ROPE/ObjaversePose/HANDAL. The paper's own numbers are on a different scale and are kept under keys starting with '_' for context only. 'ours' holds the gym's reference run of the reproduced method on the hidden test (paper schedule: 50 epochs, batch 128; training seed 1, the median of seeds 0-2; CLIP ViT-L/14 backbone, the paper's own 'Replace with CLIP' setting). 'pca_baseline' and 'retrieval_baseline' are the gym's learning-free baselines scored by the same hidden test.",
   "_paper_reported": {
     "table1_sope": {
       "ours": {
@@ -183,10 +183,26 @@
           "chamfer_l1_x1e3": 6.899
         },
         "pca_baseline": {
-          "type": "baseline"
+          "type": "baseline",
+          "auc_iou25": 19.949,
+          "auc_iou50": 2.855,
+          "auc_iou75": 0.101,
+          "vus_5deg_2cm": 0.0,
+          "vus_10deg_5cm": 0.035,
+          "mean_rot_deg": 98.387,
+          "mean_trans_cm": 3.893,
+          "chamfer_l1_x1e3": 8.609
         },
         "retrieval_baseline": {
-          "type": "baseline"
+          "type": "baseline",
+          "auc_iou25": 43.062,
+          "auc_iou50": 22.106,
+          "auc_iou75": 3.012,
+          "vus_5deg_2cm": 4.734,
+          "vus_10deg_5cm": 18.544,
+          "mean_rot_deg": 21.008,
+          "mean_trans_cm": 1.819,
+          "chamfer_l1_x1e3": 10.707
         }
       }
     },
@@ -243,10 +259,20 @@
           "chamfer_l1_x1e3": 10.592
         },
         "pca_baseline": {
-          "type": "baseline"
+          "type": "baseline",
+          "auc_iou25": 22.209,
+          "auc_iou50": 2.869,
+          "auc_iou75": 0.085,
+          "mean_trans_cm": 4.121,
+          "chamfer_l1_x1e3": 10.732
         },
         "retrieval_baseline": {
-          "type": "baseline"
+          "type": "baseline",
+          "auc_iou25": 18.014,
+          "auc_iou50": 3.126,
+          "auc_iou75": 0.023,
+          "mean_trans_cm": 3.214,
+          "chamfer_l1_x1e3": 21.404
         }
       }
     }
