@@ -1,16 +1,6 @@
 #!/usr/bin/env bash
+# Hidden test: score every method directory under checkpoints/predictions against the labels
+# in eval/test/. Writes scoring/scores_test.json. Takes no arguments.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-checkpoint_root="${1:-checkpoints}"
-if [[ $# -gt 0 ]]; then
-  shift
-fi
-
-if [[ -d "$checkpoint_root/predictions" ]]; then
-  predictions_root="$checkpoint_root/predictions"
-else
-  predictions_root="$checkpoint_root"
-fi
-
-python -m eval.test.evaluate --predictions-root "$predictions_root" --out scoring/scores_test.json "$@"
+python -m eval.test.evaluate --predictions-root checkpoints/predictions --out scoring/scores_test.json

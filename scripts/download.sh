@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Estimated download size: CLIP-L/14 weights ~1.7 GB.
-# Dataset for the default reproduction is generated locally and is tracked/reproducible from data/synthetic_pose.py.
+# Fetches every external artifact (needs internet; run on a login node, not inside a job).
+# Estimated download size: CLIP ViT-L/14 weights ~1.7 GB.
+# The benchmark data itself is generated locally by scripts/make_data.sh (public splits)
+# and the public test inputs are tracked in git under data/test_inputs/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

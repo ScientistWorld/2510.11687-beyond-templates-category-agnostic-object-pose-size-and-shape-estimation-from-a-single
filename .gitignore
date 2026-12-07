@@ -232,3 +232,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Public test inputs (no labels) are agent-authored benchmark data and are tracked.
+!data/test_inputs/
+!data/test_inputs/*.npz

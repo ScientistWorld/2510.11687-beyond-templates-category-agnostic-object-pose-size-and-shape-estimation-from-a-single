@@ -1,63 +1,65 @@
+"""Write prediction artifacts for a trained checkpoint.
+
+    python -m method.predict --checkpoint checkpoints/runs/ours_s0/model.pt --pred-dir checkpoints/predictions/ours
+
+Each artifact <pred-dir>/<split>.npz holds pred_rotation (N,3,3), pred_translation (N,3),
+pred_size (N,3), pred_dense (N,2048,3) and example_id (N,), in the order of the split's inputs.
+"""
+
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch.cuda.amp import autocast
 from torch.utils.data import DataLoader
 
-from data.synthetic_pose import PoseShapeDataset
-from method.model import PoseShapeNet
+from data.dataset import PoseShapeDataset, split_path
+
+
+@torch.no_grad()
+def predict_split(model, split: str, out_path: Path, device, batch_size: int = 128, workers: int = 4) -> None:
+    from method.train import autocast_ctx, to_dev
+
+    ds = PoseShapeDataset(split_path(split), train=False)
+    loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=workers)
+    keys = ("rotation", "translation", "size", "dense")
+    acc = {k: [] for k in keys}
+    model.eval()
+    for batch in loader:
+        batch = to_dev({k: batch[k] for k in ("image", "points", "uv")}, device)
+        with autocast_ctx(device):
+            pred = model(batch["image"], batch["points"], batch["uv"])
+        for k in keys:
+            acc[k].append(pred[k].float().cpu().numpy())
+    arrays = {f"pred_{k}": np.concatenate(v).astype(np.float32) for k, v in acc.items()}
+    arrays["example_id"] = ds.data["example_id"].astype(np.int64)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out_path, **arrays)
+    print(f"wrote {out_path} ({len(ds)} examples)", flush=True)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", default="checkpoints/full_model.pt")
-    parser.add_argument("--data", default="data/procedural_pose")
-    parser.add_argument("--split", default="test_seen")
-    parser.add_argument("--out", default="checkpoints/predictions/full_model/test_seen.npz")
-    parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--workers", type=int, default=2)
-    args = parser.parse_args()
+    from method.train import build_model
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--checkpoint", required=True)
+    ap.add_argument("--pred-dir", required=True)
+    ap.add_argument("--splits", default="val_seen,val_unseen,test_seen,test_unseen")
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--batch-size", type=int, default=128)
+    args = ap.parse_args()
+    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
     ckpt = torch.load(args.checkpoint, map_location="cpu")
-    train_args = ckpt.get("args", {})
-    model = PoseShapeNet(
-        visual_model_dir=train_args.get("visual_model_dir", "data/downloads/clip-vit-large-patch14"),
-        use_rgb=not train_args.get("no_rgb", False),
-        use_moe=not train_args.get("no_moe", False),
-        use_shape_head=not train_args.get("no_shape_head", False),
-    ).to(device)
-    model.load_state_dict(ckpt["model"], strict=True)
-    model.eval()
-    ds = PoseShapeDataset(args.data, args.split)
-    loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=args.workers, pin_memory=device.type == "cuda")
-    preds: dict[str, list[np.ndarray]] = {k: [] for k in ["rotation", "translation", "size", "dense", "coarse"]}
-    gts: dict[str, list[np.ndarray]] = {k: [] for k in ["rotation", "translation", "size", "dense", "points"]}
-    with torch.no_grad():
-        for batch in loader:
-            image = batch["image"].to(device, non_blocking=True)
-            points = batch["points"].to(device, non_blocking=True)
-            uv = batch["uv"].to(device, non_blocking=True)
-            with autocast(enabled=device.type == "cuda"):
-                pred = model(image, points, uv)
-            for key in preds:
-                preds[key].append(pred[key].detach().cpu().numpy())
-            for key in gts:
-                gts[key].append(batch[key].numpy())
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    arrays = {f"pred_{k}": np.concatenate(v, axis=0) for k, v in preds.items()}
-    arrays.update({f"gt_{k}": np.concatenate(v, axis=0) for k, v in gts.items()})
-    arrays["split"] = np.array(args.split)
-    arrays["checkpoint"] = np.array(str(args.checkpoint))
-    np.savez_compressed(out, **arrays)
-    manifest = {"checkpoint": args.checkpoint, "split": args.split, "count": int(arrays["pred_size"].shape[0])}
-    out.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    model = build_model(ckpt["cfg"])
+    missing, unexpected = model.load_state_dict(ckpt["model"], strict=False)
+    bad = [k for k in missing if not k.startswith("visual.clip.")]
+    if bad or unexpected:
+        raise RuntimeError(f"checkpoint mismatch: missing={bad[:5]} unexpected={unexpected[:5]}")
+    model.to(device)
+    for split in args.splits.split(","):
+        predict_split(model, split, Path(args.pred_dir) / f"{split}.npz", device, args.batch_size)
 
 
 if __name__ == "__main__":
