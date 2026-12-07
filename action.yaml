@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Hardening check: private search with the public generator (pose-conditioned template refit of the stored reference on test_seen) scored by the unchanged hidden test, then the rank-proxy summary."
+notes: "Hardening check: reference-free self-ICP refinement of the stored reference (allowed counterpart of the generator-fit private search, which scored +1.32), scored by the hidden test."
