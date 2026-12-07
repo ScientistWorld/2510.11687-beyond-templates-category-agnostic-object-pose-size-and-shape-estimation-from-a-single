@@ -1,9 +1,11 @@
 # Experiments
 
-## sope_seen_pose_shape
+Both experiments score the same output contract (rotation, box centre, box size and 2048-point complete surface per example) on 1,000 hidden-label test examples each, rendered RGB-D crops with sensor noise, depth holes and occlusion. The public validation splits mirror them for development (`scores_train.json`).
 
-Measures pose, size, and complete-shape prediction on object families seen during training. This is the minimum experiment for the core claim because it checks both the benefit metrics and the shape-completion constraint.
+## sope_seen_pose_shape (weight 0.5)
 
-## objaverse_unseen_generalization
+Establishes how well a reference-free solver recovers pose, size and complete shape for new instances and new views of the object families it was trained on: the analogue of the paper's seen-category benchmarks (SOPE/ROPE pose tables and the SOPE shape-completion table). Box overlap (oriented 3D IoU, three strictness levels), joint rotation/translation accuracy, mean rotation and translation error, and complete-shape error are all scored. A method cannot trade shape quality for pose quality, or the reverse, without losing on the other metrics.
 
-Measures the same output contract on held-out object families. It is a scaled substitute for the paper's unavailable ObjaversePose release and tests whether a method learned category-agnostic behavior rather than memorizing training families.
+## objaverse_unseen_generalization (weight 0.5)
+
+Establishes whether the solver generalises to object families it has never seen: the analogue of the paper's ObjaversePose and HANDAL zero-shot results. The four test families exist only inside the hidden evaluator, so they cannot be trained on or matched against. As in the paper, only quantities that do not depend on a family's canonical-axis convention are scored: oriented box IoU (three strictness levels), box-centre error and complete-shape error. The public validation counterpart uses three different held-out families, so it signals generalisation without revealing the test families.

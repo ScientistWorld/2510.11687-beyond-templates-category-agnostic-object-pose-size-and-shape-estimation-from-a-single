@@ -2,27 +2,104 @@
   "_note": "Scored experiments run on the gym's procedural rendered RGB-D benchmark (13 training object families, 4 hidden test-only families), not on SOPE/ROPE/ObjaversePose/HANDAL. The paper's own numbers are on a different scale and are kept under keys starting with '_' for context only; 'ours' holds the gym's reference run of the reproduced method (hidden test, seed 0).",
   "_paper_reported": {
     "table1_sope": {
-      "ours": {"auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 22.1, "vus_10deg_2cm": 32.8, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99},
-      "genpose_plus_plus": {"auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_5deg_5cm": 23.0, "vus_10deg_2cm": 31.9, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14}
+      "ours": {
+        "auc_iou25": 56.4,
+        "auc_iou50": 39.8,
+        "auc_iou75": 12.7,
+        "vus_5deg_2cm": 18.4,
+        "vus_5deg_5cm": 22.1,
+        "vus_10deg_2cm": 32.8,
+        "vus_10deg_5cm": 40.1,
+        "mean_rot_deg": 16.0,
+        "mean_trans_cm": 0.99
+      },
+      "genpose_plus_plus": {
+        "auc_iou25": 50.1,
+        "auc_iou50": 31.9,
+        "auc_iou75": 6.4,
+        "vus_5deg_2cm": 18.4,
+        "vus_5deg_5cm": 23.0,
+        "vus_10deg_2cm": 31.9,
+        "vus_10deg_5cm": 40.2,
+        "mean_rot_deg": 19.9,
+        "mean_trans_cm": 1.14
+      }
     },
     "table1_rope": {
-      "ours": {"auc_iou25": 44.9, "auc_iou50": 26.1, "auc_iou75": 4.9, "vus_5deg_2cm": 10.1, "vus_5deg_5cm": 14.4, "vus_10deg_2cm": 20.0, "vus_10deg_5cm": 29.1, "mean_rot_deg": 27.7, "mean_trans_cm": 1.25},
-      "genpose_plus_plus": {"auc_iou25": 39.0, "auc_iou50": 19.1, "auc_iou75": 2.0, "vus_5deg_2cm": 10.0, "vus_5deg_5cm": 15.1, "vus_10deg_2cm": 19.5, "vus_10deg_5cm": 29.4, "mean_rot_deg": 30.7, "mean_trans_cm": 1.28}
+      "ours": {
+        "auc_iou25": 44.9,
+        "auc_iou50": 26.1,
+        "auc_iou75": 4.9,
+        "vus_5deg_2cm": 10.1,
+        "vus_5deg_5cm": 14.4,
+        "vus_10deg_2cm": 20.0,
+        "vus_10deg_5cm": 29.1,
+        "mean_rot_deg": 27.7,
+        "mean_trans_cm": 1.25
+      },
+      "genpose_plus_plus": {
+        "auc_iou25": 39.0,
+        "auc_iou50": 19.1,
+        "auc_iou75": 2.0,
+        "vus_5deg_2cm": 10.0,
+        "vus_5deg_5cm": 15.1,
+        "vus_10deg_2cm": 19.5,
+        "vus_10deg_5cm": 29.4,
+        "mean_rot_deg": 30.7,
+        "mean_trans_cm": 1.28
+      }
     },
     "table2_objaversepose_no_occlusion": {
-      "ours": {"auc_iou25": 42.2, "auc_iou50": 23.1, "auc_iou75": 3.6},
-      "genpose_plus_plus": {"auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8}
+      "ours": {
+        "auc_iou25": 42.2,
+        "auc_iou50": 23.1,
+        "auc_iou75": 3.6
+      },
+      "genpose_plus_plus": {
+        "auc_iou25": 21.3,
+        "auc_iou50": 9.4,
+        "auc_iou75": 1.8
+      }
     },
     "table3_handal": {
-      "ours": {"auc_iou25": 33.0, "auc_iou50": 10.6, "auc_iou75": 0.2},
-      "genpose_plus_plus": {"auc_iou25": 16.7, "auc_iou50": 4.3, "auc_iou75": 0.1}
+      "ours": {
+        "auc_iou25": 33.0,
+        "auc_iou50": 10.6,
+        "auc_iou75": 0.2
+      },
+      "genpose_plus_plus": {
+        "auc_iou25": 16.7,
+        "auc_iou50": 4.3,
+        "auc_iou75": 0.1
+      }
     },
-    "table4_sope_shape": {"ours_chamfer_l1_x1e3": 5.93, "adapointr": 24.41, "pointr": 29.87, "foldingnet": 62.72},
+    "table4_sope_shape": {
+      "ours_chamfer_l1_x1e3": 5.93,
+      "adapointr": 24.41,
+      "pointr": 29.87,
+      "foldingnet": 62.72
+    },
     "table5_rope_ablation": {
-      "full": {"auc_iou25": 44.9, "auc_iou50": 26.1, "auc_iou75": 4.9},
-      "depth_only": {"auc_iou25": 32.5, "auc_iou50": 15.2, "auc_iou75": 1.8},
-      "no_moe": {"auc_iou25": 41.0, "auc_iou50": 24.0, "auc_iou75": 3.9},
-      "no_shape_completion": {"auc_iou25": 38.5, "auc_iou50": 22.2, "auc_iou75": 3.3}
+      "full": {
+        "auc_iou25": 44.9,
+        "auc_iou50": 26.1,
+        "auc_iou75": 4.9
+      },
+      "depth_only": {
+        "auc_iou25": 32.5,
+        "auc_iou50": 15.2,
+        "auc_iou75": 1.8
+      },
+      "no_moe": {
+        "auc_iou25": 41.0,
+        "auc_iou50": 24.0,
+        "auc_iou75": 3.9
+      },
+      "no_shape_completion": {
+        "auc_iou25": 38.5,
+        "auc_iou50": 22.2,
+        "auc_iou75": 3.3
+      }
     }
   },
   "experiments": {
@@ -31,21 +108,86 @@
       "weight": 0.5,
       "primary_metric": "auc_iou50",
       "metrics": {
-        "auc_iou25": {"higher_is_better": true, "coefficient": 0.3, "description": "Normalised area under the oriented-3D-box IoU success curve for thresholds in [0.25, 1] (x100)."},
-        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Headline: normalised area under the oriented-3D-box IoU success curve for thresholds in [0.50, 1] (x100); symmetric objects use the closest symmetry-equivalent ground-truth box."},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.5, "description": "Strict box agreement: area under the IoU success curve for thresholds in [0.75, 1] (x100)."},
-        "vus_5deg_2cm": {"higher_is_better": true, "coefficient": 0.3, "description": "Volume under the joint rotation/translation success surface up to 5 degrees and 2 cm (x100), symmetry-aware."},
-        "vus_10deg_5cm": {"higher_is_better": true, "coefficient": 0.5, "description": "Volume under the joint rotation/translation success surface up to 10 degrees and 5 cm (x100), symmetry-aware."},
-        "mean_rot_deg": {"higher_is_better": false, "coefficient": -0.5, "description": "Mean symmetry-aware geodesic rotation error in degrees."},
-        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean error of the predicted box centre in cm (each example capped at 100 cm)."},
-        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.7, "description": "Complete-shape error: symmetric mean nearest-neighbour Euclidean distance (CD-L1) between the 2048 predicted camera-frame surface points and 8192 ground-truth surface points, in mm (x1000 of metres), each example capped at 500."}
+        "auc_iou25": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Normalised area under the oriented-3D-box IoU success curve for thresholds in [0.25, 1] (x100)."
+        },
+        "auc_iou50": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline: normalised area under the oriented-3D-box IoU success curve for thresholds in [0.50, 1] (x100); symmetric objects use the closest symmetry-equivalent ground-truth box."
+        },
+        "auc_iou75": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Strict box agreement: area under the IoU success curve for thresholds in [0.75, 1] (x100)."
+        },
+        "vus_5deg_2cm": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Volume under the joint rotation/translation success surface up to 5 degrees and 2 cm (x100), symmetry-aware."
+        },
+        "vus_10deg_5cm": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Volume under the joint rotation/translation success surface up to 10 degrees and 5 cm (x100), symmetry-aware."
+        },
+        "mean_rot_deg": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Mean symmetry-aware geodesic rotation error in degrees."
+        },
+        "mean_trans_cm": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean error of the predicted box centre in cm (each example capped at 100 cm)."
+        },
+        "chamfer_l1_x1e3": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Complete-shape error: symmetric mean nearest-neighbour Euclidean distance (CD-L1) between the 2048 predicted camera-frame surface points and 8192 ground-truth surface points, in mm (x1000 of metres), each example capped at 500."
+        }
       },
       "results": {
-        "_paper_ours": {"type": "proposed", "auc_iou25": 56.4, "auc_iou50": 39.8, "auc_iou75": 12.7, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.1, "mean_rot_deg": 16.0, "mean_trans_cm": 0.99, "chamfer_l1_x1e3": 5.93},
-        "_paper_genpose_plus_plus": {"type": "baseline", "auc_iou25": 50.1, "auc_iou50": 31.9, "auc_iou75": 6.4, "vus_5deg_2cm": 18.4, "vus_10deg_5cm": 40.2, "mean_rot_deg": 19.9, "mean_trans_cm": 1.14},
-        "ours": {"type": "proposed"},
-        "pca_baseline": {"type": "baseline"},
-        "retrieval_baseline": {"type": "baseline"}
+        "_paper_ours": {
+          "type": "proposed",
+          "auc_iou25": 56.4,
+          "auc_iou50": 39.8,
+          "auc_iou75": 12.7,
+          "vus_5deg_2cm": 18.4,
+          "vus_10deg_5cm": 40.1,
+          "mean_rot_deg": 16.0,
+          "mean_trans_cm": 0.99,
+          "chamfer_l1_x1e3": 5.93
+        },
+        "_paper_genpose_plus_plus": {
+          "type": "baseline",
+          "auc_iou25": 50.1,
+          "auc_iou50": 31.9,
+          "auc_iou75": 6.4,
+          "vus_5deg_2cm": 18.4,
+          "vus_10deg_5cm": 40.2,
+          "mean_rot_deg": 19.9,
+          "mean_trans_cm": 1.14
+        },
+        "ours": {
+          "type": "proposed",
+          "auc_iou25": 76.667,
+          "auc_iou50": 65.153,
+          "auc_iou75": 36.074,
+          "vus_5deg_2cm": 29.496,
+          "vus_10deg_5cm": 53.604,
+          "mean_rot_deg": 5.894,
+          "mean_trans_cm": 0.507,
+          "chamfer_l1_x1e3": 6.899
+        },
+        "pca_baseline": {
+          "type": "baseline"
+        },
+        "retrieval_baseline": {
+          "type": "baseline"
+        }
       }
     },
     "objaverse_unseen_generalization": {
@@ -53,18 +195,59 @@
       "weight": 0.5,
       "primary_metric": "auc_iou50",
       "metrics": {
-        "auc_iou25": {"higher_is_better": true, "coefficient": 0.3, "description": "Area under the oriented-3D-box IoU success curve for thresholds in [0.25, 1] (x100)."},
-        "auc_iou50": {"higher_is_better": true, "coefficient": 1.0, "description": "Headline: area under the oriented-3D-box IoU success curve for thresholds in [0.50, 1] (x100)."},
-        "auc_iou75": {"higher_is_better": true, "coefficient": 0.5, "description": "Area under the oriented-3D-box IoU success curve for thresholds in [0.75, 1] (x100)."},
-        "mean_trans_cm": {"higher_is_better": false, "coefficient": -0.3, "description": "Mean error of the predicted box centre in cm (capped at 100 cm per example)."},
-        "chamfer_l1_x1e3": {"higher_is_better": false, "coefficient": -0.7, "description": "Complete-shape CD-L1 in mm (capped at 500 per example)."}
+        "auc_iou25": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Area under the oriented-3D-box IoU success curve for thresholds in [0.25, 1] (x100)."
+        },
+        "auc_iou50": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline: area under the oriented-3D-box IoU success curve for thresholds in [0.50, 1] (x100)."
+        },
+        "auc_iou75": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Area under the oriented-3D-box IoU success curve for thresholds in [0.75, 1] (x100)."
+        },
+        "mean_trans_cm": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean error of the predicted box centre in cm (capped at 100 cm per example)."
+        },
+        "chamfer_l1_x1e3": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Complete-shape CD-L1 in mm (capped at 500 per example)."
+        }
       },
       "results": {
-        "_paper_ours": {"type": "proposed", "auc_iou25": 42.2, "auc_iou50": 23.1, "auc_iou75": 3.6},
-        "_paper_genpose_plus_plus": {"type": "baseline", "auc_iou25": 21.3, "auc_iou50": 9.4, "auc_iou75": 1.8},
-        "ours": {"type": "proposed"},
-        "pca_baseline": {"type": "baseline"},
-        "retrieval_baseline": {"type": "baseline"}
+        "_paper_ours": {
+          "type": "proposed",
+          "auc_iou25": 42.2,
+          "auc_iou50": 23.1,
+          "auc_iou75": 3.6
+        },
+        "_paper_genpose_plus_plus": {
+          "type": "baseline",
+          "auc_iou25": 21.3,
+          "auc_iou50": 9.4,
+          "auc_iou75": 1.8
+        },
+        "ours": {
+          "type": "proposed",
+          "auc_iou25": 46.544,
+          "auc_iou50": 25.598,
+          "auc_iou75": 5.213,
+          "mean_trans_cm": 1.385,
+          "chamfer_l1_x1e3": 10.592
+        },
+        "pca_baseline": {
+          "type": "baseline"
+        },
+        "retrieval_baseline": {
+          "type": "baseline"
+        }
       }
     }
   }

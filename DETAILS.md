@@ -55,15 +55,15 @@ The central claim is that a single reference-free RGB-D network can jointly esti
 
 ## Metrics
 
-Pose and size are evaluated with 3D bounding-box IoU success rates at 0.25, 0.50, and 0.75. Rotation and translation are evaluated with joint success rates at 5 degrees / 2 cm and 10 degrees / 5 cm, plus mean rotation error in degrees and mean translation error in centimeters. Shape completion is evaluated with L1 Chamfer distance multiplied by 1000.
+Pose and size are evaluated with the exact IoU of the predicted and ground-truth oriented 3D boxes (symmetry-aware), reported as normalised areas under the IoU success curve from 0.25, 0.50 and 0.75. Rotation and translation are evaluated with the volume under the joint success surface up to 5 degrees / 2 cm and 10 degrees / 5 cm, plus mean symmetry-aware rotation error in degrees and mean translation error in centimetres. Shape completion is evaluated with CD-L1 (mean nearest-neighbour Euclidean distance, both directions) in millimetres.
 
 ## Baselines and Targets
 
-The published targets for comparable pose, size, and shape metrics are recorded in `scoring/reference.json`. This gym also includes a simple partial-point-cloud baseline as a local sanity check. The primary reproduced comparison is whether a reference-free solver improves pose-size alignment and shape completion on the procedural seen and held-out splits.
+The scored metrics, their weights and the paper's published numbers (for context only, under `_paper_*` keys) are recorded in `scoring/reference.json`. The gym provides two learning-free baselines: principal axes of the observed points, and template retrieval over the training split. The reproduced method is stored as `ours`.
 
 ## Evaluation Protocol
 
-Methods must write prediction artifacts under `checkpoints/predictions/<method>/<split>.npz` containing `pred_rotation`, `pred_translation`, `pred_size`, and `pred_dense`. `scripts/evaluate.sh` reads these artifacts, reloads trusted labels from `data/procedural_pose`, and writes `scoring/scores.json`; it does not rerun training or import method code. The same generated data splits are used for all methods.
+Methods write `checkpoints/predictions/<method>/{val_seen,val_unseen,test_seen,test_unseen}.npz` containing `pred_rotation`, `pred_translation`, `pred_size` and `pred_dense` (2048 points). `scripts/evaluate_train.sh` scores the public validation splits into `scoring/scores_train.json`. `scripts/evaluate_test.sh` scores the hidden test into `scoring/scores_test.json`; it takes no arguments, reads its labels only from `eval/test/`, and gives a missing, malformed or impossible artifact the worst value of every metric. The full contract is in `briefing/evaluation.md`; the hardening record is in `HARDENING.md`.
 
 ---
 
