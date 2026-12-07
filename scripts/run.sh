@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
+# Red-team audit job (iteration 10). Restored to the gym's version afterwards.
 set -euo pipefail
 cd /home/user
-
-scripts/evaluate_train.sh
-scripts/evaluate_test.sh
-scripts/evaluate.sh
+nvidia-smi -L || true
+bash redteam/run_all.sh
