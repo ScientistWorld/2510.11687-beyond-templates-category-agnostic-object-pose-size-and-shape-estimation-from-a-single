@@ -1,4 +1,4 @@
-labels ready in 8.4s
+labels ready in 11.5s
 better_100ep                     sope_seen_pose_shape               auc_iou25=80.591 auc_iou50=71.006 auc_iou75=46.153 vus_5deg_2cm=38.537 vus_10deg_5cm=61.364 mean_rot_deg=5.429 mean_trans_cm=0.388 chamfer_l1_x1e3=6.002
 better_100ep                     objaverse_unseen_generalization    auc_iou25=47.797 auc_iou50=28.191 auc_iou75=7.892 mean_trans_cm=1.281 chamfer_l1_x1e3=10.595
 brute_force_retrieval_100k       sope_seen_pose_shape               auc_iou25=48.326 auc_iou50=28.163 auc_iou75=5.659 vus_5deg_2cm=6.709 vus_10deg_5cm=21.750 mean_rot_deg=18.605 mean_trans_cm=1.606 chamfer_l1_x1e3=9.584
@@ -13,6 +13,8 @@ no_moe                           sope_seen_pose_shape               auc_iou25=76
 no_moe                           objaverse_unseen_generalization    auc_iou25=47.514 auc_iou50=26.857 auc_iou75=4.712 mean_trans_cm=1.406 chamfer_l1_x1e3=10.163
 no_shape                         sope_seen_pose_shape               auc_iou25=76.483 auc_iou50=64.903 auc_iou75=36.391 vus_5deg_2cm=30.161 vus_10deg_5cm=53.931 mean_rot_deg=5.792 mean_trans_cm=0.479 chamfer_l1_x1e3=8.609
 no_shape                         objaverse_unseen_generalization    auc_iou25=47.634 auc_iou50=27.132 auc_iou75=5.684 mean_trans_cm=1.293 chamfer_l1_x1e3=10.732
+ours_s0                          sope_seen_pose_shape               auc_iou25=74.476 auc_iou50=61.941 auc_iou75=32.076 vus_5deg_2cm=25.614 vus_10deg_5cm=48.332 mean_rot_deg=8.523 mean_trans_cm=0.537 chamfer_l1_x1e3=7.394
+ours_s0                          objaverse_unseen_generalization    auc_iou25=46.325 auc_iou50=25.736 auc_iou75=4.647 mean_trans_cm=1.346 chamfer_l1_x1e3=11.120
 ours_s1                          sope_seen_pose_shape               auc_iou25=76.667 auc_iou50=65.153 auc_iou75=36.074 vus_5deg_2cm=29.496 vus_10deg_5cm=53.604 mean_rot_deg=5.894 mean_trans_cm=0.507 chamfer_l1_x1e3=6.899
 ours_s1                          objaverse_unseen_generalization    auc_iou25=46.544 auc_iou50=25.598 auc_iou75=5.213 mean_trans_cm=1.385 chamfer_l1_x1e3=10.592
 ours_s2                          sope_seen_pose_shape               auc_iou25=77.187 auc_iou50=65.919 auc_iou75=37.189 vus_5deg_2cm=31.737 vus_10deg_5cm=55.716 mean_rot_deg=5.563 mean_trans_cm=0.473 chamfer_l1_x1e3=6.898
