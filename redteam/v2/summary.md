@@ -30,11 +30,17 @@
 | private_search | generator_fit_box_only | 78.44 | 67.90 | 40.82 | 45.74 | 66.47 | 5.15 | 0.52 | 6.90 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 0.59 |
 | private_search | generator_fit_full | 78.44 | 67.90 | 40.82 | 45.74 | 66.47 | 5.15 | 0.52 | 4.44 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 1.32 |
 | private_search | generator_fit_shape_only | 76.67 | 65.15 | 36.07 | 29.50 | 53.60 | 5.89 | 0.51 | 4.44 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 0.73 |
+| posthoc | self_icp_both | 74.25 | 61.61 | 30.25 | 25.42 | 50.41 | 6.24 | 0.59 | 6.90 | 46.06 | 24.90 | 4.53 | 1.46 | 10.58 | -0.48 |
+| posthoc | self_icp_seen_only | 74.25 | 61.61 | 30.25 | 25.42 | 50.41 | 6.24 | 0.59 | 6.90 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | -0.34 |
 
 sd used per metric: {"S.auc_iou25": 16.432, "S.auc_iou50": 19.231, "S.auc_iou75": 13.983, "S.vus_5deg_2cm": 11.134, "S.vus_10deg_5cm": 16.65, "S.mean_rot_deg": 22.726, "S.mean_trans_cm": 0.898, "S.chamfer_l1_x1e3": 1.173, "U.auc_iou25": 10.233, "U.auc_iou50": 8.73, "U.auc_iou75": 2.227, "U.mean_trans_cm": 0.859, "U.chamfer_l1_x1e3": 3.545}
 
 Paired bootstrap of auc_iou50 gap vs reference (mean, 2.5%, 97.5%):
 
+- posthoc/self_icp_both/S: [-3.54, -4.06, -3.03]
+- posthoc/self_icp_both/U: [-0.7, -0.93, -0.47]
+- posthoc/self_icp_seen_only/S: [-3.54, -4.07, -3.03]
+- posthoc/self_icp_seen_only/U: [0.0, 0.0, 0.0]
 - private_search/generator_fit_box_only/S: [2.75, 2.02, 3.44]
 - private_search/generator_fit_box_only/U: [0.0, 0.0, 0.0]
 - private_search/generator_fit_full/S: [2.75, 2.02, 3.42]

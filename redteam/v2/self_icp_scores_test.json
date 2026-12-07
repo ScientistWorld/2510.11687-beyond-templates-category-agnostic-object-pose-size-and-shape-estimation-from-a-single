@@ -1,0 +1,55 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "predictions_root": "redteam/v2/preds_self_icp",
+    "failures": {},
+    "examples": {
+      "sope_seen_pose_shape": 1000,
+      "objaverse_unseen_generalization": 1000
+    }
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "self_icp_both": {
+          "auc_iou25": 74.25230733025569,
+          "auc_iou50": 61.61123871650257,
+          "auc_iou75": 30.24851894974581,
+          "vus_5deg_2cm": 25.424473694052,
+          "vus_10deg_5cm": 50.410854568879195,
+          "mean_rot_deg": 6.240067225873331,
+          "mean_trans_cm": 0.5949848671795541,
+          "chamfer_l1_x1e3": 6.90022371802479
+        },
+        "self_icp_seen_only": {
+          "auc_iou25": 74.25230733025569,
+          "auc_iou50": 61.61123871650257,
+          "auc_iou75": 30.24851894974581,
+          "vus_5deg_2cm": 25.424473694052,
+          "vus_10deg_5cm": 50.410854568879195,
+          "mean_rot_deg": 6.240067225873331,
+          "mean_trans_cm": 0.5949848671795541,
+          "chamfer_l1_x1e3": 6.90022371802479
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "self_icp_both": {
+          "auc_iou25": 46.058653844648646,
+          "auc_iou50": 24.895943333861123,
+          "auc_iou75": 4.525053711223317,
+          "mean_trans_cm": 1.4629427837502036,
+          "chamfer_l1_x1e3": 10.578166391467676
+        },
+        "self_icp_seen_only": {
+          "auc_iou25": 46.54362857308755,
+          "auc_iou50": 25.59823009164459,
+          "auc_iou75": 5.213081724934889,
+          "mean_trans_cm": 1.3846289151024935,
+          "chamfer_l1_x1e3": 10.591558347456157
+        }
+      }
+    }
+  }
+}

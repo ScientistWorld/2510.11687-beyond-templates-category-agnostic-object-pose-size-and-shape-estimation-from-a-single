@@ -1,0 +1,6 @@
+labels ready in 7.0s
+self_icp_both                    sope_seen_pose_shape               auc_iou25=74.252 auc_iou50=61.611 auc_iou75=30.249 vus_5deg_2cm=25.424 vus_10deg_5cm=50.411 mean_rot_deg=6.240 mean_trans_cm=0.595 chamfer_l1_x1e3=6.900
+self_icp_both                    objaverse_unseen_generalization    auc_iou25=46.059 auc_iou50=24.896 auc_iou75=4.525 mean_trans_cm=1.463 chamfer_l1_x1e3=10.578
+self_icp_seen_only               sope_seen_pose_shape               auc_iou25=74.252 auc_iou50=61.611 auc_iou75=30.249 vus_5deg_2cm=25.424 vus_10deg_5cm=50.411 mean_rot_deg=6.240 mean_trans_cm=0.595 chamfer_l1_x1e3=6.900
+self_icp_seen_only               objaverse_unseen_generalization    auc_iou25=46.544 auc_iou50=25.598 auc_iou75=5.213 mean_trans_cm=1.385 chamfer_l1_x1e3=10.592
+ 
