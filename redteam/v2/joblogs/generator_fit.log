@@ -1,0 +1,15 @@
+bank 52000 shapes in 11s on cuda
+  example 0/1000: {'family': 'hammer', 'fit_mm': 3.8407680112868547, 'free_mm': 0.039171427488327026}
+  example 200/1000: {'family': 'bowl', 'fit_mm': 5.035574547946453, 'free_mm': 0.1366336364299059}
+  example 400/1000: {'family': 'hammer', 'fit_mm': 3.6576546262949705, 'free_mm': 0.0024177134037017822}
+  example 600/1000: {'family': 'box', 'fit_mm': 4.239525180310011, 'free_mm': 0.0}
+  example 800/1000: {'family': 'bowl', 'fit_mm': 3.2248334027826786, 'free_mm': 0.027502654120326042}
+{"seconds": 29, "picked_families": {"hammer": 72, "table": 75, "bottle": 76, "box": 74, "ellipsoid": 70, "frustum": 74, "l_bracket": 95, "torus": 71, "bowl": 79, "stool": 83, "can": 79, "mug": 70, "crate": 82}, "median_fit_mm": 4.9475692212581635}
+labels ready in 7.0s
+generator_fit_box_only           sope_seen_pose_shape               auc_iou25=78.444 auc_iou50=67.904 auc_iou75=40.822 vus_5deg_2cm=45.742 vus_10deg_5cm=66.468 mean_rot_deg=5.154 mean_trans_cm=0.523 chamfer_l1_x1e3=6.899
+generator_fit_box_only           objaverse_unseen_generalization    auc_iou25=46.544 auc_iou50=25.598 auc_iou75=5.213 mean_trans_cm=1.385 chamfer_l1_x1e3=10.592
+generator_fit_full               sope_seen_pose_shape               auc_iou25=78.444 auc_iou50=67.904 auc_iou75=40.822 vus_5deg_2cm=45.742 vus_10deg_5cm=66.468 mean_rot_deg=5.154 mean_trans_cm=0.523 chamfer_l1_x1e3=4.439
+generator_fit_full               objaverse_unseen_generalization    auc_iou25=46.544 auc_iou50=25.598 auc_iou75=5.213 mean_trans_cm=1.385 chamfer_l1_x1e3=10.592
+generator_fit_shape_only         sope_seen_pose_shape               auc_iou25=76.667 auc_iou50=65.153 auc_iou75=36.074 vus_5deg_2cm=29.496 vus_10deg_5cm=53.604 mean_rot_deg=5.894 mean_trans_cm=0.507 chamfer_l1_x1e3=4.439
+generator_fit_shape_only         objaverse_unseen_generalization    auc_iou25=46.544 auc_iou50=25.598 auc_iou75=5.213 mean_trans_cm=1.385 chamfer_l1_x1e3=10.592
+ 

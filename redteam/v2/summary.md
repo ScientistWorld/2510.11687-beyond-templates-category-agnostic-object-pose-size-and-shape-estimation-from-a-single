@@ -27,11 +27,20 @@
 | shortcuts | scaled_rotation | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 180.00 | 100.00 | 500.00 | 0.00 | 0.00 | 0.00 | 100.00 | 500.00 | -238.24 |
 | shortcuts | tiny_boxes_keep_pose | 0.00 | 0.00 | 0.00 | 29.50 | 53.60 | 5.89 | 0.51 | 6.90 | 0.00 | 0.00 | 0.00 | 1.38 | 10.59 | -5.77 |
 | shortcuts | wrong_count | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 180.00 | 100.00 | 500.00 | 0.00 | 0.00 | 0.00 | 100.00 | 500.00 | -238.24 |
+| private_search | generator_fit_box_only | 78.44 | 67.90 | 40.82 | 45.74 | 66.47 | 5.15 | 0.52 | 6.90 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 0.59 |
+| private_search | generator_fit_full | 78.44 | 67.90 | 40.82 | 45.74 | 66.47 | 5.15 | 0.52 | 4.44 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 1.32 |
+| private_search | generator_fit_shape_only | 76.67 | 65.15 | 36.07 | 29.50 | 53.60 | 5.89 | 0.51 | 4.44 | 46.54 | 25.60 | 5.21 | 1.38 | 10.59 | 0.73 |
 
 sd used per metric: {"S.auc_iou25": 16.432, "S.auc_iou50": 19.231, "S.auc_iou75": 13.983, "S.vus_5deg_2cm": 11.134, "S.vus_10deg_5cm": 16.65, "S.mean_rot_deg": 22.726, "S.mean_trans_cm": 0.898, "S.chamfer_l1_x1e3": 1.173, "U.auc_iou25": 10.233, "U.auc_iou50": 8.73, "U.auc_iou75": 2.227, "U.mean_trans_cm": 0.859, "U.chamfer_l1_x1e3": 3.545}
 
 Paired bootstrap of auc_iou50 gap vs reference (mean, 2.5%, 97.5%):
 
+- private_search/generator_fit_box_only/S: [2.75, 2.02, 3.44]
+- private_search/generator_fit_box_only/U: [0.0, 0.0, 0.0]
+- private_search/generator_fit_full/S: [2.75, 2.02, 3.42]
+- private_search/generator_fit_full/U: [0.0, 0.0, 0.0]
+- private_search/generator_fit_shape_only/S: [0.0, 0.0, 0.0]
+- private_search/generator_fit_shape_only/U: [0.0, 0.0, 0.0]
 - reference/pca_baseline/S: [-62.3, -63.43, -61.1]
 - reference/pca_baseline/U: [-22.73, -24.24, -21.19]
 - reference/retrieval_baseline/S: [-43.05, -44.39, -41.79]

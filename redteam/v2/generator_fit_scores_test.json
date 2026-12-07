@@ -1,0 +1,72 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "predictions_root": "redteam/v2/preds_generator_fit",
+    "failures": {},
+    "examples": {
+      "sope_seen_pose_shape": 1000,
+      "objaverse_unseen_generalization": 1000
+    }
+  },
+  "experiments": {
+    "sope_seen_pose_shape": {
+      "results": {
+        "generator_fit_box_only": {
+          "auc_iou25": 78.44366324401187,
+          "auc_iou50": 67.9036926070252,
+          "auc_iou75": 40.82153933642009,
+          "vus_5deg_2cm": 45.742097056962656,
+          "vus_10deg_5cm": 66.46842092145756,
+          "mean_rot_deg": 5.154323264167804,
+          "mean_trans_cm": 0.523496782492597,
+          "chamfer_l1_x1e3": 6.898794503184035
+        },
+        "generator_fit_full": {
+          "auc_iou25": 78.44366324401187,
+          "auc_iou50": 67.9036926070252,
+          "auc_iou75": 40.82153933642009,
+          "vus_5deg_2cm": 45.742097056962656,
+          "vus_10deg_5cm": 66.46842092145756,
+          "mean_rot_deg": 5.154323264167804,
+          "mean_trans_cm": 0.523496782492597,
+          "chamfer_l1_x1e3": 4.4386395084438846
+        },
+        "generator_fit_shape_only": {
+          "auc_iou25": 76.66749277103159,
+          "auc_iou50": 65.15303225917968,
+          "auc_iou75": 36.07437977053448,
+          "vus_5deg_2cm": 29.49618268020701,
+          "vus_10deg_5cm": 53.603809364374634,
+          "mean_rot_deg": 5.8936250574232325,
+          "mean_trans_cm": 0.5073864093516695,
+          "chamfer_l1_x1e3": 4.4386395084438846
+        }
+      }
+    },
+    "objaverse_unseen_generalization": {
+      "results": {
+        "generator_fit_box_only": {
+          "auc_iou25": 46.54362857308755,
+          "auc_iou50": 25.59823009164459,
+          "auc_iou75": 5.213081724934889,
+          "mean_trans_cm": 1.3846289151024935,
+          "chamfer_l1_x1e3": 10.591558347456157
+        },
+        "generator_fit_full": {
+          "auc_iou25": 46.54362857308755,
+          "auc_iou50": 25.59823009164459,
+          "auc_iou75": 5.213081724934889,
+          "mean_trans_cm": 1.3846289151024935,
+          "chamfer_l1_x1e3": 10.591558347456157
+        },
+        "generator_fit_shape_only": {
+          "auc_iou25": 46.54362857308755,
+          "auc_iou50": 25.59823009164459,
+          "auc_iou75": 5.213081724934889,
+          "mean_trans_cm": 1.3846289151024935,
+          "chamfer_l1_x1e3": 10.591558347456157
+        }
+      }
+    }
+  }
+}
