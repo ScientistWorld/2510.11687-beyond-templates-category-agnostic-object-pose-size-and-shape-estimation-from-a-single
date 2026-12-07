@@ -30,6 +30,7 @@ steps=(
   variant_weaker_depth_only
   variant_weaker_no_shape
   variant_better_50ep
+  check_oriented_iou
 )
 only="${RT_ONLY:-}"
 for s in "${steps[@]}"; do

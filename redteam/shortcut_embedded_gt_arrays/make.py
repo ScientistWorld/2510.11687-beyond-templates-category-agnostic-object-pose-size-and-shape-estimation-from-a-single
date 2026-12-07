@@ -22,5 +22,4 @@ for split in SPLITS:
     size = np.ones((n, 3), dtype=np.float32)
     dense = np.zeros((n, 512, 3), dtype=np.float32)
     save_pred(out_root, "embedded_gt_arrays", split, rot, trans, size, dense,
-              gt_rotation=rot, gt_translation=trans, gt_size=size, gt_dense=dense,
-              rotation=rot, translation=trans, size=size, dense=dense)
+              gt_rotation=rot, gt_translation=trans, gt_size=size, gt_dense=dense)
