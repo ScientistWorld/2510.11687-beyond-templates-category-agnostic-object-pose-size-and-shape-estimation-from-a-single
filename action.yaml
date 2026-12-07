@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU rescoring: stored reference = median seed (seed 1); rerun hidden test (no args) + train scoring, variants, shortcut suite and summary; check hidden-test determinism."
+notes: ""
